@@ -1,0 +1,95 @@
+{
+  "n": 30,
+  "po": 0.9333,
+  "pe": 0.9333,
+  "kappa": {
+    "kappa": 0,
+    "po": 0.9333,
+    "pe": 0.9333,
+    "n": 30
+  },
+  "confusion": {
+    "y": {
+      "y": 0,
+      "n": 2
+    },
+    "n": {
+      "y": 0,
+      "n": 28
+    }
+  },
+  "first_distribution": {
+    "n": 28,
+    "y": 2
+  },
+  "second_distribution": {
+    "n": 30
+  },
+  "semantic_validity": 0,
+  "unresolved_final": [],
+  "first_source": "majority",
+  "first_source_note": "模型三次预标注多数票（variance_report.json）",
+  "first_source_file": "data/runs/baseline/common/annotation/repeats/variance_report.json",
+  "missing_first": [],
+  "by_arm": {
+    "diff": {
+      "n": 15,
+      "po": 0.8667,
+      "pe": 0.8667,
+      "kappa": {
+        "kappa": 0,
+        "po": 0.8667,
+        "pe": 0.8667,
+        "n": 15
+      },
+      "confusion": {
+        "y": {
+          "y": 0,
+          "n": 2
+        },
+        "n": {
+          "y": 0,
+          "n": 13
+        }
+      },
+      "first_distribution": {
+        "n": 13,
+        "y": 2
+      },
+      "second_distribution": {
+        "n": 15
+      },
+      "semantic_validity": 0,
+      "unresolved_final": []
+    },
+    "nodiff": {
+      "n": 15,
+      "po": 1,
+      "pe": 1,
+      "kappa": {
+        "kappa": 1,
+        "po": 1,
+        "pe": 1,
+        "n": 15
+      },
+      "confusion": {
+        "y": {
+          "y": 0,
+          "n": 0
+        },
+        "n": {
+          "y": 0,
+          "n": 15
+        }
+      },
+      "first_distribution": {
+        "n": 15
+      },
+      "second_distribution": {
+        "n": 15
+      },
+      "semantic_validity": 0,
+      "unresolved_final": []
+    }
+  }
+}

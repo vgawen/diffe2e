@@ -1,0 +1,73 @@
+{
+  "n": 40,
+  "po": 0.925,
+  "pe": 0.9263,
+  "kappa": -0.0169,
+  "ac1": 0.9222,
+  "confusion": {
+    "STRUCTURAL_ONLY": {
+      "STRUCTURAL_ONLY": 37,
+      "EXPECTATION_CHANGE": 1,
+      "SUSPECTED_REGRESSION": 0
+    },
+    "EXPECTATION_CHANGE": {
+      "STRUCTURAL_ONLY": 0,
+      "EXPECTATION_CHANGE": 0,
+      "SUSPECTED_REGRESSION": 0
+    },
+    "SUSPECTED_REGRESSION": {
+      "STRUCTURAL_ONLY": 2,
+      "EXPECTATION_CHANGE": 0,
+      "SUSPECTED_REGRESSION": 0
+    }
+  },
+  "disagreements": [
+    {
+      "case_id": "rbx016",
+      "repo": "microsoft/playwright",
+      "first": "SUSPECTED_REGRESSION",
+      "human2": "STRUCTURAL_ONLY",
+      "final": "STRUCTURAL_ONLY"
+    },
+    {
+      "case_id": "rbx020",
+      "repo": "microsoft/playwright",
+      "first": "SUSPECTED_REGRESSION",
+      "human2": "STRUCTURAL_ONLY",
+      "final": "SUSPECTED_REGRESSION"
+    },
+    {
+      "case_id": "rbx031",
+      "repo": "tryghost/koenig",
+      "first": "STRUCTURAL_ONLY",
+      "human2": "EXPECTATION_CHANGE",
+      "final": "EXPECTATION_CHANGE"
+    }
+  ],
+  "first_distribution": {
+    "STRUCTURAL_ONLY": 38,
+    "SUSPECTED_REGRESSION": 2
+  },
+  "second_distribution": {
+    "STRUCTURAL_ONLY": 39,
+    "EXPECTATION_CHANGE": 1
+  },
+  "final_distribution": {
+    "STRUCTURAL_ONLY": 38,
+    "SUSPECTED_REGRESSION": 1,
+    "EXPECTATION_CHANGE": 1
+  },
+  "final_agreement": {
+    "vs_first": 0.95,
+    "vs_second": 0.975
+  },
+  "first_source": "triage",
+  "first_source_note": "管线真实分诊（rq3_expansion_triage.json）",
+  "first_source_file": "data/runs/baseline/common/batches/expansion_20261108/rq3/rq3_expansion_triage.json",
+  "second_source_file": "data/runs/baseline/common/batches/expansion_20261108/rq3/rq3_expansion_sample.csv",
+  "final_source": "第三人先盲后明仲裁（rbx016/rbx020/rbx031）",
+  "missing_first": [],
+  "missing_second": [],
+  "note": "独立扩展批 40 条（四仓各 10，与主批零重叠）；final 列仅对 3 条分歧填写，其余条目 final 即两列一致值。",
+  "generated_at": "2026-11-21"
+}

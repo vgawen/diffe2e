@@ -1,0 +1,76 @@
+{
+  "provider": "deepseek",
+  "n": 4,
+  "repaired": 3,
+  "repair_rate_rule": 0.75,
+  "repair_rate_llm": 1,
+  "llm_n": 4,
+  "rows": [
+    {
+      "tag": "c08",
+      "type": "locator_break",
+      "target": "cart.spec.ts",
+      "staleness": "STRUCTURAL_ONLY",
+      "edits": [
+        {
+          "kind": "locator",
+          "from": "cart-add",
+          "to": "cart-add-btn"
+        }
+      ],
+      "before_pass": false,
+      "after_pass": true,
+      "after_pass_llm": true,
+      "usability_before": 0,
+      "usability_after": 1
+    },
+    {
+      "tag": "c15",
+      "type": "assertion_break",
+      "target": "login.spec.ts",
+      "staleness": "EXPECTATION_CHANGE",
+      "edits": [
+        {
+          "kind": "assertion",
+          "from": "Welcome,",
+          "to": "Hi,"
+        }
+      ],
+      "before_pass": false,
+      "after_pass": true,
+      "after_pass_llm": true,
+      "usability_before": 0,
+      "usability_after": 1
+    },
+    {
+      "tag": "c20",
+      "type": "locator_break",
+      "target": "search.spec.ts",
+      "staleness": "STRUCTURAL_ONLY",
+      "edits": [
+        {
+          "kind": "locator",
+          "from": "search-go",
+          "to": "search-find"
+        }
+      ],
+      "before_pass": false,
+      "after_pass": true,
+      "after_pass_llm": true,
+      "usability_before": 0,
+      "usability_after": 1
+    },
+    {
+      "tag": "c21",
+      "type": "assertion_break",
+      "target": "orders.spec.ts",
+      "staleness": "SUSPECTED_REGRESSION",
+      "edits": [],
+      "before_pass": false,
+      "after_pass": false,
+      "after_pass_llm": true,
+      "usability_before": 0,
+      "usability_after": 0
+    }
+  ]
+}

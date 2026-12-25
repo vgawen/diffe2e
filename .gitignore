@@ -1,0 +1,15 @@
+node_modules/
+node_modules
+.DS_Store
+__MACOSX/
+.env
+.env.*
+!.env.example
+cov/
+test-results/
+playwright-report/
+data/**/*.zip
+**/.nyc_output/
+**/pw-report.json
+data/runs/*/common/uidiff_case/_uidiffdyn/
+data/**/real/*_run.log

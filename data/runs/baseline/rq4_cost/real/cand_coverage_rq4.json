@@ -1,0 +1,52 @@
+{
+  "project": "cand_coverage",
+  "workers": 1,
+  "repeats": 3,
+  "selected_count": 1,
+  "full_count": 3,
+  "Reduction": 0.6667,
+  "T_select_ms": {
+    "median": 122,
+    "iqr": [
+      116.5,
+      125
+    ],
+    "runs": [
+      122,
+      128,
+      111
+    ],
+    "measured": true
+  },
+  "T_full_ms": {
+    "median": 1638,
+    "iqr": [
+      1636.5,
+      2273.5
+    ],
+    "runs": [
+      2909,
+      1638,
+      1635
+    ]
+  },
+  "T_run_sel_ms": {
+    "median": 1434,
+    "iqr": [
+      1431.5,
+      1443.5
+    ],
+    "runs": [
+      1453,
+      1429,
+      1434
+    ]
+  },
+  "ours_total_ms": {
+    "median": 1556
+  },
+  "TimeReduction": 0.1245,
+  "NetSaving": 0.0501,
+  "SelectionTax": 0.0745,
+  "break_even": true
+}

@@ -1,0 +1,1116 @@
+{
+  "rq1": {
+    "ours": {
+      "Reduction": 0.625,
+      "Safety": 1,
+      "Precision": 1
+    },
+    "coverage_only": {
+      "Reduction": 0.625,
+      "Safety": 1,
+      "Precision": 1
+    },
+    "uidiff_only": {
+      "Reduction": 0.9861,
+      "Safety": 0.0833,
+      "Precision": 1
+    },
+    "dual": {
+      "Reduction": 0.625,
+      "Safety": 1,
+      "Precision": 1
+    },
+    "retest_all": {
+      "Reduction": 0,
+      "Safety": 1,
+      "Precision": 0.375
+    },
+    "random_k": {
+      "Reduction": 0.625,
+      "Safety": 0.3958,
+      "Precision": 0.3958
+    },
+    "static_heuristic": {
+      "Reduction": 0.875,
+      "Safety": 0.6667,
+      "Precision": 1
+    }
+  },
+  "rq1_n": 24,
+  "sig": {
+    "retest_all": {
+      "red_p": 0.0001,
+      "red_delta": 0.7917,
+      "saf_p": 1,
+      "saf_delta": 0,
+      "mcnemar": {
+        "b": 0,
+        "c": 0,
+        "chi2": 0
+      }
+    },
+    "random_k": {
+      "red_p": 1,
+      "red_delta": 0,
+      "saf_p": 0.0003,
+      "saf_delta": 0.7083,
+      "mcnemar": {
+        "b": 17,
+        "c": 0,
+        "chi2": 15.0588
+      }
+    },
+    "static_heuristic": {
+      "red_p": 0.0143,
+      "red_delta": -0.5451,
+      "saf_p": 0.0143,
+      "saf_delta": 0.3333,
+      "mcnemar": {
+        "b": 8,
+        "c": 0,
+        "chi2": 6.125
+      }
+    }
+  },
+  "ci": {
+    "Reduction": {
+      "lo": 0.493,
+      "hi": 0.75,
+      "point": 0.625
+    },
+    "Safety": {
+      "lo": 1,
+      "hi": 1,
+      "point": 1
+    },
+    "Precision": {
+      "lo": 1,
+      "hi": 1,
+      "point": 1
+    }
+  },
+  "rq2": {
+    "provider": "deepseek",
+    "summary": {
+      "diff": {
+        "n": 3,
+        "execRate": 1,
+        "relRate": 1,
+        "mutKillMean": 0.6667,
+        "changeSensRate": 1,
+        "semanticAutoRate": 1
+      },
+      "nodiff": {
+        "n": 3,
+        "execRate": 0,
+        "relRate": 0,
+        "mutKillMean": 0,
+        "changeSensRate": 0,
+        "semanticAutoRate": 0
+      }
+    },
+    "rows": [
+      {
+        "tag": "c03",
+        "route": "/coupon",
+        "gap_file": "src/coupon.js",
+        "arm": "diff",
+        "executable": true,
+        "change_relevant": true,
+        "mutants": 3,
+        "killed": 2,
+        "mutation_score": 0.6667,
+        "change_sensitive": true,
+        "semantic_auto": true
+      },
+      {
+        "tag": "c03",
+        "route": "/coupon",
+        "gap_file": "src/coupon.js",
+        "arm": "nodiff",
+        "executable": false,
+        "change_relevant": false,
+        "mutants": 0,
+        "killed": 0,
+        "mutation_score": 0,
+        "change_sensitive": false,
+        "semantic_auto": false
+      },
+      {
+        "tag": "c13",
+        "route": "/wishlist",
+        "gap_file": "src/wishlist.js",
+        "arm": "diff",
+        "executable": true,
+        "change_relevant": true,
+        "mutants": 3,
+        "killed": 2,
+        "mutation_score": 0.6667,
+        "change_sensitive": true,
+        "semantic_auto": true
+      },
+      {
+        "tag": "c13",
+        "route": "/wishlist",
+        "gap_file": "src/wishlist.js",
+        "arm": "nodiff",
+        "executable": false,
+        "change_relevant": false,
+        "mutants": 0,
+        "killed": 0,
+        "mutation_score": 0,
+        "change_sensitive": false,
+        "semantic_auto": false
+      },
+      {
+        "tag": "c19",
+        "route": "/faq",
+        "gap_file": "src/faq.js",
+        "arm": "diff",
+        "executable": true,
+        "change_relevant": true,
+        "mutants": 3,
+        "killed": 2,
+        "mutation_score": 0.6667,
+        "change_sensitive": true,
+        "semantic_auto": true
+      },
+      {
+        "tag": "c19",
+        "route": "/faq",
+        "gap_file": "src/faq.js",
+        "arm": "nodiff",
+        "executable": false,
+        "change_relevant": false,
+        "mutants": 0,
+        "killed": 0,
+        "mutation_score": 0,
+        "change_sensitive": false,
+        "semantic_auto": false
+      }
+    ]
+  },
+  "rq3": {
+    "n": 4,
+    "repaired": 3
+  },
+  "rq4": {
+    "totalFull": 144,
+    "totalSel": 54,
+    "execSaving": 0.625,
+    "real": [
+      {
+        "project": "actual_desktop",
+        "workers": 2,
+        "repeats": 3,
+        "selected_count": 0,
+        "full_count": 34,
+        "Reduction": 1,
+        "T_select_ms": {
+          "median": 0,
+          "iqr": [
+            0,
+            0
+          ],
+          "runs": [
+            0,
+            0,
+            0
+          ],
+          "measured": false
+        },
+        "T_full_ms": {
+          "median": 110845,
+          "iqr": [
+            110579,
+            119350
+          ],
+          "runs": [
+            110845,
+            110313,
+            127855
+          ]
+        },
+        "T_run_sel_ms": {
+          "median": 0,
+          "iqr": [
+            0,
+            0
+          ],
+          "runs": [
+            0,
+            0,
+            0
+          ]
+        },
+        "ours_total_ms": {
+          "median": 0
+        },
+        "TimeReduction": 1,
+        "NetSaving": 1,
+        "SelectionTax": 0,
+        "break_even": true
+      },
+      {
+        "project": "cand_coverage",
+        "workers": 1,
+        "repeats": 3,
+        "selected_count": 1,
+        "full_count": 3,
+        "Reduction": 0.6667,
+        "T_select_ms": {
+          "median": 122,
+          "iqr": [
+            116.5,
+            125
+          ],
+          "runs": [
+            122,
+            128,
+            111
+          ],
+          "measured": true
+        },
+        "T_full_ms": {
+          "median": 1638,
+          "iqr": [
+            1636.5,
+            2273.5
+          ],
+          "runs": [
+            2909,
+            1638,
+            1635
+          ]
+        },
+        "T_run_sel_ms": {
+          "median": 1434,
+          "iqr": [
+            1431.5,
+            1443.5
+          ],
+          "runs": [
+            1453,
+            1429,
+            1434
+          ]
+        },
+        "ours_total_ms": {
+          "median": 1556
+        },
+        "TimeReduction": 0.1245,
+        "NetSaving": 0.0501,
+        "SelectionTax": 0.0745,
+        "break_even": true
+      }
+    ],
+    "batch": [
+      {
+        "project": "actual_desktop",
+        "source_profile": "actual_desktop_rq4.json",
+        "method": "dual batch-estimated from RQ1 transitions and one RQ4 cost profile",
+        "transitions": 9,
+        "workers": 2,
+        "full_count": 34,
+        "buckets": {
+          "empty": 1,
+          "partial": 0,
+          "full": 8
+        },
+        "selectionMeasured": false,
+        "meanReduction": 0.1111,
+        "medianReduction": 0,
+        "meanNetSaving": 0.1111,
+        "medianNetSaving": 0,
+        "breakEvenRate": 0.1111,
+        "transitions_detail": [
+          {
+            "sha": "abb1e4fbd74074adbcd72fb157bd4aca9fcef58c",
+            "bucket": "full",
+            "selected_count": 34,
+            "full_count": 34,
+            "Reduction": 0,
+            "T_full_ms": 110845,
+            "T_select_ms": 0,
+            "T_run_sel_ms": 110845,
+            "ours_total_ms": 110845,
+            "NetSaving": 0,
+            "break_even": false,
+            "estimate": "full-selection-reuses-full-suite-profile"
+          },
+          {
+            "sha": "8f2302eb1c449cdcad8c5dcb62deaad31d6f817b",
+            "bucket": "full",
+            "selected_count": 34,
+            "full_count": 34,
+            "Reduction": 0,
+            "T_full_ms": 110845,
+            "T_select_ms": 0,
+            "T_run_sel_ms": 110845,
+            "ours_total_ms": 110845,
+            "NetSaving": 0,
+            "break_even": false,
+            "estimate": "full-selection-reuses-full-suite-profile"
+          },
+          {
+            "sha": "1279e7cad8b1bf828d4896a8505f6d88db55b5d5",
+            "bucket": "empty",
+            "selected_count": 0,
+            "full_count": 34,
+            "Reduction": 1,
+            "T_full_ms": 110845,
+            "T_select_ms": 0,
+            "T_run_sel_ms": 0,
+            "ours_total_ms": 0,
+            "NetSaving": 1,
+            "break_even": true,
+            "estimate": "measured-empty-profile"
+          },
+          {
+            "sha": "81ea158cf6f721397516f8d032010e371e30d845",
+            "bucket": "full",
+            "selected_count": 34,
+            "full_count": 34,
+            "Reduction": 0,
+            "T_full_ms": 110845,
+            "T_select_ms": 0,
+            "T_run_sel_ms": 110845,
+            "ours_total_ms": 110845,
+            "NetSaving": 0,
+            "break_even": false,
+            "estimate": "full-selection-reuses-full-suite-profile"
+          },
+          {
+            "sha": "674c6f1b53b45890db161ba9e4f6b13647b9086c",
+            "bucket": "full",
+            "selected_count": 34,
+            "full_count": 34,
+            "Reduction": 0,
+            "T_full_ms": 110845,
+            "T_select_ms": 0,
+            "T_run_sel_ms": 110845,
+            "ours_total_ms": 110845,
+            "NetSaving": 0,
+            "break_even": false,
+            "estimate": "full-selection-reuses-full-suite-profile"
+          },
+          {
+            "sha": "fbdad57ff0aeee6561cc6fcbb9e65776b3118d75",
+            "bucket": "full",
+            "selected_count": 34,
+            "full_count": 34,
+            "Reduction": 0,
+            "T_full_ms": 110845,
+            "T_select_ms": 0,
+            "T_run_sel_ms": 110845,
+            "ours_total_ms": 110845,
+            "NetSaving": 0,
+            "break_even": false,
+            "estimate": "full-selection-reuses-full-suite-profile"
+          },
+          {
+            "sha": "a492453e1ccbae0f8ac1cc15da2b6417d408b607",
+            "bucket": "full",
+            "selected_count": 34,
+            "full_count": 34,
+            "Reduction": 0,
+            "T_full_ms": 110845,
+            "T_select_ms": 0,
+            "T_run_sel_ms": 110845,
+            "ours_total_ms": 110845,
+            "NetSaving": 0,
+            "break_even": false,
+            "estimate": "full-selection-reuses-full-suite-profile"
+          },
+          {
+            "sha": "9cd5ed484974e24a782133ce87c680a2a2f7a719",
+            "bucket": "full",
+            "selected_count": 34,
+            "full_count": 34,
+            "Reduction": 0,
+            "T_full_ms": 110845,
+            "T_select_ms": 0,
+            "T_run_sel_ms": 110845,
+            "ours_total_ms": 110845,
+            "NetSaving": 0,
+            "break_even": false,
+            "estimate": "full-selection-reuses-full-suite-profile"
+          },
+          {
+            "sha": "19cea1aaff53b88058a78a8333585aa0d9553c30",
+            "bucket": "full",
+            "selected_count": 34,
+            "full_count": 34,
+            "Reduction": 0,
+            "T_full_ms": 110845,
+            "T_select_ms": 0,
+            "T_run_sel_ms": 110845,
+            "ours_total_ms": 110845,
+            "NetSaving": 0,
+            "break_even": false,
+            "estimate": "full-selection-reuses-full-suite-profile"
+          }
+        ],
+        "caveats": [
+          "T_select is not measured in the supplied cost profile; batch NetSaving may be optimistic.",
+          "Full-selection transitions are modeled as full-suite runtime plus selection overhead, so they do not create runtime savings."
+        ]
+      }
+    ]
+  },
+  "gate": [
+    {
+      "name": "cand_coverage",
+      "present": true,
+      "hasPW": true,
+      "hasVite": true,
+      "hasIstanbulPlugin": true,
+      "e2eCount": 3,
+      "hasPerTestCov": true,
+      "commits": 1,
+      "isShallow": true,
+      "covMethod": "istanbul (vite-plugin-istanbul)",
+      "gate": "PASS (per-test coverage produced)",
+      "replayReady": false
+    },
+    {
+      "name": "cand_movies",
+      "present": true,
+      "hasPW": true,
+      "hasVite": false,
+      "hasIstanbulPlugin": false,
+      "e2eCount": 71,
+      "hasPerTestCov": false,
+      "commits": 1,
+      "isShallow": true,
+      "covMethod": "CDP page.coverage",
+      "gate": "PASS (method available)",
+      "replayReady": false
+    }
+  ],
+  "llm_cost": {
+    "provider": "deepseek",
+    "model": "deepseek-v4-flash",
+    "pricing": {
+      "inputUsdPerMTok": 0.14,
+      "outputUsdPerMTok": 0.28,
+      "source": "DeepSeek API pricing page, deepseek-v4-flash cache-miss input and output prices, checked 2026-07-05."
+    },
+    "caveat": "Estimated from call counts and prompt/output-size assumptions because prior experiment outputs did not persist provider usage fields. Future runs should capture API usage directly.",
+    "by_experiment": {
+      "rq2": {
+        "calls": 6,
+        "input_tokens_est": 5400,
+        "output_tokens_est": 789,
+        "estimated_usd": 0.000977,
+        "basis": "RQ2 has one LLM call per generated spec; output tokens estimated from rq2_to_annotate specs, input tokens from prompt-size assumption."
+      },
+      "rq3_controlled": {
+        "calls": 4,
+        "input_tokens_est": 7200,
+        "output_tokens_est": 1800,
+        "estimated_usd": 0.001512,
+        "basis": "RQ3 controlled repair stores call count but not completions; input/output tokens use prompt/template-size assumptions."
+      },
+      "reprobreak_e2e": {
+        "calls": 414,
+        "input_tokens_est": 745200,
+        "output_tokens_est": 16560,
+        "estimated_usd": 0.108965,
+        "basis": "ReproBreak LLM arm asks for one corrected locator string per case; call count is exact, tokens are estimated because API usage was not captured."
+      }
+    },
+    "total": {
+      "calls": 424,
+      "input_tokens_est": 757800,
+      "output_tokens_est": 19149,
+      "estimated_usd": 0.111454
+    }
+  },
+  "rq1_graph": {
+    "n": 24,
+    "graph": {
+      "Reduction": 0.8889,
+      "Safety_cov": 0.5833,
+      "Precision_cov": 1
+    },
+    "coverage_only": {
+      "Reduction": 0.625,
+      "Safety": 1,
+      "Precision": 1
+    },
+    "SafetyEmp": 1,
+    "PrecisionEmp": 1,
+    "PrecisionEmp_transitions": 4,
+    "CoverageOnly_PrecisionEmp": 1,
+    "recall_misses": 0
+  },
+  "rq1_graph_note": "four-layer attribution over test-code graph (main method, table 5-1); file-level dual is the ablation in table 5-1a",
+  "rq1_real": [
+    {
+      "project": "actual_desktop",
+      "n": 9,
+      "summary": {
+        "coverage_only": {
+          "Reduction": 0.1111,
+          "Safety": 1,
+          "Precision": 1
+        },
+        "uidiff_only": {
+          "Reduction": 0.8954,
+          "Safety": 0.2157,
+          "Precision": 1
+        },
+        "dual": {
+          "Reduction": 0.1111,
+          "Safety": 1,
+          "Precision": 1
+        }
+      },
+      "source": "data/runs/baseline/rq1_selection/real/actual_desktop_rq1.json"
+    },
+    {
+      "project": "mermaid_live",
+      "n": 5,
+      "summary": {
+        "coverage_only": {
+          "Reduction": 0,
+          "Safety": 1,
+          "Precision": 1
+        },
+        "uidiff_only": {
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1
+        },
+        "dual": {
+          "Reduction": 0,
+          "Safety": 1,
+          "Precision": 1
+        }
+      },
+      "source": "data/runs/baseline/rq1_selection/real/mermaid_live_rq1.json"
+    },
+    {
+      "project": "tldraw_examples",
+      "n": 12,
+      "summary": {
+        "coverage_only": {
+          "Reduction": 0.25,
+          "Safety": 1,
+          "Precision": 1
+        },
+        "uidiff_only": {
+          "Reduction": 1,
+          "Safety": 0.25,
+          "Precision": 1
+        },
+        "dual": {
+          "Reduction": 0.25,
+          "Safety": 1,
+          "Precision": 1
+        }
+      },
+      "source": "data/runs/baseline/rq1_selection/real/tldraw_examples_rq1.json"
+    }
+  ],
+  "rq1_real_note": "actual_desktop(9)+mermaid_live(5) 为表 5-4；tldraw_examples(12) 为独立批，仅用于 50 过渡逐例等价",
+  "rq2_scopes": {
+    "note": "三种口径并列不合并：main n=3（主 24 过渡历史）；expansion1 n=8（主 3 + x01–x05，v2 算子，复用主实验用例）；expansion2 n=10（x01–x05 + y01–y05，不含主 3 缺口，summary 为 v2 五类算子）",
+    "main": {
+      "n": 3,
+      "provider": "deepseek",
+      "summary": {
+        "diff": {
+          "n": 3,
+          "execRate": 1,
+          "relRate": 1,
+          "mutKillMean": 0.6667,
+          "changeSensRate": 1,
+          "semanticAutoRate": 1
+        },
+        "nodiff": {
+          "n": 3,
+          "execRate": 0,
+          "relRate": 0,
+          "mutKillMean": 0,
+          "changeSensRate": 0,
+          "semanticAutoRate": 0
+        }
+      },
+      "source": "data/runs/baseline/rq2_generation/rq2_results.json"
+    },
+    "expansion1": {
+      "n": 8,
+      "operator_version": "v2",
+      "environment": {
+        "playwright": "1.54.0",
+        "chromium": "1181"
+      },
+      "summary": {
+        "diff": {
+          "n": 8,
+          "execRate": 1,
+          "relRate": 1,
+          "mutKillMean": 0.7792,
+          "changeSensRate": 1,
+          "semanticAutoRate": 1
+        },
+        "nodiff": {
+          "n": 8,
+          "execRate": 0.125,
+          "relRate": 0,
+          "mutKillMean": 0,
+          "changeSensRate": 0,
+          "semanticAutoRate": 0
+        }
+      },
+      "source": "data/runs/baseline/rq2_generation/batches/new5_v2_20261108/rq2_new5_v2_results.json"
+    },
+    "expansion2": {
+      "n": 10,
+      "sample": {
+        "n": 10,
+        "gaps": [
+          "x01",
+          "x02",
+          "x03",
+          "x04",
+          "x05",
+          "y01",
+          "y02",
+          "y03",
+          "y04",
+          "y05"
+        ],
+        "composition": {
+          "stage3_v2_reused": [
+            "x01",
+            "x02",
+            "x03",
+            "x04",
+            "x05"
+          ],
+          "new10": [
+            "y01",
+            "y02",
+            "y03",
+            "y04",
+            "y05"
+          ]
+        },
+        "excluded": {
+          "main_n3": [
+            "c03",
+            "c13",
+            "c19"
+          ],
+          "reason": "主表 n=3 未改动，不属于扩样 10 缺口表"
+        }
+      },
+      "operator_set": "v2 五类算子（testid / 文本 / 属性-可访问性 / 结构-可见性 / 条件逻辑-状态）",
+      "environment": {
+        "playwright": "1.54.0",
+        "chromium": "1181"
+      },
+      "summary": {
+        "diff": {
+          "n": 10,
+          "execRate": 1,
+          "relRate": 1,
+          "mutKillMean": 0.8438,
+          "changeSensRate": 1,
+          "semanticAutoRate": 1,
+          "injectedTotal": 59,
+          "killedTotal": 50
+        },
+        "nodiff": {
+          "n": 10,
+          "execRate": 0.2,
+          "relRate": 0,
+          "mutKillMean": 0,
+          "changeSensRate": 0,
+          "semanticAutoRate": 0,
+          "injectedTotal": 11,
+          "killedTotal": 0
+        }
+      },
+      "source": "data/runs/baseline/rq2_generation/batches/new10_20261108/rq2_new10_combined.json"
+    }
+  },
+  "rq3_reprobreak": {
+    "offline": {
+      "n": 9604,
+      "framework": {
+        "cypress": 4737,
+        "playwright": 4867
+      },
+      "locator_type": {
+        "css-id": 1542,
+        "css-class": 1856,
+        "css-other": 3038,
+        "testid": 974,
+        "role": 1162,
+        "text": 991,
+        "attr-href": 40,
+        "xpath": 1
+      },
+      "category": {
+        "css-id-rename": 992,
+        "css-class-rename": 1276,
+        "strategy-switch": 2504,
+        "structural-reshuffle": 3660,
+        "option-only": 594,
+        "text-value": 150,
+        "testid-value": 416,
+        "role-name-value": 3,
+        "attr-value": 9
+      },
+      "addressable": {
+        "yes": 1172,
+        "no": 8432,
+        "ratio": 0.122,
+        "by_framework": {
+          "playwright": {
+            "yes": 846,
+            "no": 4021
+          },
+          "cypress": {
+            "yes": 326,
+            "no": 4411
+          },
+          "other": {
+            "yes": 0,
+            "no": 0
+          }
+        }
+      },
+      "repair_rewriter": {
+        "n": 578,
+        "exact_match": 574,
+        "rate": 0.9931
+      },
+      "source": "data/runs/baseline/rq3_repair/reprobreak/reprobreak.json"
+    },
+    "e2e_main": {
+      "provider": "deepseek",
+      "n": 414,
+      "skipped": 35,
+      "leakage_free": true,
+      "partial": false,
+      "rule_rate": 0.0338,
+      "llm_rate": 0.0725,
+      "app_signal_subset": {
+        "n": 393,
+        "rule_ok": 14,
+        "rule_rate": 0.0356
+      },
+      "llm_errors": [],
+      "source": "data/runs/baseline/rq3_repair/reprobreak/reprobreak_e2e.json"
+    },
+    "e2e_v2": {
+      "provider": "deepseek",
+      "n": 414,
+      "skipped": 35,
+      "leakage_free": true,
+      "partial": false,
+      "rule_rate": 0.0338,
+      "llm_rate": 0.0652,
+      "rule_rate_sem": 0.1444,
+      "llm_rate_sem": 0.3333,
+      "sem_subset_n": 90,
+      "app_signal_subset": {
+        "n": 393,
+        "rule_ok": 14,
+        "rule_rate": 0.0356
+      },
+      "llm_errors": [],
+      "source": "data/runs/baseline/rq3_repair/reprobreak/reprobreak_e2e_v2.json"
+    },
+    "e2e_pro90": {
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "subset": "semantic",
+      "n": 90,
+      "rule_rate": 0.1333,
+      "llm_rate": 0.2333,
+      "rule_rate_sem": 0.1444,
+      "llm_rate_sem": 0.3,
+      "sem_subset_n": 90,
+      "llm_errors": [],
+      "source": "data/runs/baseline/rq3_repair/reprobreak/reprobreak_e2e_pro90.json"
+    },
+    "pro90_compare": {
+      "flash": {
+        "model": "deepseek-v4-flash",
+        "subset_n": 90,
+        "n": 90,
+        "exact": 0.2667,
+        "semantic": 0.3333,
+        "errors": 0
+      },
+      "pro": {
+        "model": "deepseek-v4-pro",
+        "subset_n": 90,
+        "n": 90,
+        "exact": 0.2333,
+        "semantic": 0.3,
+        "errors": 0
+      },
+      "intersection_n": 90,
+      "flash_on_intersection": {
+        "n": 90,
+        "exact": 0.2667,
+        "semantic": 0.3333,
+        "errors": 0
+      },
+      "pro_on_intersection": {
+        "n": 90,
+        "exact": 0.2333,
+        "semantic": 0.3,
+        "errors": 0
+      },
+      "mcnemar": {
+        "exact": {
+          "b": 4,
+          "c": 1,
+          "p": 0.375
+        },
+        "semantic": {
+          "b": 4,
+          "c": 1,
+          "p": 0.375
+        }
+      },
+      "only_flash": [],
+      "only_pro": [],
+      "source": "data/runs/baseline/rq3_repair/reprobreak/reprobreak_pro90_compare.json"
+    }
+  },
+  "annotation": {
+    "rq2_real": {
+      "n": 30,
+      "po": 0.9333,
+      "pe": 0.9333,
+      "kappa": {
+        "kappa": 0,
+        "po": 0.9333,
+        "pe": 0.9333,
+        "n": 30
+      },
+      "confusion": {
+        "y": {
+          "y": 0,
+          "n": 2
+        },
+        "n": {
+          "y": 0,
+          "n": 28
+        }
+      },
+      "first_distribution": {
+        "n": 28,
+        "y": 2
+      },
+      "second_distribution": {
+        "n": 30
+      },
+      "semantic_validity": 0,
+      "first_source": "majority",
+      "first_source_note": "模型三次预标注多数票（variance_report.json）",
+      "missing_first": [],
+      "by_arm": {
+        "diff": {
+          "n": 15,
+          "po": 0.8667,
+          "pe": 0.8667,
+          "kappa": {
+            "kappa": 0,
+            "po": 0.8667,
+            "pe": 0.8667,
+            "n": 15
+          },
+          "confusion": {
+            "y": {
+              "y": 0,
+              "n": 2
+            },
+            "n": {
+              "y": 0,
+              "n": 13
+            }
+          },
+          "first_distribution": {
+            "n": 13,
+            "y": 2
+          },
+          "second_distribution": {
+            "n": 15
+          },
+          "semantic_validity": 0,
+          "unresolved_final": []
+        },
+        "nodiff": {
+          "n": 15,
+          "po": 1,
+          "pe": 1,
+          "kappa": {
+            "kappa": 1,
+            "po": 1,
+            "pe": 1,
+            "n": 15
+          },
+          "confusion": {
+            "y": {
+              "y": 0,
+              "n": 0
+            },
+            "n": {
+              "y": 0,
+              "n": 15
+            }
+          },
+          "first_distribution": {
+            "n": 15
+          },
+          "second_distribution": {
+            "n": 15
+          },
+          "semantic_validity": 0,
+          "unresolved_final": []
+        }
+      },
+      "source": "data/runs/baseline/common/annotation/rq2_real_to_annotate_annotation.json"
+    },
+    "rq3_main": {
+      "n": 40,
+      "po": 1,
+      "confusion": {
+        "STRUCTURAL_ONLY": {
+          "STRUCTURAL_ONLY": 40,
+          "EXPECTATION_CHANGE": 0,
+          "SUSPECTED_REGRESSION": 0
+        },
+        "EXPECTATION_CHANGE": {
+          "STRUCTURAL_ONLY": 0,
+          "EXPECTATION_CHANGE": 0,
+          "SUSPECTED_REGRESSION": 0
+        },
+        "SUSPECTED_REGRESSION": {
+          "STRUCTURAL_ONLY": 0,
+          "EXPECTATION_CHANGE": 0,
+          "SUSPECTED_REGRESSION": 0
+        }
+      },
+      "disagreements": [],
+      "first_distribution": {
+        "STRUCTURAL_ONLY": 40
+      },
+      "second_distribution": {
+        "STRUCTURAL_ONLY": 40
+      },
+      "kappa": null,
+      "kappa_reported": false,
+      "kappa_reason": "RQ3 预标注为常量 STRUCTURAL_ONLY，Pe 退化；按既定口径只报 Po、混淆矩阵与逐条分歧，不报 κ。",
+      "first_source": "majority",
+      "first_source_note": "模型三次预标注多数票（variance_report.json）",
+      "missing_first": [],
+      "source": "data/runs/baseline/common/annotation/rq3_staleness_annotation.json"
+    },
+    "rq3_expansion": {
+      "n": 40,
+      "main_n": 40,
+      "expansion_triage_distribution": {
+        "STRUCTURAL_ONLY": 38,
+        "SUSPECTED_REGRESSION": 2
+      },
+      "expansion_triage_by_repo": {
+        "ghiscoding/angular-slickgrid": {
+          "STRUCTURAL_ONLY": 10
+        },
+        "microsoft/playwright": {
+          "STRUCTURAL_ONLY": 8,
+          "SUSPECTED_REGRESSION": 2
+        },
+        "nasa/openmct": {
+          "STRUCTURAL_ONLY": 10
+        },
+        "tryghost/koenig": {
+          "STRUCTURAL_ONLY": 10
+        }
+      },
+      "overlap_with_main": 0,
+      "triage_distribution": {
+        "STRUCTURAL_ONLY": 38,
+        "SUSPECTED_REGRESSION": 2
+      },
+      "po": 0.925,
+      "pe": 0.9263,
+      "kappa": -0.0169,
+      "ac1": 0.9222,
+      "confusion": {
+        "STRUCTURAL_ONLY": {
+          "STRUCTURAL_ONLY": 37,
+          "EXPECTATION_CHANGE": 1,
+          "SUSPECTED_REGRESSION": 0
+        },
+        "EXPECTATION_CHANGE": {
+          "STRUCTURAL_ONLY": 0,
+          "EXPECTATION_CHANGE": 0,
+          "SUSPECTED_REGRESSION": 0
+        },
+        "SUSPECTED_REGRESSION": {
+          "STRUCTURAL_ONLY": 2,
+          "EXPECTATION_CHANGE": 0,
+          "SUSPECTED_REGRESSION": 0
+        }
+      },
+      "disagreements": [
+        {
+          "case_id": "rbx016",
+          "repo": "microsoft/playwright",
+          "first": "SUSPECTED_REGRESSION",
+          "human2": "STRUCTURAL_ONLY",
+          "final": "STRUCTURAL_ONLY"
+        },
+        {
+          "case_id": "rbx020",
+          "repo": "microsoft/playwright",
+          "first": "SUSPECTED_REGRESSION",
+          "human2": "STRUCTURAL_ONLY",
+          "final": "SUSPECTED_REGRESSION"
+        },
+        {
+          "case_id": "rbx031",
+          "repo": "tryghost/koenig",
+          "first": "STRUCTURAL_ONLY",
+          "human2": "EXPECTATION_CHANGE",
+          "final": "EXPECTATION_CHANGE"
+        }
+      ],
+      "first_distribution": {
+        "STRUCTURAL_ONLY": 38,
+        "SUSPECTED_REGRESSION": 2
+      },
+      "second_distribution": {
+        "STRUCTURAL_ONLY": 39,
+        "EXPECTATION_CHANGE": 1
+      },
+      "final_distribution": {
+        "STRUCTURAL_ONLY": 38,
+        "SUSPECTED_REGRESSION": 1,
+        "EXPECTATION_CHANGE": 1
+      },
+      "final_agreement": {
+        "vs_first": 0.95,
+        "vs_second": 0.975
+      },
+      "first_source": "triage",
+      "first_source_note": "管线真实分诊（rq3_expansion_triage.json）",
+      "second_source_file": "data/runs/baseline/common/batches/expansion_20261108/rq3/rq3_expansion_sample.csv",
+      "note": "独立扩展批仅做分布稳定性复核；第一列为管线分诊，第二列为人工盲评，3 条分歧经第三人先盲后明仲裁；不并入主批表 5-8、不拼 n=80、不合并 κ/p",
+      "source": "data/runs/baseline/common/batches/expansion_20261108/rq3/rq3_expansion_staleness_annotation.json",
+      "metrics_source": "data/runs/baseline/common/batches/expansion_20261108/rq3/rq3_expansion_metrics.json"
+    }
+  }
+}
