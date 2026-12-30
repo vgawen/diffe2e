@@ -15,7 +15,8 @@
 //   --select-repeats=5   稳态增量选测重复次数
 //   --measure-full       每个过渡也实跑全量 34 条（默认复用 baseline 的全量 profile 110.84s，见 actual_desktop_rq4.json）
 //   --plan-only / --measure-only / --force-plan
-//   --install            每个过渡 checkout 后执行 adapter.installCmd（若依赖未装/跨版本需要）
+//   --no-install        跳过每个过渡 checkout 后的依赖安装（默认会执行 adapter.installCmd，
+//                       因为不同历史提交的依赖状态可能不一致；已装好可用此开关省时）
 //
 // 产物（data/runs/<RUN>/rq4_cost/real/）：
 //   actual_desktop_three_strategy_plan.json      选中清单（file/graph）+ 覆盖快照索引
@@ -88,7 +89,7 @@ const measureFull = !!arg('measure-full');
 const planOnly = !!arg('plan-only');
 const measureOnly = !!arg('measure-only');
 const forcePlan = !!arg('force-plan');
-const doInstall = !!arg('install');
+const doInstall = !argv.includes('--no-install'); // default on: different commits need matching deps
 const adapter = loadAdapter(adapterPath);
 
 const SRC_EXT = /\.(ts|tsx|js|jsx|mjs|cjs|svelte)$/;
@@ -254,7 +255,15 @@ function buildPlan() {
     if (!res.ok) console.warn(`  [plan] ${tag} 覆盖采集命令非零退出（${res.err.slice(0, 120)}），仍尝试读取覆盖`);
     const covMap = loadCovFunc(covAbs);
     const allTests = Object.keys(covMap).sort();
-    if (!allTests.length) throw new Error(`${tag}: V_old 覆盖为空，无法重算选中清单（检查 tldraw/actual 的测试命令与依赖）`);
+    if (!allTests.length) throw new Error(`${tag}: V_old 覆盖为空，无法重算选中清单（检查测试命令与依赖安装）`);
+    const expFull = r.vold_tests;
+    if (expFull && allTests.length !== expFull) {
+      throw new Error(`${tag}: V_old 覆盖只采集到 ${allTests.length}/${expFull} 条测试（测试套件未跑完整，看 Vite/Playwright 报错，通常是依赖未装好）`);
+    }
+    const funcCount = allTests.reduce((n, t) => n + Object.keys(covMap[t].funcs || {}).length, 0);
+    if (!funcCount) {
+      throw new Error(`${tag}: V_old 覆盖里没有任何函数名（funcs 为空），无法做四层归因；检查页面是否真的加载成功`);
+    }
     fs.writeFileSync(path.join(COV_DIR, snap), JSON.stringify(covMap));
     // file-level baseline only needs per-test FILE coverage (no funcs), keep a light snapshot for T_select timing
     const filesOnly = Object.fromEntries(Object.entries(covMap).map(([t, v]) => [t, v.files]));
