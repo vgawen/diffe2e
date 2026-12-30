@@ -44,9 +44,16 @@ function loadCovFunc(covAbs) {
     if (!f.endsWith('.json') || f.startsWith('_')) continue;
     let o; try { o = JSON.parse(fs.readFileSync(path.join(covAbs, f), 'utf8')); } catch { continue; }
     if (!o.test) continue;
-    // coverage keys are LEAF-relative (src/…); the diff is REPO-relative
-    // (packages/desktop-client/src/…) — map them into the same namespace.
-    const toRepo = (p) => mapLeafRelToRepoRel(norm(p), adapter.srcGlob);
+    // coverage keys are usually LEAF-relative (src/…), but multi-root adapters
+    // (tldraw: injectUrlRoot + fsRoots) already emit REPO-relative paths
+    // (apps/examples/src/…, packages/tldraw/src/…). Map leaf-relative paths into
+    // the repo namespace, but keep paths that already start with a source root.
+    const srcRoots = (Array.isArray(adapter.srcGlobs) ? adapter.srcGlobs : [adapter.srcGlob])
+      .map((g) => String(g).replace(/\/+$/, '') + '/');
+    const toRepo = (p) => {
+      const n = norm(p);
+      return srcRoots.some((g) => n.startsWith(g)) ? n : mapLeafRelToRepoRel(n, adapter.srcGlob);
+    };
     const funcs = {};
     for (const [k, names] of Object.entries(o.funcs || {})) funcs[toRepo(k)] = names;
     map[o.test] = { files: (o.files || []).map(toRepo), funcs };
