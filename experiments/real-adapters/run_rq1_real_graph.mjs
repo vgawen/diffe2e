@@ -2,7 +2,10 @@
 // coverage on V_old / V_new, attribute the diff (functions / variables / routes),
 // and compare graph-selection against the file-level coverage baseline.
 //
-// Usage: node experiments/real-adapters/run_rq1_real_graph.mjs <adapter.json> [maxTransitions]
+// Usage: node experiments/real-adapters/run_rq1_real_graph.mjs <adapter.json> [maxTransitions] [--layers]
+//   --layers: also compute the 5 controlled-style layer ablation variants on each
+//             transition and write <name>_rq1_layers.jsonl + <name>_rq1_layers_summary.json
+//             (meaningful for adapters whose coverage fixture records funcs, e.g. actual_desktop).
 //
 // Requires: repo cloned at adapter.repoDir, deps installed (installLive), Playwright
 // browsers available. Writes data/runs/<run>/rq1_selection/real/<name>_rq1_graph.jsonl.
@@ -13,7 +16,9 @@ import { execSync } from 'node:child_process';
 import { loadAdapter, gitIn, checkoutSha, installLive, injectCdpCoverage, runSuiteLive } from './engine.mjs';
 import { Graph } from '../../core/src/graph/graph.mjs';
 import { addTestEdges } from '../../core/src/graph/testEdges.mjs';
-import { selectAffected, routeDiff } from '../../core/src/graph/select.mjs';
+import { selectAffected, routeDiff, buildReaders, isSafelyNarrowable } from '../../core/src/graph/select.mjs';
+import { bootstrapCI, wilcoxonP, cliffsDelta, mean as statMean } from '../../core/src/stats.mjs';
+import assert from 'node:assert';
 import { changedEntitiesFromCode } from '../../core/src/astEntities.mjs';
 import { isCommentOnlyChange, isTestPath, resolveEntityNode } from '../../core/src/graph/attribution.mjs';
 import { parseUnifiedDiff } from '../../core/src/diff.mjs';
@@ -27,9 +32,11 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.join(here, '..', '..', 'data', 'runs', RUN_ID, 'rq1_selection', 'real');
 const norm = (p) => String(p || '').replace(/^\/+/, '');
 
-const adapterFile = process.argv[2];
-const maxN = parseInt(process.argv[3] || '9', 10);
-if (!adapterFile) { console.error('usage: run_rq1_real_graph.mjs <adapter.json> [maxN]'); process.exit(1); }
+const LAYERS = process.argv.includes('--layers');
+const positional = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const adapterFile = positional[0];
+const maxN = parseInt(positional[1] || '9', 10);
+if (!adapterFile) { console.error('usage: run_rq1_real_graph.mjs <adapter.json> [maxN] [--layers]'); process.exit(1); }
 const adapter = loadAdapter(adapterFile);
 
 // read transitions from the existing file-level RQ1 dataset (prev/sha/changed)
@@ -89,7 +96,8 @@ function ensureCommit(sha) {
 // Pin the Chromium revision to avoid browser-version drift; install it after deps.
 function ensureBrowser() {
   const cmd = adapter.testOneCmd.replace(/ --?workers?=\d+/, '').replace(/\bplaywright test\b.*$/, 'playwright install chromium');
-  try { execSync(cmd, { cwd: adapter.runAbs, stdio: 'pipe', timeout: 600000 }); } catch { /* best effort */ }
+  const env = { ...process.env, PATH: `${path.join(adapter.repoAbs, 'node_modules', '.bin')}${path.delimiter}${process.env.PATH || ''}` };
+  try { execSync(cmd, { cwd: adapter.runAbs, env, stdio: 'pipe', timeout: 600000 }); } catch { /* best effort */ }
 }
 
 // Parse a Playwright JSON report into { "<file> > <title>": 'pass'|'fail' } so the
@@ -144,10 +152,104 @@ function changedEntities(prev, sha, graph) {
   return { files: parsed.files, fns, vars, routes, fallbackFiles };
 }
 
+// Control which of the four attribution layers (+ fallback/config) are active.
+// Mirrors experiments/rq1_selection/run_ablation_layers.mjs so the real-project
+// --layers ablation uses exactly the same variant definitions as the controlled table.
+function selectWithLayers(graph, params, opts) {
+  const {
+    changedFns = new Set(), changedVars = new Set(), changedRoutes = new Set(),
+    routeChanges = { added: [], removed: [], modified: [] },
+    configChanged = false, allTests = [], fallbackFiles = new Set(),
+  } = params;
+  const { useFn = true, useVar = true, useRoute = true, useFallback = true, useConfig = true } = opts;
+
+  if (useConfig && configChanged) {
+    return { sel: new Set(allTests), fallbackTriggered: true };
+  }
+
+  const byId = new Map(graph.nodes.map((n) => [n.id, n]));
+  const { readers, routeTableVars } = buildReaders(graph);
+  const affectedFns = useFn ? new Set(changedFns) : new Set();
+  const fbFiles = useFallback ? new Set(fallbackFiles) : new Set();
+
+  if (!useFn && useFallback) {
+    for (const fnId of changedFns) {
+      const f = byId.get(fnId)?.file;
+      if (f) fbFiles.add(f);
+    }
+  }
+
+  for (const v of changedVars) {
+    if (routeTableVars.has(v)) {
+      if (!useRoute && useFallback) {
+        const f = byId.get(v)?.file;
+        if (f) fbFiles.add(f);
+      }
+      continue;
+    }
+    if (useVar && readers.has(v) && isSafelyNarrowable(graph, v)) {
+      for (const fn of readers.get(v)) affectedFns.add(fn);
+    } else if (useFallback) {
+      const f = byId.get(v)?.file;
+      if (f) fbFiles.add(f);
+    }
+  }
+
+  const sel = new Set();
+  for (const e of graph.edges) {
+    if (e.kind === 'executes' && affectedFns.has(e.target)) sel.add(e.source);
+    if (useRoute && e.kind === 'navigates' && changedRoutes.has(e.target)) sel.add(e.source);
+  }
+
+  if (useRoute) {
+    const changedRouteNames = new Set([...routeChanges.removed, ...routeChanges.modified]);
+    if (changedRouteNames.size) {
+      for (const e of graph.edges) {
+        if (e.kind !== 'navigates') continue;
+        const rn = byId.get(e.target);
+        if (rn && changedRouteNames.has(rn.name)) sel.add(e.source);
+      }
+    }
+  } else if (useFallback) {
+    for (const rId of changedRoutes) {
+      const f = byId.get(rId)?.file;
+      if (f) fbFiles.add(f);
+    }
+  }
+
+  if (useFallback && fbFiles.size) {
+    const testFiles = new Map();
+    const addFile = (test, file) => {
+      if (!file) return;
+      if (!testFiles.has(test)) testFiles.set(test, new Set());
+      testFiles.get(test).add(file);
+    };
+    for (const e of graph.edges) {
+      if (e.kind === 'coversFile' || e.kind === 'executes' || e.kind === 'navigates') {
+        addFile(e.source, byId.get(e.target)?.file);
+      }
+    }
+    for (const [test, files] of testFiles) {
+      if ([...fbFiles].some((f) => files.has(f))) sel.add(test);
+    }
+  }
+
+  return { sel, fallbackTriggered: fbFiles.size > 0 };
+}
+
+const LAYER_VARIANTS = [
+  { key: 'L0_file', label: '文件级覆盖基线（粗粒度对照）', rawFileBaseline: true },
+  { key: 'L1_fn_only', label: '仅第 1 层（函数执行边，关闭回退）', opts: { useFn: true, useVar: false, useRoute: false, useFallback: false, useConfig: false } },
+  { key: 'L1_fn_fb', label: '第 1 层函数级 + 保守回退（关变量/路由）', opts: { useFn: true, useVar: false, useRoute: false, useFallback: true, useConfig: true } },
+  { key: 'L2_fn_var_fb', label: '第 1+2 层（函数 + 变量引用 + 保守回退）', opts: { useFn: true, useVar: true, useRoute: false, useFallback: true, useConfig: true } },
+  { key: 'L4_full', label: '完整四层归因（函数+变量+路由+回退）', opts: { useFn: true, useVar: true, useRoute: true, useFallback: true, useConfig: true } },
+];
+
 async function main() {
   assertWritableRun(RUN_ID);
   fs.mkdirSync(outDir, { recursive: true });
   const out = [];
+  const layerRows = [];
   for (const t of transitions) {
     const tag = `${t.prev.slice(0, 7)}→${t.sha.slice(0, 7)}`;
     try {
@@ -187,9 +289,10 @@ async function main() {
       const allTests = [...new Set([...Object.keys(covOld), ...Object.keys(covNew)])];
       // affected oracle (coverage-based, V_new only) — same definition as the file-level run
       const affected = allTests.filter((id) => (covNew[id]?.files || []).some((f) => ch.files.includes(f)));
+      const routeChanges = routeDiff(graph, graphNew);
       const selGraph = selectAffected(graph, {
         changedFns: ch.fns, changedVars: ch.vars, changedRoutes: ch.routes,
-        routeChanges: routeDiff(graph, graphNew), allTests: allTests.map((x) => `test::${x}`),
+        routeChanges, allTests: allTests.map((x) => `test::${x}`),
         fallbackFiles: ch.fallbackFiles,
       });
       const selFile = allTests.filter((id) => (covOld[id]?.files || []).some((f) => ch.files.includes(f)));
@@ -207,6 +310,43 @@ async function main() {
       const hitG = aObs.filter((t) => selGraphIds.has(t)).length;
       const hitF = aObs.filter((t) => selFileIds.has(t)).length;
       const safetyEmp = (hit, sel) => aObs.length === 0 ? null : hit;
+
+      // Optional (--layers): same 5 layer-ablation variants as the controlled table.
+      let layers = null;
+      if (LAYERS) {
+        const params = {
+          changedFns: ch.fns, changedVars: ch.vars, changedRoutes: ch.routes,
+          routeChanges, configChanged: false,
+          allTests: allTests.map((x) => `test::${x}`), fallbackFiles: ch.fallbackFiles,
+        };
+        const evalSel = (sel, fallbackTriggered) => {
+          const s = new Set([...sel].map((x) => String(x).replace(/^test::/, '')));
+          const hit = affected.filter((t) => s.has(t)).length;
+          const hitEmp = aObs.filter((t) => s.has(t)).length;
+          return {
+            selected: s.size,
+            Reduction: S ? +(1 - s.size / S).toFixed(4) : 0,
+            Safety_cov: affected.length ? +(hit / affected.length).toFixed(4) : 1,
+            Precision_cov: s.size ? +(hit / s.size).toFixed(4) : null,
+            a_obs: aObs.length,
+            Safety_emp: aObs.length ? +(hitEmp / aObs.length).toFixed(4) : null,
+            fallbackTriggered: !!fallbackTriggered,
+          };
+        };
+        const official = [...selGraph].map((x) => String(x).replace(/^test::/, ''));
+        layers = { L0_file: evalSel(selFile, false) };
+        for (const v of LAYER_VARIANTS) {
+          if (v.rawFileBaseline) continue;
+          const res = selectWithLayers(graph, params, v.opts);
+          const selIds = [...res.sel].map((x) => String(x).replace(/^test::/, ''));
+          if (v.key === 'L4_full') {
+            assert.deepStrictEqual(selIds.slice().sort(), official.slice().sort(),
+              `L4_full mismatch at ${t.prev}->${t.sha}`);
+          }
+          layers[v.key] = evalSel(selIds, res.fallbackTriggered);
+        }
+        layerRows.push({ tag, full: S, changed_files: ch.files.length, a_obs: aObs.length, variants: layers });
+      }
       out.push({ tag, full: S, changed_files: ch.files.length, cov_only: m(selFile), graph: m(selGraph),
         a_obs: aObs.length,
         safety_emp_graph: aObs.length ? +(hitG / aObs.length).toFixed(4) : null,
@@ -233,6 +373,53 @@ async function main() {
     }
   }
   console.log(`written: ${outFile}`);
+
+  if (LAYERS) {
+    const layersFile = path.join(outDir, `${adapter.name}_rq1_layers.jsonl`);
+    fs.writeFileSync(layersFile, layerRows.map((r) => JSON.stringify(r)).join('\n') + '\n');
+    const baseReds = layerRows.map((r) => r.variants.L0_file.Reduction);
+    const summary = LAYER_VARIANTS.map((v) => {
+      const rows = layerRows.map((r) => r.variants[v.key]).filter(Boolean);
+      const reds = rows.map((r) => r.Reduction);
+      const ci = rows.length ? bootstrapCI(reds) : null;
+      const nePrec = rows.filter((r) => r.Precision_cov !== null);
+      const obsRows = rows.filter((r) => r.a_obs > 0);
+      const empRows = obsRows.filter((r) => r.Safety_emp !== null);
+      const wp = v.key === 'L0_file' || !rows.length ? null : wilcoxonP(reds.map((x, i) => [x, baseReds[i]]));
+      const cd = v.key === 'L0_file' || !rows.length ? null : cliffsDelta(reds, baseReds);
+      return {
+        key: v.key,
+        label: v.label,
+        transitions: rows.length,
+        total_selected: rows.reduce((s, r) => s + r.selected, 0),
+        total_full: rows.reduce((s, r) => s + r.full, 0),
+        Reduction: rows.length ? +statMean(reds).toFixed(4) : null,
+        Reduction_CI95: ci ? [ci.lo, ci.hi] : null,
+        Safety_cov: rows.length ? +statMean(rows.map((r) => r.Safety_cov)).toFixed(4) : null,
+        Precision_cov_nonempty: nePrec.length ? +statMean(nePrec.map((r) => r.Precision_cov)).toFixed(4) : null,
+        Precision_cov_n: nePrec.length,
+        SafetyEmp_obs: empRows.length ? +statMean(empRows.map((r) => r.Safety_emp)).toFixed(4) : null,
+        obs_transitions: obsRows.length,
+        fallback_transitions: rows.filter((r) => r.fallbackTriggered).length,
+        wilcoxon_p_vs_file: wp ? wp.p : null,
+        cliffs_delta_vs_file: cd,
+      };
+    });
+    const summaryFile = path.join(outDir, `${adapter.name}_rq1_layers_summary.json`);
+    fs.writeFileSync(summaryFile, JSON.stringify({ project: adapter.name, transitions: layerRows.length, summary }, null, 2));
+    console.log(`
+=== ${adapter.name} 逐层消融（--layers, n=${layerRows.length} 过渡）===`);
+    console.log('| 变体 | 缩减率（95% CI） | Safety_cov | Precision_cov | SafetyEmp | 回退过渡数 |');
+    console.log('|---|---:|---:|---:|---:|---:|');
+    for (const s of summary) {
+      if (s.transitions === 0) continue;
+      const prec = s.Precision_cov_nonempty === null ? '—' : `${s.Precision_cov_nonempty.toFixed(3)}（n=${s.Precision_cov_n}）`;
+      const emp = s.SafetyEmp_obs === null ? '—' : s.SafetyEmp_obs.toFixed(3);
+      console.log(`| ${s.key} | ${s.Reduction.toFixed(3)} (${s.Reduction_CI95[0].toFixed(3)}–${s.Reduction_CI95[1].toFixed(3)}) | ${s.Safety_cov.toFixed(3)} | ${prec} | ${emp} | ${s.fallback_transitions} |`);
+    }
+    console.log(`written layers: ${layersFile}`);
+    console.log(`written layers summary: ${summaryFile}`);
+  }
 }
 
 main();

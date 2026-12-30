@@ -126,8 +126,12 @@ export function runSuiteLive(adapter, spec = '') {
   const cmd = (spec ? adapter.testOneCmd.replace('{spec}', spec) : adapter.testAllCmd);
   const covAbs = path.join(adapter.runAbs, adapter.covRel);
   fs.rmSync(covAbs, { recursive: true, force: true });
+  // Workspace-linked CLIs (e.g. @playwright/test under Yarn) may live in the repo-root
+  // node_modules/.bin rather than the package-local one; prepend it so `corepack yarn
+  // playwright ...` resolves on a fresh checkout.
+  const env = { ...process.env, PATH: `${path.join(adapter.repoAbs, 'node_modules', '.bin')}${path.delimiter}${process.env.PATH || ''}` };
   let ok = true;
-  try { execSync(cmd, { cwd: adapter.runAbs, stdio: 'pipe' }); } catch { ok = false; }
+  try { execSync(cmd, { cwd: adapter.runAbs, env, stdio: 'pipe' }); } catch { ok = false; }
   return { ok, covAbs };
 }
 
