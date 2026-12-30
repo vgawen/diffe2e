@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // 实验准备：一条命令完成全部环境准备 —— core 依赖、受控主体（自动克隆并调用
-// ../diffe2e-subject/prepare.mjs：依赖 / Chromium / 25-commit work 历史）、外部仓库克隆。
+// ../diffe2e-subject/prepare.mjs：依赖 / Chromium / 25-commit work 历史）、外部仓库克隆与依赖安装
+// （mermaid-live-editor、actual、tldraw）。
 // 注：已移除旧版 RQ3 修复实验的 ReproBreak 基准及 4 个被测仓库（新版论文仅保留测试选择实验）。
 //
 // 用法：
@@ -202,18 +203,46 @@ if (!SKIP.split(',').includes('subject')) {
 }
 
 // ---------- 4. 全量仓库克隆 ----------
+// 固定在论文 baseline 回放窗口的终点提交，避免最新 HEAD 的 engines/依赖要求漂移
+// （例如 mermaid HEAD 要求 Node >=26，而 baseline 的 6 个提交只要求 Node >=24.16）。
+function checkoutPinned(key, dest, ref) {
+  info(`${key}: checkout ${ref}`);
+  try { run(`git cat-file -e ${ref}^{commit}`, dest, 60000); }
+  catch { info(`${key}: 本地无 ${ref}，尝试 fetch --depth=1`); run(`git fetch --depth=1 origin ${ref}`, dest, 600000); }
+  run(`git checkout -q ${ref}`, dest);
+  ok(`${key} 已切到 ${ref}（detached HEAD）`);
+}
+
 const REPOS = [
   // 真实项目回放（RQ1 real / RQ2 real 样本）
-  { key: 'mermaid', url: 'https://github.com/mermaid-js/mermaid-live-editor.git', dest: ext('real-projects', 'mermaid-live-editor') },
+  { key: 'mermaid', url: 'https://github.com/mermaid-js/mermaid-live-editor.git', dest: ext('real-projects', 'mermaid-live-editor'),
+    checkout: '7f08e5b',
+    after: () => {
+      info('mermaid: corepack pnpm install');
+      run('npm_config_engine_strict=false corepack pnpm install', ext('real-projects', 'mermaid-live-editor'), 3600000);
+      ok('mermaid 依赖安装完成');
+    } },
   { key: 'actual', url: 'https://github.com/actualbudget/actual.git', dest: ext('real-projects', 'actual'),
     after: () => { info('actual: corepack yarn install'); run('corepack yarn install', ext('real-projects', 'actual'), 3600000); ok('actual 依赖安装完成'); } },
+  { key: 'tldraw', url: 'https://github.com/tldraw/tldraw.git', dest: ext('real-projects', 'tldraw'),
+    checkout: '2d72105',
+    after: () => {
+      info('tldraw: corepack pnpm install --filter ./apps/examples...');
+      run("npm_config_engine_strict=false corepack pnpm install --filter './apps/examples...' --frozen-lockfile --ignore-scripts --prefer-offline",
+        ext('real-projects', 'tldraw'), 3600000);
+      ok('tldraw 依赖安装完成');
+    } },
 ];
 
 for (const r of REPOS) {
   if (SKIP.split(',').includes(r.key)) { info(`跳过 ${r.key}（--skip）`); continue; }
   steps.push({
     group: 'repos', name: `克隆 · ${r.key}`,
-    check: () => { if (cloneFull(r.url, r.dest) && r.after) r.after(); },
+    check: () => {
+      if (!cloneFull(r.url, r.dest)) return;
+      if (r.checkout) checkoutPinned(r.key, r.dest, r.checkout);
+      if (r.after) r.after();
+    },
   });
 }
 
@@ -236,6 +265,7 @@ const summary = [
   ['subject：work（25 commit）', exists(path.join(SUBJECT_DIR, 'work/.git'))],
   ['external/real-projects/mermaid-live-editor', exists(ext('real-projects', 'mermaid-live-editor', '.git'))],
   ['external/real-projects/actual', exists(ext('real-projects', 'actual', '.git'))],
+  ['external/real-projects/tldraw', exists(ext('real-projects', 'tldraw', '.git'))],
 ];
 for (const [k, v] of summary) (v ? ok : warn)(k);
 
