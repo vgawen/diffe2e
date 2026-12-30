@@ -1,20 +1,20 @@
 #!/usr/bin/env node
 // 实验准备：一条命令完成全部环境准备 —— core 依赖、受控主体（自动克隆并调用
-// ../diffe2e-subject/prepare.mjs：依赖 / Chromium / 25-commit work 历史）、外部仓库克隆、数据校验。
+// ../diffe2e-subject/prepare.mjs：依赖 / Chromium / 25-commit work 历史）、外部仓库克隆。
+// 注：已移除旧版 RQ3 修复实验的 ReproBreak 基准及 4 个被测仓库（新版论文仅保留测试选择实验）。
 //
 // 用法：
 //   node prepare.mjs                 # 幂等：已就绪的步骤自动跳过
 //   node prepare.mjs --force         # 强制重装/重克隆
-//   node prepare.mjs --only=deps,repos  # 只做指定组（deps|subject|repos|data，可逗号分隔）
+//   node prepare.mjs --only=deps,repos  # 只做指定组（deps|subject|repos，可逗号分隔）
 //   node prepare.mjs --skip=actual,subject  # 跳过指定仓库 / 受控主体
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { ext, reprobreakBreaks, SUBJECT_DIR } from './experiments/lib/paths.mjs';
+import { ext, SUBJECT_DIR } from './experiments/lib/paths.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const RUN_ID = process.env.DIFFE2E_RUN || 'baseline';
 const SUBJECT_REPO = 'https://github.com/vgawen/diffe2e-subject.git';
 const args = process.argv.slice(2);
 const FORCE = args.includes('--force');
@@ -207,14 +207,7 @@ const REPOS = [
   { key: 'mermaid', url: 'https://github.com/mermaid-js/mermaid-live-editor.git', dest: ext('real-projects', 'mermaid-live-editor') },
   { key: 'actual', url: 'https://github.com/actualbudget/actual.git', dest: ext('real-projects', 'actual'),
     after: () => { info('actual: corepack yarn install'); run('corepack yarn install', ext('real-projects', 'actual'), 3600000); ok('actual 依赖安装完成'); } },
-  // ReproBreak 基准仓库与端到端修复（RQ3）的 4 个被测仓库
-  { key: 'reprobreak', url: 'https://github.com/rub-sq/ReproBreak.git', dest: ext('reprobreak', 'ReproBreak') },
-  { key: 'slickgrid', url: 'https://github.com/ghiscoding/angular-slickgrid.git', dest: ext('reprobreak', 'aut', 'ghiscoding__angular-slickgrid') },
-  { key: 'koenig', url: 'https://github.com/tryghost/koenig.git', dest: ext('reprobreak', 'aut', 'tryghost__koenig') },
-  { key: 'openmct', url: 'https://github.com/nasa/openmct.git', dest: ext('reprobreak', 'aut', 'nasa__openmct') },
-  { key: 'playwright', url: 'https://github.com/microsoft/playwright.git', dest: ext('reprobreak', 'aut', 'microsoft__playwright') },
 ];
-const AUT_REPOS = REPOS.filter((r) => ['slickgrid', 'koenig', 'openmct', 'playwright'].includes(r.key));
 
 for (const r of REPOS) {
   if (SKIP.split(',').includes(r.key)) { info(`跳过 ${r.key}（--skip）`); continue; }
@@ -224,19 +217,8 @@ for (const r of REPOS) {
   });
 }
 
-// ---------- 5. 数据文件自检 ----------
-steps.push({
-  group: 'data', name: 'ReproBreak 断裂数据',
-  check: () => {
-    const p = reprobreakBreaks(RUN_ID);
-    if (!exists(p)) throw new Error(`缺少 ${path.relative(ROOT, p)}（应随仓库提交；如需重建见 reprobreak_db.mjs）`);
-    const n = JSON.parse(fs.readFileSync(p, 'utf8')).length;
-    ok(`reprobreak_breaks.json：${n} 条断裂`);
-  },
-});
-
 // ---------- 执行 ----------
-const groups = ['deps', 'subject', 'repos', 'data'];
+const groups = ['deps', 'subject', 'repos'];
 for (const g of groups) {
   if (ONLY_GROUPS && !ONLY_GROUPS.includes(g)) continue;
   console.log(`\n\x1b[1m[${g}]\x1b[0m`);
@@ -254,9 +236,6 @@ const summary = [
   ['subject：work（25 commit）', exists(path.join(SUBJECT_DIR, 'work/.git'))],
   ['external/real-projects/mermaid-live-editor', exists(ext('real-projects', 'mermaid-live-editor', '.git'))],
   ['external/real-projects/actual', exists(ext('real-projects', 'actual', '.git'))],
-  ['external/reprobreak/ReproBreak', exists(ext('reprobreak', 'ReproBreak', '.git'))],
-  ['external/reprobreak/aut（4 仓）', AUT_REPOS.every((r) => exists(path.join(r.dest, '.git')))],
-  ['reprobreak_breaks.json（449 条）', exists(reprobreakBreaks(RUN_ID))],
 ];
 for (const [k, v] of summary) (v ? ok : warn)(k);
 
