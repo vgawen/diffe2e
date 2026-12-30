@@ -12,7 +12,7 @@
   ],
   "historyLimit": 600,
   "specGlob": "e2e/tests",
-  "installCmd": "cd ../.. && COREPACK_ENABLE_DOWNLOAD_PROMPT=0 npm_config_engine_strict=false corepack pnpm install --filter './apps/examples...' --frozen-lockfile --ignore-scripts --prefer-offline",
+  "installCmd": "cd ../.. && COREPACK_ENABLE_DOWNLOAD_PROMPT=0 npm_config_engine_strict=false corepack pnpm install --filter '{./apps/examples}...' --frozen-lockfile --ignore-scripts --prefer-offline",
   "injectCoverage": "cdp",
   "injectMode": "page",
   "fixtureImport": "../fixtures/fixtures",

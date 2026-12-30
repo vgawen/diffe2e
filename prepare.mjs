@@ -113,6 +113,17 @@ steps.push({
   },
 });
 
+// corepack shim：真实项目 Playwright 配置的 webServer 会调用裸 `pnpm`（mermaid）或 `yarn`（actual），
+// 仅靠 `corepack pnpm ...` 不会在 PATH 里生成 pnpm 命令，这里显式启用。
+steps.push({
+  group: 'deps', name: 'corepack shim（pnpm / yarn）',
+  check: () => {
+    try { run('corepack enable pnpm', ROOT, 60000); run('corepack enable yarn', ROOT, 60000); }
+    catch { throw new Error('corepack enable 失败（Node 安装目录不可写？）请手动执行：corepack enable pnpm && corepack enable yarn'); }
+    ok('pnpm / yarn shim 已启用（Playwright webServer 可直接调用 pnpm）');
+  },
+});
+
 // ---------- 2. 依赖安装 ----------
 for (const dir of ['core']) {
   steps.push({
@@ -227,10 +238,17 @@ const REPOS = [
   { key: 'tldraw', url: 'https://github.com/tldraw/tldraw.git', dest: ext('real-projects', 'tldraw'),
     checkout: '2d72105',
     after: () => {
-      info('tldraw: corepack pnpm install --filter ./apps/examples...');
-      run("npm_config_engine_strict=false corepack pnpm install --filter './apps/examples...' --frozen-lockfile --ignore-scripts --prefer-offline",
+      info("tldraw: corepack pnpm install --filter '{./apps/examples}...'");
+      // 目录选择器 + 依赖展开必须写成 '{./apps/examples}...'：pnpm 12 把 './apps/examples...'
+      // 当成字面路径，只装 apps/examples 自身，不会装 packages/tldraw 等 workspace 包的依赖，
+      // 导致 Vite 运行时报 Failed to resolve import "@tldraw/editor"。
+      run("npm_config_engine_strict=false corepack pnpm install --filter '{./apps/examples}...' --frozen-lockfile --ignore-scripts --prefer-offline",
         ext('real-projects', 'tldraw'), 3600000);
-      ok('tldraw 依赖安装完成');
+      // 生成覆盖复跑专用的 untracked 配置（e2e/__cov_playwright.config.ts、vite.cov.config.ts），
+      // tldraw adapter 的 testOneCmd/testAllCmd 依赖它们；缺少时 Playwright 会立即失败并被记为 SKIP no_cov_vold。
+      info('tldraw: 生成覆盖复跑配置（init_tldraw_cov）');
+      run('node experiments/real-adapters/init_tldraw_cov.mjs', ROOT, 60000);
+      ok('tldraw 依赖安装完成 + 覆盖配置已生成');
     } },
 ];
 
