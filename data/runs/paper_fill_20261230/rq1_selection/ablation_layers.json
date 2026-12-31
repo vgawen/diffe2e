@@ -59,7 +59,7 @@
       "SafetyEmp_obs": 1,
       "PrecisionEmp_obs": 1,
       "obs_transitions": 4,
-      "fallback_transitions": 11,
+      "fallback_transitions": 9,
       "wilcoxon_p_vs_file": 0.0591,
       "cliffs_delta_vs_file": 0.2205
     },
@@ -80,9 +80,30 @@
       "SafetyEmp_obs": 1,
       "PrecisionEmp_obs": 1,
       "obs_transitions": 4,
-      "fallback_transitions": 7,
+      "fallback_transitions": 5,
       "wilcoxon_p_vs_file": 0.0591,
       "cliffs_delta_vs_file": 0.2205
+    },
+    {
+      "key": "L3_fn_var_route_nofb",
+      "label": "第 1+2+3 层（函数 + 变量 + 路由，关闭回退）",
+      "transitions": 24,
+      "total_selected": 16,
+      "total_full": 144,
+      "Reduction": 0.8889,
+      "Reduction_CI95": [
+        0.8472,
+        0.9305
+      ],
+      "Safety_cov": 0.5833,
+      "Precision_cov_nonempty": 1,
+      "Precision_cov_n": 14,
+      "SafetyEmp_obs": 1,
+      "PrecisionEmp_obs": 1,
+      "obs_transitions": 4,
+      "fallback_transitions": 0,
+      "wilcoxon_p_vs_file": 0.0059,
+      "cliffs_delta_vs_file": 0.5938
     },
     {
       "key": "L4_full",
@@ -101,7 +122,7 @@
       "SafetyEmp_obs": 1,
       "PrecisionEmp_obs": 1,
       "obs_transitions": 4,
-      "fallback_transitions": 2,
+      "fallback_transitions": 0,
       "wilcoxon_p_vs_file": 0.0059,
       "cliffs_delta_vs_file": 0.5938
     }
@@ -838,7 +859,7 @@
         "a_obs": 1,
         "safety_emp": 1,
         "precision_emp": 1,
-        "fallback_triggered": true
+        "fallback_triggered": false
       },
       {
         "tag": "c09",
@@ -994,7 +1015,7 @@
         "a_obs": 1,
         "safety_emp": 1,
         "precision_emp": 1,
-        "fallback_triggered": true
+        "fallback_triggered": false
       },
       {
         "tag": "c21",
@@ -1152,7 +1173,7 @@
         "a_obs": 1,
         "safety_emp": 1,
         "precision_emp": 1,
-        "fallback_triggered": true
+        "fallback_triggered": false
       },
       {
         "tag": "c09",
@@ -1308,7 +1329,7 @@
         "a_obs": 1,
         "safety_emp": 1,
         "precision_emp": 1,
-        "fallback_triggered": true
+        "fallback_triggered": false
       },
       {
         "tag": "c21",
@@ -1348,6 +1369,320 @@
         "safety_emp": null,
         "precision_emp": null,
         "fallback_triggered": true
+      },
+      {
+        "tag": "c24",
+        "type": "refactor_noise",
+        "full": 6,
+        "selected": 0,
+        "reduction": 1,
+        "safety_cov": 0,
+        "precision_cov": null,
+        "a_obs": 0,
+        "safety_emp": null,
+        "precision_emp": null,
+        "fallback_triggered": false
+      }
+    ],
+    "L3_fn_var_route_nofb": [
+      {
+        "tag": "c01",
+        "type": "ui_text",
+        "full": 6,
+        "selected": 1,
+        "reduction": 0.8333,
+        "safety_cov": 1,
+        "precision_cov": 1,
+        "a_obs": 0,
+        "safety_emp": null,
+        "precision_emp": null,
+        "fallback_triggered": false
+      },
+      {
+        "tag": "c02",
+        "type": "logic",
+        "full": 6,
+        "selected": 1,
+        "reduction": 0.8333,
+        "safety_cov": 1,
+        "precision_cov": 1,
+        "a_obs": 0,
+        "safety_emp": null,
+        "precision_emp": null,
+        "fallback_triggered": false
+      },
+      {
+        "tag": "c03",
+        "type": "new_feature_gap",
+        "full": 6,
+        "selected": 0,
+        "reduction": 1,
+        "safety_cov": 0,
+        "precision_cov": null,
+        "a_obs": 0,
+        "safety_emp": null,
+        "precision_emp": null,
+        "fallback_triggered": false
+      },
+      {
+        "tag": "c04",
+        "type": "multi_file",
+        "full": 6,
+        "selected": 0,
+        "reduction": 1,
+        "safety_cov": 0,
+        "precision_cov": null,
+        "a_obs": 0,
+        "safety_emp": null,
+        "precision_emp": null,
+        "fallback_triggered": false
+      },
+      {
+        "tag": "c05",
+        "type": "ui_text",
+        "full": 6,
+        "selected": 1,
+        "reduction": 0.8333,
+        "safety_cov": 1,
+        "precision_cov": 1,
+        "a_obs": 0,
+        "safety_emp": null,
+        "precision_emp": null,
+        "fallback_triggered": false
+      },
+      {
+        "tag": "c06",
+        "type": "logic",
+        "full": 6,
+        "selected": 1,
+        "reduction": 0.8333,
+        "safety_cov": 1,
+        "precision_cov": 1,
+        "a_obs": 0,
+        "safety_emp": null,
+        "precision_emp": null,
+        "fallback_triggered": false
+      },
+      {
+        "tag": "c07",
+        "type": "logic",
+        "full": 6,
+        "selected": 1,
+        "reduction": 0.8333,
+        "safety_cov": 1,
+        "precision_cov": 1,
+        "a_obs": 0,
+        "safety_emp": null,
+        "precision_emp": null,
+        "fallback_triggered": false
+      },
+      {
+        "tag": "c08",
+        "type": "locator_break",
+        "full": 6,
+        "selected": 1,
+        "reduction": 0.8333,
+        "safety_cov": 1,
+        "precision_cov": 1,
+        "a_obs": 1,
+        "safety_emp": 1,
+        "precision_emp": 1,
+        "fallback_triggered": false
+      },
+      {
+        "tag": "c09",
+        "type": "ui_text",
+        "full": 6,
+        "selected": 1,
+        "reduction": 0.8333,
+        "safety_cov": 1,
+        "precision_cov": 1,
+        "a_obs": 0,
+        "safety_emp": null,
+        "precision_emp": null,
+        "fallback_triggered": false
+      },
+      {
+        "tag": "c10",
+        "type": "refactor_noise",
+        "full": 6,
+        "selected": 0,
+        "reduction": 1,
+        "safety_cov": 0,
+        "precision_cov": null,
+        "a_obs": 0,
+        "safety_emp": null,
+        "precision_emp": null,
+        "fallback_triggered": false
+      },
+      {
+        "tag": "c11",
+        "type": "multi_file",
+        "full": 6,
+        "selected": 2,
+        "reduction": 0.6667,
+        "safety_cov": 1,
+        "precision_cov": 1,
+        "a_obs": 0,
+        "safety_emp": null,
+        "precision_emp": null,
+        "fallback_triggered": false
+      },
+      {
+        "tag": "c12",
+        "type": "route",
+        "full": 6,
+        "selected": 0,
+        "reduction": 1,
+        "safety_cov": 0,
+        "precision_cov": null,
+        "a_obs": 0,
+        "safety_emp": null,
+        "precision_emp": null,
+        "fallback_triggered": false
+      },
+      {
+        "tag": "c13",
+        "type": "new_feature_gap",
+        "full": 6,
+        "selected": 0,
+        "reduction": 1,
+        "safety_cov": 0,
+        "precision_cov": null,
+        "a_obs": 0,
+        "safety_emp": null,
+        "precision_emp": null,
+        "fallback_triggered": false
+      },
+      {
+        "tag": "c14",
+        "type": "logic",
+        "full": 6,
+        "selected": 0,
+        "reduction": 1,
+        "safety_cov": 0,
+        "precision_cov": null,
+        "a_obs": 0,
+        "safety_emp": null,
+        "precision_emp": null,
+        "fallback_triggered": false
+      },
+      {
+        "tag": "c15",
+        "type": "assertion_break",
+        "full": 6,
+        "selected": 1,
+        "reduction": 0.8333,
+        "safety_cov": 1,
+        "precision_cov": 1,
+        "a_obs": 1,
+        "safety_emp": 1,
+        "precision_emp": 1,
+        "fallback_triggered": false
+      },
+      {
+        "tag": "c16",
+        "type": "ui_text",
+        "full": 6,
+        "selected": 1,
+        "reduction": 0.8333,
+        "safety_cov": 1,
+        "precision_cov": 1,
+        "a_obs": 0,
+        "safety_emp": null,
+        "precision_emp": null,
+        "fallback_triggered": false
+      },
+      {
+        "tag": "c17",
+        "type": "logic",
+        "full": 6,
+        "selected": 0,
+        "reduction": 1,
+        "safety_cov": 0,
+        "precision_cov": null,
+        "a_obs": 0,
+        "safety_emp": null,
+        "precision_emp": null,
+        "fallback_triggered": false
+      },
+      {
+        "tag": "c18",
+        "type": "ui_text",
+        "full": 6,
+        "selected": 1,
+        "reduction": 0.8333,
+        "safety_cov": 1,
+        "precision_cov": 1,
+        "a_obs": 0,
+        "safety_emp": null,
+        "precision_emp": null,
+        "fallback_triggered": false
+      },
+      {
+        "tag": "c19",
+        "type": "new_feature_gap",
+        "full": 6,
+        "selected": 0,
+        "reduction": 1,
+        "safety_cov": 0,
+        "precision_cov": null,
+        "a_obs": 0,
+        "safety_emp": null,
+        "precision_emp": null,
+        "fallback_triggered": false
+      },
+      {
+        "tag": "c20",
+        "type": "locator_break",
+        "full": 6,
+        "selected": 1,
+        "reduction": 0.8333,
+        "safety_cov": 1,
+        "precision_cov": 1,
+        "a_obs": 1,
+        "safety_emp": 1,
+        "precision_emp": 1,
+        "fallback_triggered": false
+      },
+      {
+        "tag": "c21",
+        "type": "assertion_break",
+        "full": 6,
+        "selected": 1,
+        "reduction": 0.8333,
+        "safety_cov": 1,
+        "precision_cov": 1,
+        "a_obs": 1,
+        "safety_emp": 1,
+        "precision_emp": 1,
+        "fallback_triggered": false
+      },
+      {
+        "tag": "c22",
+        "type": "multi_file",
+        "full": 6,
+        "selected": 2,
+        "reduction": 0.6667,
+        "safety_cov": 1,
+        "precision_cov": 1,
+        "a_obs": 0,
+        "safety_emp": null,
+        "precision_emp": null,
+        "fallback_triggered": false
+      },
+      {
+        "tag": "c23",
+        "type": "route",
+        "full": 6,
+        "selected": 0,
+        "reduction": 1,
+        "safety_cov": 0,
+        "precision_cov": null,
+        "a_obs": 0,
+        "safety_emp": null,
+        "precision_emp": null,
+        "fallback_triggered": false
       },
       {
         "tag": "c24",
@@ -1466,7 +1801,7 @@
         "a_obs": 1,
         "safety_emp": 1,
         "precision_emp": 1,
-        "fallback_triggered": true
+        "fallback_triggered": false
       },
       {
         "tag": "c09",
@@ -1622,7 +1957,7 @@
         "a_obs": 1,
         "safety_emp": 1,
         "precision_emp": 1,
-        "fallback_triggered": true
+        "fallback_triggered": false
       },
       {
         "tag": "c21",

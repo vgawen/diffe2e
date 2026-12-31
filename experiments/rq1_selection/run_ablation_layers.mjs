@@ -201,6 +201,7 @@ const VARIANTS = [
   { key: 'L1_fn_only', label: '仅第 1 层（函数执行边，关闭回退）', opts: { useFn: true, useVar: false, useRoute: false, useFallback: false, useConfig: false } },
   { key: 'L1_fn_fb', label: '第 1 层函数级 + 保守回退（关变量/路由）', opts: { useFn: true, useVar: false, useRoute: false, useFallback: true, useConfig: true } },
   { key: 'L2_fn_var_fb', label: '第 1+2 层（函数 + 变量引用 + 保守回退）', opts: { useFn: true, useVar: true, useRoute: false, useFallback: true, useConfig: true } },
+  { key: 'L3_fn_var_route_nofb', label: '第 1+2+3 层（函数 + 变量 + 路由，关闭回退）', opts: { useFn: true, useVar: true, useRoute: true, useFallback: false, useConfig: false } },
   { key: 'L4_full', label: '完整四层归因（函数+变量+路由+回退）', opts: { useFn: true, useVar: true, useRoute: true, useFallback: true, useConfig: true } },
 ];
 
