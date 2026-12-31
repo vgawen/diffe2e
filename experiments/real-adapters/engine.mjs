@@ -122,14 +122,16 @@ export function changedSrcFiles(repo, prev, sha, srcGlob) {
   return [...new Set(files.filter((f) => globs.some((g) => f.startsWith(g)) && f !== '/dev/null'))];
 }
 
-export function runSuiteLive(adapter, spec = '') {
-  const cmd = (spec ? adapter.testOneCmd.replace('{spec}', spec) : adapter.testAllCmd);
+export function runSuiteLive(adapter, spec = '', opts = {}) {
+  let cmd = (spec ? adapter.testOneCmd.replace('{spec}', spec) : adapter.testAllCmd);
+  if (opts.reporter) cmd += ` --reporter=${opts.reporter}`;
   const covAbs = path.join(adapter.runAbs, adapter.covRel);
   fs.rmSync(covAbs, { recursive: true, force: true });
   // Workspace-linked CLIs (e.g. @playwright/test under Yarn) may live in the repo-root
   // node_modules/.bin rather than the package-local one; prepend it so `corepack yarn
   // playwright ...` resolves on a fresh checkout.
   const env = { ...process.env, PATH: `${path.join(adapter.repoAbs, 'node_modules', '.bin')}${path.delimiter}${process.env.PATH || ''}` };
+  if (opts.jsonOutput) env.PLAYWRIGHT_JSON_OUTPUT_NAME = opts.jsonOutput;
   let ok = true;
   try { execSync(cmd, { cwd: adapter.runAbs, env, stdio: 'pipe' }); } catch { ok = false; }
   return { ok, covAbs };

@@ -260,7 +260,11 @@ async function main() {
       if (!installLive(adapter)) { out.push({ tag, skipped: 'install_vold' }); console.log(`${tag} SKIP install_vold`); continue; }
       ensureBrowser();
       injectCdpCoverage(adapter);
-      const rOld = runSuiteLive(adapter);
+      // Playwright JSON reporter is needed for the outcome oracle (A_obs). The
+      // actual-budget config only declares html/list reporters, so ask for json
+      // explicitly and write it to rw-report.json when this adapter is replayed.
+      const reportOpts = adapter.name === 'actual_desktop' ? { reporter: 'json', jsonOutput: 'rw-report.json' } : {};
+      const rOld = runSuiteLive(adapter, '', reportOpts);
       const covOld = loadCovFunc(rOld.covAbs);
       const outOld = loadOutcomes(path.join(adapter.runAbs, 'rw-report.json'));
       if (!Object.keys(covOld).length) { out.push({ tag, skipped: 'no_cov_vold' }); console.log(`${tag} SKIP no_cov_vold`); continue; }
@@ -270,7 +274,7 @@ async function main() {
       if (!installLive(adapter)) { out.push({ tag, skipped: 'install_vnew' }); console.log(`${tag} SKIP install_vnew`); continue; }
       ensureBrowser();
       injectCdpCoverage(adapter);
-      const rNew = runSuiteLive(adapter);
+      const rNew = runSuiteLive(adapter, '', reportOpts);
       const covNew = loadCovFunc(rNew.covAbs);
       const outNew = loadOutcomes(path.join(adapter.runAbs, 'rw-report.json'));
 
