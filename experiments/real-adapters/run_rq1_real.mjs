@@ -86,18 +86,30 @@ function uiSignalSelect(adapter, prev, sha, changed) {
 
 async function main() {
   assertWritableRun(RUN_ID);
-  const adapterFile = process.argv[2];
-  if (!adapterFile) { console.error('usage: run_rq1_real.mjs <adapter.json> [maxTransitions]'); process.exit(1); }
-  const maxN = parseInt(process.argv[3] || '15', 10);
+  const argv = process.argv.slice(2);
+  const adapterFile = argv[0];
+  if (!adapterFile) { console.error('usage: run_rq1_real.mjs <adapter.json> [maxTransitions] [--pairs=<file.json>]'); process.exit(1); }
+  const pairsArg = argv.find((a) => a.startsWith('--pairs='));
+  const pairsFile = pairsArg ? pairsArg.slice('--pairs='.length) : null;
+  const positional = argv.filter((a) => !a.startsWith('--'));
+  const maxN = parseInt(positional[1] || '15', 10);
   const adapter = loadAdapter(adapterFile);
   fs.mkdirSync(OUT, { recursive: true });
   // adapters may declare several source roots (example app + engine package
   // loaded through Vite /@fs/); fall back to the single srcGlob.
   const srcGlobs = adapter.srcGlobs && adapter.srcGlobs.length ? adapter.srcGlobs : [adapter.srcGlob];
 
-  // pick commits that touched srcGlob, newest first, then chronological pairs
-  const log = gitIn(adapter.repoAbs, `log --format=%H -n ${adapter.historyLimit || 400} -- ${srcGlobs.join(' ')}`).trim().split('\n').filter(Boolean);
-  const shas = log.slice(0, maxN + 1).reverse(); // oldest..newest
+  let pairs;
+  if (pairsFile) {
+    const raw = JSON.parse(fs.readFileSync(pairsFile, 'utf8'));
+    pairs = raw.map((p) => ({ prev: p.prev, sha: p.sha }));
+  } else {
+    // pick commits that touched srcGlob, newest first, then chronological pairs
+    const log = gitIn(adapter.repoAbs, `log --format=%H -n ${adapter.historyLimit || 400} -- ${srcGlobs.join(' ')}`).trim().split('\n').filter(Boolean);
+    const shas = log.slice(0, maxN + 1).reverse(); // oldest..newest
+    pairs = [];
+    for (let i = 1; i < shas.length; i++) pairs.push({ prev: shas[i - 1], sha: shas[i] });
+  }
   const rows = [];
   const skips = [];
   const jsonlPath = path.join(OUT, `${adapter.name}_rq1.jsonl`);
@@ -117,8 +129,7 @@ async function main() {
     return ok;
   };
 
-  for (let i = 1; i < shas.length; i++) {
-    const prev = shas[i - 1], sha = shas[i];
+  for (const { prev, sha } of pairs) {
     const changed = changedSrcFiles(adapter.repoAbs, prev, sha, srcGlobs);
     if (!changed.length) continue;
     try {

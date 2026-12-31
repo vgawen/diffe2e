@@ -1,21 +1,21 @@
 {
   "project": "actual_desktop",
-  "n": 9,
+  "n": 19,
   "summary": {
     "coverage_only": {
-      "Reduction": 0.1111,
-      "Safety": 1,
-      "Precision": 1
+      "Reduction": 0.082,
+      "Safety": 1.0,
+      "Precision": 1.0
     },
     "uidiff_only": {
-      "Reduction": 0.8954,
-      "Safety": 0.2157,
-      "Precision": 1
+      "Reduction": 0.9505,
+      "Safety": 0.1022,
+      "Precision": 1.0
     },
     "dual": {
-      "Reduction": 0.1111,
-      "Safety": 1,
-      "Precision": 1
+      "Reduction": 0.082,
+      "Safety": 1.0,
+      "Precision": 1.0
     }
   }
 }
