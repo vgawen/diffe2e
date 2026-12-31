@@ -64,29 +64,6 @@
     "max": 948.3
   },
   "speedup_vs_cold_build": 48.93,
-  "model_62tests_net_saving_pct": [
-    {
-      "change": "新增路由（62 选 0）",
-      "t_run_s": 0,
-      "cold_9_1s_pct": 94.58,
-      "inc_raw_pct": 99.92,
-      "inc_with_resolve_pct": 99.65
-    },
-    {
-      "change": "修改内部共享常量（62 选 1）",
-      "t_run_s": 19.5,
-      "cold_9_1s_pct": 82.98,
-      "inc_raw_pct": 88.31,
-      "inc_with_resolve_pct": 88.04
-    },
-    {
-      "change": "修改导出共享文件（62 选 62 回退）",
-      "t_run_s": 168,
-      "cold_9_1s_pct": -5.42,
-      "inc_raw_pct": -0.08,
-      "inc_with_resolve_pct": -0.35
-    }
-  ],
   "rows": [
     {
       "tag": "8af35d7→061004b",
@@ -638,5 +615,36 @@
         "max": 600.6
       }
     }
-  ]
+  ],
+  "model_34tests_net_saving_pct": [
+    {
+      "change": "新增路由（34 选 0）",
+      "t_run_s": 0.0,
+      "cold_pct": 93.92,
+      "inc_raw_pct": 99.88,
+      "inc_with_resolve_pct": 99.46
+    },
+    {
+      "change": "修改内部共享常量（34 选 1）",
+      "t_run_s": 14.058,
+      "cold_pct": 81.24,
+      "inc_raw_pct": 87.19,
+      "inc_with_resolve_pct": 86.78
+    },
+    {
+      "change": "修改导出共享文件（34 选 34 回退）",
+      "t_run_s": 110.845,
+      "cold_pct": -6.08,
+      "inc_raw_pct": -0.12,
+      "inc_with_resolve_pct": -0.54
+    }
+  ],
+  "model_basis": {
+    "tests": 34,
+    "T_full_s": 110.845,
+    "T_run_one_s": 14.058,
+    "T_cold_s": 6.7344,
+    "T_inc_s": 0.1376,
+    "T_inc_with_resolve_s": 0.5948
+  }
 }

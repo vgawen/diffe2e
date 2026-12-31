@@ -290,17 +290,21 @@ const overallDiffRank = summarize(transitionRows.map((r) => r.T_diff_rank_ms.med
 const overallSelectInc = summarize(transitionRows.map((r) => r.T_select_inc_ms.median));
 const overallSelectIncRes = summarize(transitionRows.map((r) => r.T_select_inc_with_resolve_ms.median));
 
-// Plug into actual-budget 62-test boundary cost model (T_full=168.0s, T_run=[0, 19.5, 168.0])
-const T_FULL = 168.0;
-const T_COLD_BASELINE_S = 9.1;
+// Plug into the unified actual-budget 34-test boundary cost model:
+//   T_full = 110.845s (actual_desktop_rq4.json, median of 3 runs at 19cea1a)
+//   T_run  = [0, 14.058, 110.845] (single test: command-bar visuals, 3 runs median at 19cea1a)
+//   cold-start T_select = measured coldBuildStats.median (same 1,523-file snapshot)
+const T_FULL = 110.845;
+const T_RUN_ONE = 14.058;
+const T_COLD_BASELINE_S = coldBuildStats.median / 1000;
 const T_INC_S = overallSelectInc.median / 1000;
 const T_INC_RES_S = overallSelectIncRes.median / 1000;
 const netSaving = (tSel, tRun) => +((1 - (tSel + tRun) / T_FULL) * 100).toFixed(2);
 
 const modelTable = [
-  { change: '新增路由（62 选 0）', t_run_s: 0.0, cold_9_1s_pct: netSaving(T_COLD_BASELINE_S, 0), inc_raw_pct: netSaving(T_INC_S, 0), inc_with_resolve_pct: netSaving(T_INC_RES_S, 0) },
-  { change: '修改内部共享常量（62 选 1）', t_run_s: 19.5, cold_9_1s_pct: netSaving(T_COLD_BASELINE_S, 19.5), inc_raw_pct: netSaving(T_INC_S, 19.5), inc_with_resolve_pct: netSaving(T_INC_RES_S, 19.5) },
-  { change: '修改导出共享文件（62 选 62 回退）', t_run_s: 168.0, cold_9_1s_pct: netSaving(T_COLD_BASELINE_S, 168.0), inc_raw_pct: netSaving(T_INC_S, 168.0), inc_with_resolve_pct: netSaving(T_INC_RES_S, 168.0) },
+  { change: '新增路由（34 选 0）', t_run_s: 0.0, cold_pct: netSaving(T_COLD_BASELINE_S, 0), inc_raw_pct: netSaving(T_INC_S, 0), inc_with_resolve_pct: netSaving(T_INC_RES_S, 0) },
+  { change: '修改内部共享常量（34 选 1）', t_run_s: T_RUN_ONE, cold_pct: netSaving(T_COLD_BASELINE_S, T_RUN_ONE), inc_raw_pct: netSaving(T_INC_S, T_RUN_ONE), inc_with_resolve_pct: netSaving(T_INC_RES_S, T_RUN_ONE) },
+  { change: '修改导出共享文件（34 选 34 回退）', t_run_s: T_FULL, cold_pct: netSaving(T_COLD_BASELINE_S, T_FULL), inc_raw_pct: netSaving(T_INC_S, T_FULL), inc_with_resolve_pct: netSaving(T_INC_RES_S, T_FULL) },
 ];
 
 const outDir = path.join(here, '..', '..', 'data', 'runs', RUN_ID, 'rq4_cost', 'real');
@@ -318,7 +322,7 @@ fs.writeFileSync(outFile, JSON.stringify({
   steady_state_T_select_ms: overallSelectInc,
   steady_state_T_select_with_resolve_ms: overallSelectIncRes,
   speedup_vs_cold_build: +(coldBuildStats.median / Math.max(0.01, overallSelectInc.median)).toFixed(2),
-  model_62tests_net_saving_pct: modelTable,
+  model_34tests_net_saving_pct: modelTable,
   rows: transitionRows,
 }, null, 2));
 
@@ -328,10 +332,10 @@ console.log(`本机冷启动全量静态建图：${(coldBuildStats.median / 1000
 console.log(`稳态单提交增量选测（无 resolve，对齐 run_rq1_real_graph）：${T_INC_S.toFixed(3)} s（${overallSelectInc.median} ms，IQR ${overallSelectInc.iqr[0]}–${overallSelectInc.iqr[1]} ms）`);
 console.log(`稳态单提交增量选测（含跨文件 resolve）：${T_INC_RES_S.toFixed(3)} s（${overallSelectIncRes.median} ms）`);
 
-console.log('\n=== 表 4-10（62 用例边界模型）稳态增量列可直接填入值 ===\n');
-console.log('| 改动类型 | 冷启动 9.1s 上界净收益 | 稳态增量（无 resolve） | 稳态增量（含 resolve） |');
+console.log('\n=== 表 4-10（34 用例边界模型）稳态增量列可直接填入值 ===\n');
+console.log(`| 改动类型 | 冷启动建图中位 ${T_COLD_BASELINE_S.toFixed(2)}s 净收益 | 稳态增量（无 resolve） | 稳态增量（含 resolve） |`);
 console.log('|---|---:|---:|---:|');
 for (const m of modelTable) {
-  console.log(`| ${m.change} | ${m.cold_9_1s_pct.toFixed(1)}% | ${m.inc_raw_pct.toFixed(1)}% | ${m.inc_with_resolve_pct.toFixed(1)}% |`);
+  console.log(`| ${m.change} | ${m.cold_pct.toFixed(1)}% | ${m.inc_raw_pct.toFixed(1)}% | ${m.inc_with_resolve_pct.toFixed(1)}% |`);
 }
 console.log(`\n已写入：${outFile}`);
