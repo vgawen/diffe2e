@@ -46,61 +46,61 @@
       "key": "L1_fn_fb",
       "label": "第 1 层函数级 + 保守回退（关变量/路由）",
       "transitions": 9,
-      "total_selected": 208,
+      "total_selected": 79,
       "total_full": null,
-      "Reduction": 0.3203,
+      "Reduction": 0.7418,
       "Reduction_CI95": [
-        0.098,
-        0.6405
+        0.5033,
+        0.9347
       ],
-      "Safety_cov": 0.7908,
+      "Safety_cov": 0.3693,
       "Precision_cov_nonempty": 1,
-      "Precision_cov_n": 7,
+      "Precision_cov_n": 6,
       "SafetyEmp_obs": null,
       "obs_transitions": 0,
-      "fallback_transitions": 7,
-      "wilcoxon_p_vs_file": 0.3711,
-      "cliffs_delta_vs_file": 0.2099
+      "fallback_transitions": 2,
+      "wilcoxon_p_vs_file": 0.0225,
+      "cliffs_delta_vs_file": 0.716
     },
     {
       "key": "L2_fn_var_fb",
       "label": "第 1+2 层（函数 + 变量引用 + 保守回退）",
       "transitions": 9,
-      "total_selected": 208,
+      "total_selected": 79,
       "total_full": null,
-      "Reduction": 0.3203,
+      "Reduction": 0.7418,
       "Reduction_CI95": [
-        0.098,
-        0.6405
+        0.5033,
+        0.9347
       ],
-      "Safety_cov": 0.7908,
+      "Safety_cov": 0.3693,
       "Precision_cov_nonempty": 1,
-      "Precision_cov_n": 7,
+      "Precision_cov_n": 6,
       "SafetyEmp_obs": null,
       "obs_transitions": 0,
-      "fallback_transitions": 7,
-      "wilcoxon_p_vs_file": 0.3711,
-      "cliffs_delta_vs_file": 0.2099
+      "fallback_transitions": 2,
+      "wilcoxon_p_vs_file": 0.0225,
+      "cliffs_delta_vs_file": 0.716
     },
     {
       "key": "L4_full",
       "label": "完整四层归因（函数+变量+路由+回退）",
       "transitions": 9,
-      "total_selected": 208,
+      "total_selected": 79,
       "total_full": null,
-      "Reduction": 0.3203,
+      "Reduction": 0.7418,
       "Reduction_CI95": [
-        0.098,
-        0.6405
+        0.5033,
+        0.9347
       ],
-      "Safety_cov": 0.7908,
+      "Safety_cov": 0.3693,
       "Precision_cov_nonempty": 1,
-      "Precision_cov_n": 7,
+      "Precision_cov_n": 6,
       "SafetyEmp_obs": null,
       "obs_transitions": 0,
-      "fallback_transitions": 7,
-      "wilcoxon_p_vs_file": 0.3711,
-      "cliffs_delta_vs_file": 0.2099
+      "fallback_transitions": 2,
+      "wilcoxon_p_vs_file": 0.0225,
+      "cliffs_delta_vs_file": 0.716
     }
   ]
 }
