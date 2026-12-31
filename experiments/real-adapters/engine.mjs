@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { selectByGenericCoverage, toRepoRel } from '../../core/src/covpath.mjs';
 import { buildAffected } from '../../core/src/oracle.mjs';
 import { selectionMetrics } from '../../core/src/metrics.mjs';
-import { srcLeaf, mapLeafRelToRepoRel, rewriteImportFrom, relImportPath, covFixtureSource, covFixtureSourceUrlRoot, covFixtureSourceMulti, covWrapFixtureSource } from '../../core/src/covinject.mjs';
+import { srcLeaf, mapLeafRelToRepoRel, rewriteImportFrom, relImportPath, covFixtureSource, covFixtureSourceUrlRoot, covFixtureSourceMulti, covWrapFixtureSource, covWrapSharedFixtureSource, functionNamesFromSource } from '../../core/src/covinject.mjs';
 import { EXTERNAL_DIR } from '../lib/paths.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -81,13 +81,41 @@ export function injectCdpCoverage(adapter) {
   // 'newpage' mode: specs import a custom fixtures module and use browser.newPage.
   // 'page' mode (default): specs use the test-scoped `page` fixture; their import
   // source is fixtureImport (default '@playwright/test', or a custom './test').
-  const newpage = adapter.injectMode === 'newpage';
+  const sharedPage = adapter.injectMode === 'newpage-shared';
+  const newpage = adapter.injectMode === 'newpage' || sharedPage;
   const appImport = adapter.fixtureImport || (newpage ? './fixtures' : '@playwright/test');
   // multi mode: dev-server root (urlRoot) + workspace sources served via Vite
   // /@fs/<repoAbs>/<fsRoot>/... (adapter.fsRoots), both emitted repo-relative.
-  const fixtureSrc = newpage
-    ? covWrapFixtureSource(leaf, appImport)
-    : adapter.injectUrlRoot && adapter.fsRoots && adapter.fsRoots.length
+  let fixtureSrc;
+  if (sharedPage) {
+    // Build leaf-relative AST whitelist of REAL functions defined in each source file.
+    const wl = {};
+    const walk = (dir) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const f = path.join(dir, e.name);
+        if (e.isDirectory()) { if (e.name !== 'node_modules') walk(f); continue; }
+        if (!/\.(jsx?|tsx?|mjs|cjs)$/.test(e.name)) continue;
+        try {
+          const names = functionNamesFromSource(fs.readFileSync(f, 'utf8'), e.name);
+          if (names.length) {
+            const rel = path.relative(adapter.repoAbs, f).split(path.sep).join('/');
+            // path served by Vite relative to app root is <leaf>/<...>
+            const g = (Array.isArray(adapter.srcGlobs) && adapter.srcGlobs.length ? adapter.srcGlobs : [adapter.srcGlob])
+              .find((x) => rel === x || rel.startsWith(x.replace(/\/+$/, '') + '/'));
+            if (g) wl[leaf + '/' + rel.slice(g.replace(/\/+$/, '').length + 1)] = names;
+          }
+        } catch { /* keep going */ }
+      }
+    };
+    for (const g of (Array.isArray(adapter.srcGlobs) && adapter.srcGlobs.length ? adapter.srcGlobs : [adapter.srcGlob])) {
+      const abs = path.join(adapter.repoAbs, g);
+      if (fs.existsSync(abs)) walk(abs);
+    }
+    fixtureSrc = covWrapSharedFixtureSource(leaf, appImport, wl);
+  } else if (newpage) {
+    fixtureSrc = covWrapFixtureSource(leaf, appImport);
+  } else {
+    fixtureSrc = adapter.injectUrlRoot && adapter.fsRoots && adapter.fsRoots.length
       ? covFixtureSourceMulti({
         urlRoot: adapter.injectUrlRoot,
         fsRoots: adapter.fsRoots,
@@ -98,6 +126,7 @@ export function injectCdpCoverage(adapter) {
       : adapter.injectUrlRoot
         ? covFixtureSourceUrlRoot(adapter.injectUrlRoot, appImport, !!adapter.fixtureDefaultExport)
         : covFixtureSource(leaf, appImport, !!adapter.fixtureDefaultExport);
+  }
   fs.writeFileSync(fixtureAbs, fixtureSrc);
   const specRoot = path.join(adapter.runAbs, adapter.specGlob || injectDir);
   // 需要改写的导入源：默认只改 fixtureImport；某些项目的 spec 混用

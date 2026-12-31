@@ -1,0 +1,15 @@
+{
+  "name": "koenig_lexical",
+  "repoDir": "real-projects/koenig",
+  "runDir": "packages/koenig-lexical",
+  "srcGlob": "packages/koenig-lexical/src",
+  "specGlob": "test/e2e",
+  "installCmd": "cd ../.. && COREPACK_ENABLE_DOWNLOAD_PROMPT=0 yarn install --frozen-lockfile --ignore-scripts --ignore-engines --prefer-offline && YARN_IGNORE_ENGINES=1 yarn lerna run build --ignore @tryghost/koenig-lexical || true",
+  "injectCoverage": "cdp",
+  "injectMode": "newpage-shared",
+  "fixtureImport": "@playwright/test",
+  "rewriteFrom": ["@playwright/test"],
+  "covRel": "cov_pertest",
+  "testOneCmd": "COV_OUT=cov_pertest NODE_ENV=test node_modules/.bin/playwright test -c __cov_playwright.config.ts --project=chromium --workers=1 {spec}",
+  "testAllCmd": "COV_OUT=cov_pertest NODE_ENV=test node_modules/.bin/playwright test -c __cov_playwright.config.ts --project=chromium --workers=4"
+}
