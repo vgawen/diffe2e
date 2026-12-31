@@ -86,3 +86,11 @@ test('resolveEntityNode: variables only match variable nodes', () => {
   ]);
   assert.deepEqual(resolveEntityNode(g, 'src/a.ts', 'variable', 'x'), { id: 'src/a.ts::x', status: 'exact' });
 });
+
+test('resolveEntityNode: local variables never match a module-level variable', () => {
+  const g = G([
+    { id: 'src/a.ts::fn::local', kind: 'variable', name: 'local', file: 'src/a.ts' },
+    { id: 'src/a.ts::other::local', kind: 'variable', name: 'local', file: 'src/a.ts' },
+  ]);
+  assert.deepEqual(resolveEntityNode(g, 'src/a.ts', 'variable', 'local'), { id: null, status: 'missing' });
+});

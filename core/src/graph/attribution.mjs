@@ -35,7 +35,17 @@ const ts = require('typescript');
 export function resolveEntityNode(graph, file, kind, name) {
   const exactId = nodeId(file, kind === 'route' ? `route:${name}` : name);
   if (graph.nodes.some((n) => n.id === exactId)) return { id: exactId, status: 'exact' };
-  const want = kind === 'variable' ? new Set(['variable']) : new Set(['function', 'method']);
+  if (kind === 'variable') {
+    // Layer 2 (value-reference attribution) applies ONLY to module-level
+    // variables, whose node id is exactly `<file>::<name>`. Nested/local
+    // declarations have ids like `<file>::<fn>::<name>` and are already
+    // covered by the enclosing changed function (layer 1). They must NOT be
+    // matched by same-name fallback here, otherwise a local variable without
+    // static readers (or with duplicate local names -> ambiguous) triggers a
+    // spurious file-level fallback in selectAffected().
+    return { id: null, status: 'missing' };
+  }
+  const want = new Set(['function', 'method']);
   const cands = graph.nodes.filter((n) => n.file === file && n.name === name && want.has(n.kind));
   if (cands.length === 1) return { id: cands[0].id, status: 'unique' };
   if (cands.length > 1) return { id: null, status: 'ambiguous', candidates: cands.map((n) => n.id) };
