@@ -292,10 +292,10 @@ const overallSelectIncRes = summarize(transitionRows.map((r) => r.T_select_inc_w
 
 // Plug into the unified actual-budget 34-test boundary cost model:
 //   T_full = 110.845s (actual_desktop_rq4.json, median of 3 runs at 19cea1a)
-//   T_run  = [0, 14.058, 110.845] (single test: command-bar visuals, 3 runs median at 19cea1a)
+//   T_run  = [0, 13.712, 110.845] (single test: command-bar visuals, 3 runs median at 19cea1a)
 //   cold-start T_select = measured coldBuildStats.median (same 1,523-file snapshot)
 const T_FULL = 110.845;
-const T_RUN_ONE = 14.058;
+const T_RUN_ONE = 13.712;
 const T_COLD_BASELINE_S = coldBuildStats.median / 1000;
 const T_INC_S = overallSelectInc.median / 1000;
 const T_INC_RES_S = overallSelectIncRes.median / 1000;

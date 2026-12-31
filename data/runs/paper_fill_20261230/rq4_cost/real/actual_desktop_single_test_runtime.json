@@ -1,0 +1,25 @@
+{
+  "project": "actual_desktop",
+  "ref": "19cea1a",
+  "spec": "command-bar.test.ts",
+  "grep": "Check the command bar visuals",
+  "workers": 2,
+  "repeats": 3,
+  "command": "COV_OUT=cov_pertest COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack yarn playwright test --browser=chromium --workers=2 'command-bar.test.ts' --grep 'Check the command bar visuals'",
+  "runs_ms": [
+    13711.73,
+    13678.62,
+    13713.29
+  ],
+  "all_ok": true,
+  "median_ms": 13711.73,
+  "iqr_ms": [
+    13695.18,
+    13712.51
+  ],
+  "mean_ms": 13701.21,
+  "min_ms": 13678.62,
+  "max_ms": 13713.29,
+  "T_run_one_s": 13.712,
+  "note": "Single-test wall-clock runtime under the same non-instrumented Playwright template as T_full/T_run; used as T_run(1) in Table 4-10."
+}

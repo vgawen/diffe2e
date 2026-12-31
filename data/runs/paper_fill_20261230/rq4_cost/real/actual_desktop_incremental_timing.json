@@ -626,10 +626,10 @@
     },
     {
       "change": "修改内部共享常量（34 选 1）",
-      "t_run_s": 14.058,
-      "cold_pct": 81.24,
-      "inc_raw_pct": 87.19,
-      "inc_with_resolve_pct": 86.78
+      "t_run_s": 13.712,
+      "cold_pct": 81.55,
+      "inc_raw_pct": 87.51,
+      "inc_with_resolve_pct": 87.09
     },
     {
       "change": "修改导出共享文件（34 选 34 回退）",
@@ -642,7 +642,7 @@
   "model_basis": {
     "tests": 34,
     "T_full_s": 110.845,
-    "T_run_one_s": 14.058,
+    "T_run_one_s": 13.71173,
     "T_cold_s": 6.7344,
     "T_inc_s": 0.1376,
     "T_inc_with_resolve_s": 0.5948
