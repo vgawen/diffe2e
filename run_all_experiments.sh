@@ -10,6 +10,7 @@
 #   5. actual-budget 9 过渡四层归因 + --layers 逐层消融（run_rq1_real_graph）
 #   6. mermaid-live-editor 5 过渡四层归因回放
 #   7. tldraw-examples 12 过渡四层归因回放
+#   8. 表 4-1 全量耗时补测（controlled / mermaid / tldraw，各 3 次中位）
 #
 # 用法（在任意目录执行均可）：
 #   ./run_all_experiments.sh                       # 默认 run-id = paper_fill_YYYYMMDD
@@ -250,11 +251,11 @@ copy_if_missing "$BASELINE/rq1_selection/real/tldraw_examples_rq1.jsonl" "$TARGE
 # ---------------------------------------------------------------------------
 # 2. 受控对象：函数级覆盖采集 + 四层逐层消融（表 4-7）
 # ---------------------------------------------------------------------------
-run_stage "1/7 受控对象函数级覆盖采集（run_func_cov）" \
+run_stage "1/8 受控对象函数级覆盖采集（run_func_cov）" \
   "$TARGET/rq1_selection/func_cov_result.json" \
   node experiments/rq1_selection/run_func_cov.mjs
 
-run_stage "2/7 受控 24 过渡逐层消融（run_ablation_layers）" \
+run_stage "2/8 受控 24 过渡逐层消融（run_ablation_layers）" \
   "$TARGET/rq1_selection/ablation_layers.json" \
   node experiments/rq1_selection/run_ablation_layers.mjs
 
@@ -267,7 +268,7 @@ if [ "$DRY_RUN" != "1" ]; then
   echo "[PREP] actual 仓库切到 19cea1a（measure_incremental_graph 按当前 HEAD 统计）"
   git -C "$ACTUAL_REPO" checkout -f 19cea1a
 fi
-run_stage "3/7 actual-budget 稳态增量建图计时（measure_incremental_graph）" \
+run_stage "3/8 actual-budget 稳态增量建图计时（measure_incremental_graph）" \
   "$TARGET/rq4_cost/real/actual_desktop_incremental_timing.json" \
   node experiments/rq4_cost/measure_incremental_graph.mjs \
   experiments/real-adapters/adapters/actual_desktop.json 10 5 3
@@ -280,15 +281,15 @@ run_stage "3/7 actual-budget 稳态增量建图计时（measure_incremental_grap
 PLAN_FILE="$TARGET/rq4_cost/real/actual_desktop_three_strategy_plan.json"
 FINAL_FILE="$TARGET/rq4_cost/real/actual_desktop_three_strategy.json"
 if [ "$FORCE" = "1" ]; then
-  run_stage "4a/7 三策略成本：阶段1 采集覆盖/重算清单（--plan-only --force-plan）" \
+  run_stage "4a/8 三策略成本：阶段1 采集覆盖/重算清单（--plan-only --force-plan）" \
     "$PLAN_FILE" \
     node experiments/rq4_cost/measure_three_strategy_cost.mjs --plan-only --force-plan
 else
-  run_stage "4a/7 三策略成本：阶段1 采集覆盖/重算清单（--plan-only）" \
+  run_stage "4a/8 三策略成本：阶段1 采集覆盖/重算清单（--plan-only）" \
     "$PLAN_FILE" \
     node experiments/rq4_cost/measure_three_strategy_cost.mjs --plan-only
 fi
-run_stage "4b/7 三策略成本：阶段2 实测计时（--measure-only --measure-full）" \
+run_stage "4b/8 三策略成本：阶段2 实测计时（--measure-only --measure-full）" \
   "$FINAL_FILE" \
   node experiments/rq4_cost/measure_three_strategy_cost.mjs --measure-only --measure-full
 
@@ -301,11 +302,11 @@ ACTUAL_LAYERS_SUMMARY="$TARGET/rq1_selection/real/actual_desktop_rq1_layers_summ
 if [ "$DRY_RUN" != "1" ] && [ "$FORCE" != "1" ] \
    && [ -s "$ACTUAL_GRAPH" ] && graph_ok "$ACTUAL_GRAPH" 9 \
    && [ -s "$ACTUAL_LAYERS" ] && [ -s "$ACTUAL_LAYERS_SUMMARY" ]; then
-  echo "[SKIP] 5/7 actual-budget 四层归因 + --layers 逐层消融（已有有效输出）"
+  echo "[SKIP] 5/8 actual-budget 四层归因 + --layers 逐层消融（已有有效输出）"
 else
   echo ""
   echo "------------------------------------------------------------"
-  echo "[START] 5/7 actual-budget 四层归因 + --layers 逐层消融  ($(date '+%H:%M:%S'))"
+  echo "[START] 5/8 actual-budget 四层归因 + --layers 逐层消融  ($(date '+%H:%M:%S'))"
   echo "------------------------------------------------------------"
   run_cmd node experiments/real-adapters/run_rq1_real_graph.mjs \
     experiments/real-adapters/adapters/actual_desktop.json 9 --layers
@@ -318,14 +319,14 @@ else
       echo "[ERROR] actual-budget --layers 输出缺失：$ACTUAL_LAYERS / $ACTUAL_LAYERS_SUMMARY" >&2
       exit 1
     fi
-    echo "[OK] 5/7 actual-budget 四层归因 + --layers"
+    echo "[OK] 5/8 actual-budget 四层归因 + --layers"
   fi
 fi
 
 # ---------------------------------------------------------------------------
 # 6. mermaid-live-editor 5 过渡四层归因回放
 # ---------------------------------------------------------------------------
-run_graph_stage "6/7 mermaid-live-editor 5 过渡四层归因回放" \
+run_graph_stage "6/8 mermaid-live-editor 5 过渡四层归因回放" \
   "$TARGET/rq1_selection/real/mermaid_live_rq1_graph.jsonl" 5 \
   node experiments/real-adapters/run_rq1_real_graph.mjs \
   experiments/real-adapters/adapters/mermaid_live.json 5
@@ -336,7 +337,7 @@ run_graph_stage "6/7 mermaid-live-editor 5 过渡四层归因回放" \
 TLDRAW_GRAPH="$TARGET/rq1_selection/real/tldraw_examples_rq1_graph.jsonl"
 if [ "$DRY_RUN" != "1" ] && [ "$FORCE" != "1" ] \
    && [ -s "$TLDRAW_GRAPH" ] && graph_ok "$TLDRAW_GRAPH" 12; then
-  echo "[SKIP] 7/7 tldraw-examples 12 过渡四层归因回放（已有有效输出）"
+  echo "[SKIP] 7/8 tldraw-examples 12 过渡四层归因回放（已有有效输出）"
 else
   if [ "$DRY_RUN" != "1" ] && [ -e "$TLDRAW_GRAPH" ]; then
     echo "[WARN] tldraw 已有输出校验未通过，将重跑：$TLDRAW_GRAPH"
@@ -344,7 +345,7 @@ else
   fi
   echo ""
   echo "------------------------------------------------------------"
-  echo "[START] 7/7 tldraw-examples 12 过渡四层归因回放  ($(date '+%H:%M:%S'))"
+  echo "[START] 7/8 tldraw-examples 12 过渡四层归因回放  ($(date '+%H:%M:%S'))"
   echo "------------------------------------------------------------"
   # 确保多源覆盖配置已生成（init_tldraw_cov 写入两个 untracked 配置文件，幂等）
   run_cmd node experiments/real-adapters/init_tldraw_cov.mjs
@@ -355,12 +356,20 @@ else
       echo "[ERROR] tldraw graph 回放输出校验失败：$TLDRAW_GRAPH" >&2
       exit 1
     fi
-    echo "[OK] 7/7 tldraw-examples 四层归因回放"
+    echo "[OK] 7/8 tldraw-examples 四层归因回放"
   fi
 fi
 
 # ---------------------------------------------------------------------------
-# 8. 完成 + 输出清单
+# 8. 表 4-1 全量耗时补测（controlled / mermaid / tldraw）
+# ---------------------------------------------------------------------------
+TABLE41_SUMMARY="$TARGET/rq4_cost/real/table41_full_timing_summary.json"
+run_stage "8/8 表 4-1 全量耗时补测（controlled / mermaid / tldraw）" \
+  "$TABLE41_SUMMARY" \
+  node experiments/rq4_cost/measure_table41_full_timing.mjs
+
+# ---------------------------------------------------------------------------
+# 9. 完成 + 输出清单
 # ---------------------------------------------------------------------------
 echo ""
 echo "============================================================"
@@ -377,7 +386,8 @@ for f in \
   "$TARGET/rq1_selection/real/actual_desktop_rq1_layers.jsonl" \
   "$TARGET/rq1_selection/real/actual_desktop_rq1_layers_summary.json" \
   "$TARGET/rq1_selection/real/mermaid_live_rq1_graph.jsonl" \
-  "$TARGET/rq1_selection/real/tldraw_examples_rq1_graph.jsonl"; do
+  "$TARGET/rq1_selection/real/tldraw_examples_rq1_graph.jsonl" \
+  "$TARGET/rq4_cost/real/table41_full_timing_summary.json"; do
   [ -s "$f" ] && echo "  $f"
 done
 if [ "$DRY_RUN" != "1" ] && [ -n "${LOG:-}" ]; then

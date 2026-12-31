@@ -1,0 +1,6 @@
+{
+  "run_id": "table41_timing_20261231",
+  "created_at": "2026-12-31T01:11:21.331Z",
+  "input_from": "data/inputs/reprobreak_breaks.json",
+  "note": "Run scripts with DIFFE2E_RUN=table41_timing_20261231; results are written under data/runs/table41_timing_20261231/"
+}

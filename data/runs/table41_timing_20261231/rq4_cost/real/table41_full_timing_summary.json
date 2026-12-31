@@ -1,0 +1,52 @@
+{
+  "purpose": "table 4-1 full-suite wall-clock timings",
+  "measured_at": "2026-12-31T01:17:31.688Z",
+  "projects": [
+    {
+      "project": "controlled",
+      "commit": "c00",
+      "workers": 1,
+      "repeats": 3,
+      "runs_ms": [
+        1426,
+        1062,
+        1084
+      ],
+      "median_ms": 1084
+    },
+    {
+      "project": "mermaid_live",
+      "commit": "7f08e5b",
+      "workers": 2,
+      "repeats": 3,
+      "runs_ms": [
+        52401,
+        49636,
+        53280
+      ],
+      "median_ms": 52401,
+      "iqr_ms": [
+        51018.5,
+        52840.5
+      ],
+      "source_file": "mermaid_live_rq4.json"
+    },
+    {
+      "project": "tldraw_examples",
+      "commit": "2d72105",
+      "workers": 2,
+      "repeats": 3,
+      "runs_ms": [
+        38218,
+        37666,
+        37667
+      ],
+      "median_ms": 37667,
+      "iqr_ms": [
+        37666.5,
+        37942.5
+      ],
+      "source_file": "tldraw_examples_rq4.json"
+    }
+  ]
+}
