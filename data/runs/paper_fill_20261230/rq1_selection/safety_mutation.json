@@ -1,0 +1,301 @@
+{
+  "ref": "c00",
+  "operators": [
+    "string",
+    "condition",
+    "return"
+  ],
+  "total_source_files": 8,
+  "files_evaluated": 7,
+  "files_with_observable_effect": 7,
+  "mutants_evaluated": 17,
+  "mutants_with_observable_effect": 10,
+  "affected_obs_total": 11,
+  "mean_SafetyEmp": 1,
+  "mean_SafetyEmp_with_effect": 1,
+  "all_safe": true,
+  "total_misses": 0,
+  "baseline_failed": [],
+  "by_file": [
+    {
+      "file": "src/cart.js",
+      "mutants": 2,
+      "mutants_with_observable_effect": 1,
+      "affected_obs_total": 1,
+      "covered_functions": [
+        "render"
+      ]
+    },
+    {
+      "file": "src/home.js",
+      "mutants": 1,
+      "mutants_with_observable_effect": 1,
+      "affected_obs_total": 1,
+      "covered_functions": [
+        "render"
+      ]
+    },
+    {
+      "file": "src/login.js",
+      "mutants": 4,
+      "mutants_with_observable_effect": 1,
+      "affected_obs_total": 1,
+      "covered_functions": [
+        "render"
+      ]
+    },
+    {
+      "file": "src/orders.js",
+      "mutants": 1,
+      "mutants_with_observable_effect": 1,
+      "affected_obs_total": 1,
+      "covered_functions": [
+        "render"
+      ]
+    },
+    {
+      "file": "src/profile.js",
+      "mutants": 4,
+      "mutants_with_observable_effect": 2,
+      "affected_obs_total": 2,
+      "covered_functions": [
+        "render"
+      ]
+    },
+    {
+      "file": "src/search.js",
+      "mutants": 3,
+      "mutants_with_observable_effect": 2,
+      "affected_obs_total": 2,
+      "covered_functions": [
+        "render"
+      ]
+    },
+    {
+      "file": "src/util.js",
+      "mutants": 2,
+      "mutants_with_observable_effect": 2,
+      "affected_obs_total": 3,
+      "covered_functions": [
+        "formatPrice",
+        "lineTotal"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "file": "src/cart.js",
+      "function": "render",
+      "operator": "string_append",
+      "description": "可见文本 \"Your Cart\" -> \"Your Cart MUT\"",
+      "mutated_token": "Your Cart",
+      "selcov_count": 1,
+      "affected_obs_count": 1,
+      "affected_obs": [
+        "cart.spec.ts > cart adds an item and updates count and total"
+      ],
+      "SafetyEmp": 1
+    },
+    {
+      "file": "src/cart.js",
+      "function": "render",
+      "operator": "string_append",
+      "description": "可见文本 \"Add to cart\" -> \"Add to cart MUT\"",
+      "mutated_token": "Add to cart",
+      "selcov_count": 1,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1
+    },
+    {
+      "file": "src/home.js",
+      "function": "render",
+      "operator": "string_append",
+      "description": "可见文本 \"Welcome Home\" -> \"Welcome Home MUT\"",
+      "mutated_token": "Welcome Home",
+      "selcov_count": 1,
+      "affected_obs_count": 1,
+      "affected_obs": [
+        "home.spec.ts > home shows welcome title"
+      ],
+      "SafetyEmp": 1
+    },
+    {
+      "file": "src/login.js",
+      "function": "render",
+      "operator": "string_append",
+      "description": "可见文本 \"Login\" -> \"Login MUT\"",
+      "mutated_token": "Login",
+      "selcov_count": 1,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1
+    },
+    {
+      "file": "src/login.js",
+      "function": "render",
+      "operator": "string_append",
+      "description": "可见文本 \"Sign in\" -> \"Sign in MUT\"",
+      "mutated_token": "Sign in",
+      "selcov_count": 1,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1
+    },
+    {
+      "file": "src/login.js",
+      "function": "render",
+      "operator": "string_append",
+      "description": "字符串常量 \"Please enter a username\" -> \"Please enter a username MUT\"",
+      "mutated_token": "Please enter a username",
+      "selcov_count": 1,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1
+    },
+    {
+      "file": "src/login.js",
+      "function": "render",
+      "operator": "condition_invert",
+      "description": "三目条件反转: user.value -> !(user.value)",
+      "mutated_token": "user.value",
+      "selcov_count": 1,
+      "affected_obs_count": 1,
+      "affected_obs": [
+        "login.spec.ts > login greets the user after submit"
+      ],
+      "SafetyEmp": 1
+    },
+    {
+      "file": "src/orders.js",
+      "function": "render",
+      "operator": "string_append",
+      "description": "可见文本 \"Orders\" -> \"Orders MUT\"",
+      "mutated_token": "Orders",
+      "selcov_count": 1,
+      "affected_obs_count": 1,
+      "affected_obs": [
+        "orders.spec.ts > orders lists prior orders with totals"
+      ],
+      "SafetyEmp": 1
+    },
+    {
+      "file": "src/profile.js",
+      "function": "render",
+      "operator": "string_append",
+      "description": "可见文本 \"Profile\" -> \"Profile MUT\"",
+      "mutated_token": "Profile",
+      "selcov_count": 1,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1
+    },
+    {
+      "file": "src/profile.js",
+      "function": "render",
+      "operator": "string_append",
+      "description": "可见文本 \"Guest\" -> \"Guest MUT\"",
+      "mutated_token": "Guest",
+      "selcov_count": 1,
+      "affected_obs_count": 1,
+      "affected_obs": [
+        "profile.spec.ts > profile edits the name"
+      ],
+      "SafetyEmp": 1
+    },
+    {
+      "file": "src/profile.js",
+      "function": "render",
+      "operator": "string_append",
+      "description": "可见文本 \"Edit name\" -> \"Edit name MUT\"",
+      "mutated_token": "Edit name",
+      "selcov_count": 1,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1
+    },
+    {
+      "file": "src/profile.js",
+      "function": "render",
+      "operator": "string_append",
+      "description": "字符串常量 \"Alice\" -> \"Alice MUT\"",
+      "mutated_token": "Alice",
+      "selcov_count": 1,
+      "affected_obs_count": 1,
+      "affected_obs": [
+        "profile.spec.ts > profile edits the name"
+      ],
+      "SafetyEmp": 1
+    },
+    {
+      "file": "src/search.js",
+      "function": "render",
+      "operator": "string_append",
+      "description": "可见文本 \"Search\" -> \"Search MUT\"",
+      "mutated_token": "Search",
+      "selcov_count": 1,
+      "affected_obs_count": 1,
+      "affected_obs": [
+        "search.spec.ts > search filters items by query"
+      ],
+      "SafetyEmp": 1
+    },
+    {
+      "file": "src/search.js",
+      "function": "render",
+      "operator": "string_append",
+      "description": "可见文本 \"Search\" -> \"Search MUT\"",
+      "mutated_token": "Search",
+      "selcov_count": 1,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1
+    },
+    {
+      "file": "src/search.js",
+      "function": "render",
+      "operator": "condition_invert",
+      "description": "箭头谓词反转: i.includes(q) -> !(i.includes(q))",
+      "mutated_token": "i.includes(q)",
+      "selcov_count": 1,
+      "affected_obs_count": 1,
+      "affected_obs": [
+        "search.spec.ts > search filters items by query"
+      ],
+      "SafetyEmp": 1
+    },
+    {
+      "file": "src/util.js",
+      "function": "formatPrice",
+      "operator": "return_value",
+      "description": "返回值替换: return '$' + (cents / 100).toFixed(2) -> return 'MUT'",
+      "mutated_token": "'MUT'",
+      "selcov_count": 2,
+      "affected_obs_count": 2,
+      "affected_obs": [
+        "cart.spec.ts > cart adds an item and updates count and total",
+        "orders.spec.ts > orders lists prior orders with totals"
+      ],
+      "SafetyEmp": 1
+    },
+    {
+      "file": "src/util.js",
+      "function": "lineTotal",
+      "operator": "return_value",
+      "description": "返回值替换: return qty * unitCents -> return 'MUT'",
+      "mutated_token": "'MUT'",
+      "selcov_count": 2,
+      "affected_obs_count": 1,
+      "affected_obs": [
+        "cart.spec.ts > cart adds an item and updates count and total"
+      ],
+      "SafetyEmp": 1
+    }
+  ],
+  "skipped": [
+    {
+      "file": "src/main.js",
+      "reason": "no candidate mutation inside covered named functions"
+    }
+  ]
+}
