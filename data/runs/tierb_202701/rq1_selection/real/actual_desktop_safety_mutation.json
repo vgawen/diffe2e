@@ -1,0 +1,551 @@
+{
+  "project": "actual_desktop",
+  "ref": "19cea1a",
+  "operators": [
+    "string",
+    "condition",
+    "return"
+  ],
+  "files": [
+    "packages/desktop-client/src/components/schedules/SchedulesTable.tsx",
+    "packages/desktop-client/src/components/schedules/ScheduleEditForm.tsx",
+    "packages/desktop-client/src/components/reports/Overview.tsx",
+    "packages/desktop-client/src/components/transactions/TransactionsTable.tsx",
+    "packages/desktop-client/src/components/filters/FiltersMenu.tsx"
+  ],
+  "mutants_total": 28,
+  "mutants_with_effect": 12,
+  "affected_obs_total": 22,
+  "safety_emp_mut": 1.0,
+  "mean_safety_emp_all": 1.0,
+  "misses": [],
+  "missed_total": 0,
+  "baseline_failed": [],
+  "rows": [
+    {
+      "file": "packages/desktop-client/src/components/schedules/SchedulesTable.tsx",
+      "function": "ScheduleAmountCell",
+      "operator": "condition_invert",
+      "description": "if 条件反转: isApprox -> !(isApprox)",
+      "mutated_token": "isApprox",
+      "selcov_count": 34,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1,
+      "affected_obs_raw_count": 1,
+      "flaky_excluded": true
+    },
+    {
+      "file": "packages/desktop-client/src/components/schedules/SchedulesTable.tsx",
+      "function": "ScheduleAmountCell",
+      "operator": "condition_invert",
+      "description": "三目条件反转: num > 0 -> !(num > 0)",
+      "mutated_token": "num > 0",
+      "selcov_count": 34,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1,
+      "affected_obs_raw_count": 1,
+      "flaky_excluded": true
+    },
+    {
+      "file": "packages/desktop-client/src/components/schedules/SchedulesTable.tsx",
+      "function": "ScheduleAmountCell",
+      "operator": "condition_invert",
+      "description": "三目条件反转: num > 0 -> !(num > 0)",
+      "mutated_token": "num > 0",
+      "selcov_count": 34,
+      "affected_obs_count": 2,
+      "affected_obs": [
+        "schedules.test.ts > Schedules > creates a new schedule, posts the transaction and later completes it",
+        "schedules.test.ts > Schedules > creates two new schedules, posts both transactions and later completes one"
+      ],
+      "SafetyEmp": 1.0,
+      "affected_obs_raw_count": 2
+    },
+    {
+      "file": "packages/desktop-client/src/components/schedules/SchedulesTable.tsx",
+      "function": "SchedulesTable",
+      "operator": "condition_invert",
+      "description": "if 条件反转: schedule._amountOp === 'isapprox' -> !(schedule._amountOp === 'isapprox')",
+      "mutated_token": "schedule._amountOp === 'isapprox'",
+      "selcov_count": 34,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1,
+      "affected_obs_raw_count": 0
+    },
+    {
+      "file": "packages/desktop-client/src/components/schedules/SchedulesTable.tsx",
+      "function": "SchedulesTable",
+      "operator": "condition_invert",
+      "description": "箭头谓词反转: !s.completed -> !(!s.completed)",
+      "mutated_token": "!s.completed",
+      "selcov_count": 34,
+      "affected_obs_count": 2,
+      "affected_obs": [
+        "schedules.test.ts > Schedules > creates a new schedule, posts the transaction and later completes it",
+        "schedules.test.ts > Schedules > creates two new schedules, posts both transactions and later completes one"
+      ],
+      "SafetyEmp": 1.0,
+      "affected_obs_raw_count": 3,
+      "flaky_excluded": true
+    },
+    {
+      "file": "packages/desktop-client/src/components/schedules/SchedulesTable.tsx",
+      "function": "SchedulesTable",
+      "operator": "condition_invert",
+      "description": "if 条件反转: showCompleted -> !(showCompleted)",
+      "mutated_token": "showCompleted",
+      "selcov_count": 34,
+      "affected_obs_count": 1,
+      "affected_obs": [
+        "schedules.test.ts > Schedules > creates a new schedule, posts the transaction and later completes it"
+      ],
+      "SafetyEmp": 1.0,
+      "affected_obs_raw_count": 2,
+      "flaky_excluded": true
+    },
+    {
+      "file": "packages/desktop-client/src/components/schedules/SchedulesTable.tsx",
+      "function": "SchedulesTable",
+      "operator": "condition_invert",
+      "description": "if 条件反转: !hasCompletedSchedule -> !(!hasCompletedSchedule)",
+      "mutated_token": "!hasCompletedSchedule",
+      "selcov_count": 34,
+      "affected_obs_count": 1,
+      "affected_obs": [
+        "schedules.test.ts > Schedules > creates a new schedule, posts the transaction and later completes it"
+      ],
+      "SafetyEmp": 1.0,
+      "affected_obs_raw_count": 1
+    },
+    {
+      "file": "packages/desktop-client/src/components/schedules/SchedulesTable.tsx",
+      "function": "SchedulesTable",
+      "operator": "string_append",
+      "description": "可见文本 \"Show completed schedules\" -> \"Show completed schedules MUT\"",
+      "mutated_token": "Show completed schedules",
+      "selcov_count": 34,
+      "affected_obs_count": 1,
+      "affected_obs": [
+        "schedules.test.ts > Schedules > creates a new schedule, posts the transaction and later completes it"
+      ],
+      "SafetyEmp": 1.0,
+      "affected_obs_raw_count": 1
+    },
+    {
+      "file": "packages/desktop-client/src/components/schedules/ScheduleEditForm.tsx",
+      "function": "ScheduleEditForm",
+      "operator": "condition_invert",
+      "description": "三目条件反转: fields.amountOp === 'isbetween' -> !(fields.amountOp === 'isbetween')",
+      "mutated_token": "fields.amountOp === 'isbetween'",
+      "selcov_count": 34,
+      "affected_obs_count": 2,
+      "affected_obs": [
+        "schedules.test.ts > Schedules > creates a new schedule, posts the transaction and later completes it",
+        "schedules.test.ts > Schedules > creates two new schedules, posts both transactions and later completes one"
+      ],
+      "SafetyEmp": 1.0,
+      "affected_obs_raw_count": 2
+    },
+    {
+      "file": "packages/desktop-client/src/components/schedules/ScheduleEditForm.tsx",
+      "function": "ScheduleEditForm",
+      "operator": "condition_invert",
+      "description": "三目条件反转: repeats -> !(repeats)",
+      "mutated_token": "repeats",
+      "selcov_count": 34,
+      "affected_obs_count": 3,
+      "affected_obs": [
+        "schedules.test.ts > Schedules > creates a new schedule, posts the transaction and later completes it",
+        "schedules.test.ts > Schedules > creates two new schedules, posts both transactions and later completes one",
+        "schedules.test.ts > Schedules > creates a \"full\" list of schedules"
+      ],
+      "SafetyEmp": 1.0,
+      "affected_obs_raw_count": 3
+    },
+    {
+      "file": "packages/desktop-client/src/components/schedules/ScheduleEditForm.tsx",
+      "function": "ScheduleEditForm",
+      "operator": "condition_invert",
+      "description": "三目条件反转: adding -> !(adding)",
+      "mutated_token": "adding",
+      "selcov_count": 34,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1,
+      "affected_obs_raw_count": 0
+    },
+    {
+      "file": "packages/desktop-client/src/components/schedules/ScheduleEditForm.tsx",
+      "function": "ScheduleEditForm",
+      "operator": "return_value",
+      "description": "返回值替换: return t('is exactly') -> return 'MUT'",
+      "mutated_token": "'MUT'",
+      "selcov_count": 34,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1,
+      "affected_obs_raw_count": 0
+    },
+    {
+      "file": "packages/desktop-client/src/components/schedules/ScheduleEditForm.tsx",
+      "function": "ScheduleEditForm",
+      "operator": "return_value",
+      "description": "返回值替换: return t('is approximately') -> return 'MUT'",
+      "mutated_token": "'MUT'",
+      "selcov_count": 34,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1,
+      "affected_obs_raw_count": 0
+    },
+    {
+      "file": "packages/desktop-client/src/components/reports/Overview.tsx",
+      "function": "Overview",
+      "operator": "condition_invert",
+      "description": "if 条件反转: !widgets || widgets.length === 0 -> !(!widgets || widgets.length === 0)",
+      "mutated_token": "!widgets || widgets.length === 0",
+      "selcov_count": 15,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1,
+      "affected_obs_raw_count": 0
+    },
+    {
+      "file": "packages/desktop-client/src/components/reports/Overview.tsx",
+      "function": "Overview",
+      "operator": "condition_invert",
+      "description": "if 条件反转: item === 'custom-report' -> !(item === 'custom-report')",
+      "mutated_token": "item === 'custom-report'",
+      "selcov_count": 15,
+      "affected_obs_count": 1,
+      "affected_obs": [
+        "reports.test.ts > Reports > balance forecast > loads balance forecast report with monthly granularity"
+      ],
+      "SafetyEmp": 1.0,
+      "affected_obs_raw_count": 1
+    },
+    {
+      "file": "packages/desktop-client/src/components/reports/Overview.tsx",
+      "function": "Overview",
+      "operator": "condition_invert",
+      "description": "三目条件反转: ageOfMoneyReportEnabled -> !(ageOfMoneyReportEnabled)",
+      "mutated_token": "ageOfMoneyReportEnabled",
+      "selcov_count": 15,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1,
+      "affected_obs_raw_count": 0
+    },
+    {
+      "file": "packages/desktop-client/src/components/reports/Overview.tsx",
+      "function": "Overview",
+      "operator": "condition_invert",
+      "description": "三目条件反转: balanceForecastReportEnabled -> !(balanceForecastReportEnabled)",
+      "mutated_token": "balanceForecastReportEnabled",
+      "selcov_count": 15,
+      "affected_obs_count": 1,
+      "affected_obs": [
+        "reports.test.ts > Reports > balance forecast > loads balance forecast report with monthly granularity"
+      ],
+      "SafetyEmp": 1.0,
+      "affected_obs_raw_count": 2,
+      "flaky_excluded": true
+    },
+    {
+      "file": "packages/desktop-client/src/components/reports/Overview.tsx",
+      "function": "Overview",
+      "operator": "condition_invert",
+      "description": "三目条件反转: widget.type === 'net-worth-card' -> !(widget.type === 'net-worth-card')",
+      "mutated_token": "widget.type === 'net-worth-card'",
+      "selcov_count": 15,
+      "affected_obs_count": 1,
+      "affected_obs": [
+        "reports.test.ts > Reports > loads net worth and cash flow reports"
+      ],
+      "SafetyEmp": 1.0,
+      "affected_obs_raw_count": 1
+    },
+    {
+      "file": "packages/desktop-client/src/components/transactions/TransactionsTable.tsx",
+      "function": "TransactionTableInner",
+      "operator": "condition_invert",
+      "description": "if 条件反转: !isAddingPrev && props.isAdding -> !(!isAddingPrev && props.isAdding)",
+      "mutated_token": "!isAddingPrev && props.isAdding",
+      "selcov_count": 34,
+      "affected_obs_count": 2,
+      "affected_obs": [
+        "transactions.test.ts > Transactions > creates a test transaction",
+        "transactions.test.ts > Transactions > creates a transfer test transaction"
+      ],
+      "SafetyEmp": 1.0,
+      "affected_obs_raw_count": 3,
+      "flaky_excluded": true
+    },
+    {
+      "file": "packages/desktop-client/src/components/transactions/TransactionsTable.tsx",
+      "function": "PayeeCell",
+      "operator": "return_value",
+      "description": "返回值替换: return displayPayee -> return 'MUT'",
+      "mutated_token": "'MUT'",
+      "selcov_count": 34,
+      "affected_obs_count": 5,
+      "affected_obs": [
+        "schedules.test.ts > Schedules > creates a new schedule, posts the transaction and later completes it",
+        "schedules.test.ts > Schedules > creates two new schedules, posts both transactions and later completes one",
+        "transactions.test.ts > Transactions > creates a test transaction",
+        "transactions.test.ts > Transactions > creates a transfer test transaction",
+        "transactions.test.ts > Transactions > filters transactions > by payee"
+      ],
+      "SafetyEmp": 1.0,
+      "affected_obs_raw_count": 6,
+      "flaky_excluded": true
+    },
+    {
+      "file": "packages/desktop-client/src/components/filters/FiltersMenu.tsx",
+      "function": "ConfigureField",
+      "operator": "condition_invert",
+      "description": "if 条件反转: field === 'account' -> !(field === 'account')",
+      "mutated_token": "field === 'account'",
+      "selcov_count": 34,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1,
+      "affected_obs_raw_count": 0
+    },
+    {
+      "file": "packages/desktop-client/src/components/filters/FiltersMenu.tsx",
+      "function": "ConfigureField",
+      "operator": "condition_invert",
+      "description": "if 条件反转: field === 'payee' -> !(field === 'payee')",
+      "mutated_token": "field === 'payee'",
+      "selcov_count": 34,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1,
+      "affected_obs_raw_count": 0
+    },
+    {
+      "file": "packages/desktop-client/src/components/filters/FiltersMenu.tsx",
+      "function": "ConfigureField",
+      "operator": "condition_invert",
+      "description": "if 条件反转: field === 'category' && subfield === 'category_group' -> !(field === 'category' && subfield === 'category_group')",
+      "mutated_token": "field === 'category' && subfield === 'category_group'",
+      "selcov_count": 34,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1,
+      "affected_obs_raw_count": 0
+    },
+    {
+      "file": "packages/desktop-client/src/components/filters/FiltersMenu.tsx",
+      "function": "ConfigureField",
+      "operator": "condition_invert",
+      "description": "if 条件反转: field === 'account' -> !(field === 'account')",
+      "mutated_token": "field === 'account'",
+      "selcov_count": 34,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1,
+      "affected_obs_raw_count": 0
+    },
+    {
+      "file": "packages/desktop-client/src/components/filters/FiltersMenu.tsx",
+      "function": "ConfigureField",
+      "operator": "condition_invert",
+      "description": "if 条件反转: field === 'payee' -> !(field === 'payee')",
+      "mutated_token": "field === 'payee'",
+      "selcov_count": 34,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1,
+      "affected_obs_raw_count": 0
+    },
+    {
+      "file": "packages/desktop-client/src/components/filters/FiltersMenu.tsx",
+      "function": "ConfigureField",
+      "operator": "condition_invert",
+      "description": "if 条件反转: field === 'category' && subfield === 'category_group' -> !(field === 'category' && subfield === 'category_group')",
+      "mutated_token": "field === 'category' && subfield === 'category_group'",
+      "selcov_count": 34,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1,
+      "affected_obs_raw_count": 0
+    },
+    {
+      "file": "packages/desktop-client/src/components/filters/FiltersMenu.tsx",
+      "function": "ConfigureField",
+      "operator": "condition_invert",
+      "description": "if 条件反转: resolvedValue -> !(resolvedValue)",
+      "mutated_token": "resolvedValue",
+      "selcov_count": 34,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1,
+      "affected_obs_raw_count": 0
+    },
+    {
+      "file": "packages/desktop-client/src/components/filters/FiltersMenu.tsx",
+      "function": "ConfigureField",
+      "operator": "condition_invert",
+      "description": "if 条件反转: resolvedValue -> !(resolvedValue)",
+      "mutated_token": "resolvedValue",
+      "selcov_count": 34,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1,
+      "affected_obs_raw_count": 1,
+      "flaky_excluded": true
+    }
+  ],
+  "skipped": [],
+  "by_file": [
+    {
+      "file": "packages/desktop-client/src/components/schedules/SchedulesTable.tsx",
+      "mutants": 8,
+      "mutants_with_observable_effect": 5,
+      "affected_obs_total": 7,
+      "covered_functions": [
+        "$RefreshReg$",
+        "$RefreshSig$",
+        "OverflowMenu",
+        "ScheduleAmountCell",
+        "ScheduleRow",
+        "SchedulesTable",
+        "_temp",
+        "_temp2",
+        "onAction",
+        "onOpenChange",
+        "onPress",
+        "renderItem",
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "file": "packages/desktop-client/src/components/schedules/ScheduleEditForm.tsx",
+      "mutants": 5,
+      "mutants_with_observable_effect": 2,
+      "affected_obs_total": 5,
+      "covered_functions": [
+        "$RefreshReg$",
+        "$RefreshSig$",
+        "NoTransactionsMessage",
+        "ScheduleEditForm",
+        "onUpdate",
+        "t17",
+        "t24",
+        "t34"
+      ]
+    },
+    {
+      "file": "packages/desktop-client/src/components/reports/Overview.tsx",
+      "mutants": 5,
+      "mutants_with_observable_effect": 3,
+      "affected_obs_total": 3,
+      "covered_functions": [
+        "$RefreshReg$",
+        "$RefreshSig$",
+        "Overview",
+        "_temp2",
+        "_temp3",
+        "_temp4",
+        "getWidgetMinHeight",
+        "getWidgetMinWidth",
+        "isCustomReportWidget",
+        "isExistingCustomReport",
+        "onMenuSelect",
+        "t17",
+        "t18",
+        "t8"
+      ]
+    },
+    {
+      "file": "packages/desktop-client/src/components/transactions/TransactionsTable.tsx",
+      "mutants": 2,
+      "mutants_with_observable_effect": 2,
+      "affected_obs_total": 7,
+      "covered_functions": [
+        "$RefreshReg$",
+        "$RefreshSig$",
+        "HeaderCell",
+        "NewTransaction",
+        "NotesCell",
+        "PayeeCell",
+        "PayeeIcons",
+        "StatusCell",
+        "Transaction",
+        "TransactionError",
+        "TransactionTableInner",
+        "afterSave",
+        "children",
+        "findNextReorderableDate",
+        "findPrevReorderableDate",
+        "formatter",
+        "getFields",
+        "getFieldsNewTransaction",
+        "onCheckNewEnter",
+        "onCloseAddTransaction",
+        "onExpose",
+        "onKeyDown",
+        "onUpdate",
+        "onUpdateAfterConfirm",
+        "saveScrollWidth",
+        "t1",
+        "t10",
+        "t17",
+        "t2",
+        "t3",
+        "t4",
+        "t6",
+        "t7",
+        "t8",
+        "unexposedContent"
+      ]
+    },
+    {
+      "file": "packages/desktop-client/src/components/filters/FiltersMenu.tsx",
+      "mutants": 8,
+      "mutants_with_observable_effect": 0,
+      "affected_obs_total": 0,
+      "covered_functions": [
+        "$RefreshReg$",
+        "$RefreshSig$",
+        "ConfigureField",
+        "FilterButton",
+        "_temp0",
+        "_temp1",
+        "_temp10",
+        "_temp8",
+        "_temp9",
+        "isIdOp",
+        "isMultiIdOp",
+        "isSingleIdOp",
+        "isTextOp",
+        "onChange",
+        "onPress",
+        "onSubmit",
+        "onValidateAndApply",
+        "resolveIdToText",
+        "setOp",
+        "shouldShowFilterField",
+        "subfieldSelectOptions",
+        "t12"
+      ]
+    }
+  ],
+  "flaky_excluded": [
+    "transactions.test.ts > Transactions > creates a split test transaction"
+  ],
+  "recomputed_after_flaky_exclusion": true,
+  "raw_including_flaky": {
+    "mutants_total": 28,
+    "mutants_with_effect": 15,
+    "affected_obs_total": 30,
+    "safety_emp_mut": 0.9667,
+    "missed_total": 1
+  }
+}

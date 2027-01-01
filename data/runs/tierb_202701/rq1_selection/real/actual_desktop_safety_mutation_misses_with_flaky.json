@@ -1,0 +1,32 @@
+[
+  {
+    "file": "packages/desktop-client/src/components/reports/Overview.tsx",
+    "function": "Overview",
+    "operator": "condition_invert",
+    "description": "三目条件反转: balanceForecastReportEnabled -> !(balanceForecastReportEnabled)",
+    "missed": [
+      "transactions.test.ts > Transactions > creates a split test transaction"
+    ],
+    "affected_obs": [
+      "reports.test.ts > Reports > balance forecast > loads balance forecast report with monthly granularity",
+      "transactions.test.ts > Transactions > creates a split test transaction"
+    ],
+    "selcov": [
+      "command-bar.test.ts > Command bar > Check the command bar search works correctly",
+      "reports.test.ts > Reports > balance forecast > loads balance forecast report with monthly granularity",
+      "reports.test.ts > Reports > balance forecast > loads tracking budget forecast report",
+      "reports.test.ts > Reports > balance forecast > switches to daily granularity",
+      "reports.test.ts > Reports > custom reports > Switches to Area Graph and checks the visuals",
+      "reports.test.ts > Reports > custom reports > Switches to Bar Graph and checks the visuals",
+      "reports.test.ts > Reports > custom reports > Switches to Data Table and checks the visuals",
+      "reports.test.ts > Reports > custom reports > Switches to Donut Graph and checks the visuals",
+      "reports.test.ts > Reports > custom reports > Switches to Line Graph and checks the visuals",
+      "reports.test.ts > Reports > custom reports > Validates that \"show labels\" button shows the labels",
+      "reports.test.ts > Reports > custom reports > Validates that \"show legend\" button shows the legend side-bar",
+      "reports.test.ts > Reports > custom reports > Validates that \"show summary\" button shows the summary",
+      "reports.test.ts > Reports > loads cash flow graph and checks visuals",
+      "reports.test.ts > Reports > loads net worth and cash flow reports",
+      "reports.test.ts > Reports > loads net worth graph and checks visuals"
+    ]
+  }
+]
