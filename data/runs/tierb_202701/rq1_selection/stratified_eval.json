@@ -1,0 +1,3792 @@
+{
+  "generated_at": "2027-01-01T03:24:42.431Z",
+  "definition": {
+    "strata": {
+      "leaf_single_function": "changed file defines <=1 named function (max over changed files)",
+      "small_multi_function": "2..4 named functions",
+      "multi_function_shared": ">=5 named functions"
+    },
+    "note": "function counts are AST-defined functions in the target commit; controlled rows use known dataset types; real rows are classified by changed-file function counts."
+  },
+  "by_project": {
+    "controlled": {
+      "n": 24,
+      "strata": {
+        "leaf_single_function": {
+          "n": 24,
+          "total_full": 144,
+          "avg_full": 6,
+          "avg_file_reduction": 0.625,
+          "avg_graph_reduction": 0.8889,
+          "avg_gain_graph_vs_file": 0.2639,
+          "avg_safety_cov": 0.5833,
+          "fallback_transitions": 0
+        }
+      },
+      "transitions": [
+        {
+          "project": "controlled",
+          "id": "c01",
+          "prev": "c00",
+          "sha": "c01",
+          "changed_files": [
+            "src/home.js"
+          ],
+          "controlled_type": "ui_text",
+          "per_file": [
+            {
+              "file": "src/home.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 6,
+          "file_selected": 1,
+          "file_reduction": 0.8333,
+          "fn_only_selected": 1,
+          "fn_only_reduction": 0.8333,
+          "graph_selected": 1,
+          "graph_reduction": 0.8333,
+          "graph_safety_cov": 1,
+          "affected": 1,
+          "fallback": false
+        },
+        {
+          "project": "controlled",
+          "id": "c02",
+          "prev": "c01",
+          "sha": "c02",
+          "changed_files": [
+            "src/search.js"
+          ],
+          "controlled_type": "logic",
+          "per_file": [
+            {
+              "file": "src/search.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 6,
+          "file_selected": 1,
+          "file_reduction": 0.8333,
+          "fn_only_selected": 0,
+          "fn_only_reduction": 1,
+          "graph_selected": 1,
+          "graph_reduction": 0.8333,
+          "graph_safety_cov": 1,
+          "affected": 1,
+          "fallback": false
+        },
+        {
+          "project": "controlled",
+          "id": "c03",
+          "prev": "c02",
+          "sha": "c03",
+          "changed_files": [
+            "src/coupon.js",
+            "src/main.js"
+          ],
+          "controlled_type": "new_feature_gap",
+          "per_file": [
+            {
+              "file": "src/coupon.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            },
+            {
+              "file": "src/main.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 6,
+          "file_selected": 6,
+          "file_reduction": 0,
+          "fn_only_selected": 0,
+          "fn_only_reduction": 1,
+          "graph_selected": 0,
+          "graph_reduction": 1,
+          "graph_safety_cov": 0,
+          "affected": 6,
+          "fallback": false
+        },
+        {
+          "project": "controlled",
+          "id": "c04",
+          "prev": "c03",
+          "sha": "c04",
+          "changed_files": [
+            "src/util.js"
+          ],
+          "controlled_type": "multi_file",
+          "per_file": [
+            {
+              "file": "src/util.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 6,
+          "file_selected": 2,
+          "file_reduction": 0.6667,
+          "fn_only_selected": 0,
+          "fn_only_reduction": 1,
+          "graph_selected": 0,
+          "graph_reduction": 1,
+          "graph_safety_cov": 0,
+          "affected": 2,
+          "fallback": false
+        },
+        {
+          "project": "controlled",
+          "id": "c05",
+          "prev": "c04",
+          "sha": "c05",
+          "changed_files": [
+            "src/profile.js"
+          ],
+          "controlled_type": "ui_text",
+          "per_file": [
+            {
+              "file": "src/profile.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 6,
+          "file_selected": 1,
+          "file_reduction": 0.8333,
+          "fn_only_selected": 1,
+          "fn_only_reduction": 0.8333,
+          "graph_selected": 1,
+          "graph_reduction": 0.8333,
+          "graph_safety_cov": 1,
+          "affected": 1,
+          "fallback": false
+        },
+        {
+          "project": "controlled",
+          "id": "c06",
+          "prev": "c05",
+          "sha": "c06",
+          "changed_files": [
+            "src/login.js"
+          ],
+          "controlled_type": "logic",
+          "per_file": [
+            {
+              "file": "src/login.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 6,
+          "file_selected": 1,
+          "file_reduction": 0.8333,
+          "fn_only_selected": 1,
+          "fn_only_reduction": 0.8333,
+          "graph_selected": 1,
+          "graph_reduction": 0.8333,
+          "graph_safety_cov": 1,
+          "affected": 1,
+          "fallback": false
+        },
+        {
+          "project": "controlled",
+          "id": "c07",
+          "prev": "c06",
+          "sha": "c07",
+          "changed_files": [
+            "src/orders.js"
+          ],
+          "controlled_type": "logic",
+          "per_file": [
+            {
+              "file": "src/orders.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 6,
+          "file_selected": 1,
+          "file_reduction": 0.8333,
+          "fn_only_selected": 0,
+          "fn_only_reduction": 1,
+          "graph_selected": 1,
+          "graph_reduction": 0.8333,
+          "graph_safety_cov": 1,
+          "affected": 1,
+          "fallback": false
+        },
+        {
+          "project": "controlled",
+          "id": "c08",
+          "prev": "c07",
+          "sha": "c08",
+          "changed_files": [
+            "src/cart.js"
+          ],
+          "controlled_type": "locator_break",
+          "per_file": [
+            {
+              "file": "src/cart.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 6,
+          "file_selected": 1,
+          "file_reduction": 0.8333,
+          "fn_only_selected": 1,
+          "fn_only_reduction": 0.8333,
+          "graph_selected": 1,
+          "graph_reduction": 0.8333,
+          "graph_safety_cov": 1,
+          "affected": 1,
+          "fallback": false
+        },
+        {
+          "project": "controlled",
+          "id": "c09",
+          "prev": "c08",
+          "sha": "c09",
+          "changed_files": [
+            "src/search.js"
+          ],
+          "controlled_type": "ui_text",
+          "per_file": [
+            {
+              "file": "src/search.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 6,
+          "file_selected": 1,
+          "file_reduction": 0.8333,
+          "fn_only_selected": 1,
+          "fn_only_reduction": 0.8333,
+          "graph_selected": 1,
+          "graph_reduction": 0.8333,
+          "graph_safety_cov": 1,
+          "affected": 1,
+          "fallback": false
+        },
+        {
+          "project": "controlled",
+          "id": "c10",
+          "prev": "c09",
+          "sha": "c10",
+          "changed_files": [
+            "src/home.js"
+          ],
+          "controlled_type": "refactor_noise",
+          "per_file": [
+            {
+              "file": "src/home.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 6,
+          "file_selected": 1,
+          "file_reduction": 0.8333,
+          "fn_only_selected": 0,
+          "fn_only_reduction": 1,
+          "graph_selected": 0,
+          "graph_reduction": 1,
+          "graph_safety_cov": 0,
+          "affected": 1,
+          "fallback": false
+        },
+        {
+          "project": "controlled",
+          "id": "c11",
+          "prev": "c10",
+          "sha": "c11",
+          "changed_files": [
+            "src/cart.js",
+            "src/login.js"
+          ],
+          "controlled_type": "multi_file",
+          "per_file": [
+            {
+              "file": "src/cart.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            },
+            {
+              "file": "src/login.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 6,
+          "file_selected": 2,
+          "file_reduction": 0.6667,
+          "fn_only_selected": 1,
+          "fn_only_reduction": 0.8333,
+          "graph_selected": 2,
+          "graph_reduction": 0.6667,
+          "graph_safety_cov": 1,
+          "affected": 2,
+          "fallback": false
+        },
+        {
+          "project": "controlled",
+          "id": "c12",
+          "prev": "c11",
+          "sha": "c12",
+          "changed_files": [
+            "src/main.js"
+          ],
+          "controlled_type": "route",
+          "per_file": [
+            {
+              "file": "src/main.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 6,
+          "file_selected": 6,
+          "file_reduction": 0,
+          "fn_only_selected": 0,
+          "fn_only_reduction": 1,
+          "graph_selected": 0,
+          "graph_reduction": 1,
+          "graph_safety_cov": 0,
+          "affected": 6,
+          "fallback": false
+        },
+        {
+          "project": "controlled",
+          "id": "c13",
+          "prev": "c12",
+          "sha": "c13",
+          "changed_files": [
+            "src/main.js",
+            "src/wishlist.js"
+          ],
+          "controlled_type": "new_feature_gap",
+          "per_file": [
+            {
+              "file": "src/main.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            },
+            {
+              "file": "src/wishlist.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 6,
+          "file_selected": 6,
+          "file_reduction": 0,
+          "fn_only_selected": 0,
+          "fn_only_reduction": 1,
+          "graph_selected": 0,
+          "graph_reduction": 1,
+          "graph_safety_cov": 0,
+          "affected": 6,
+          "fallback": false
+        },
+        {
+          "project": "controlled",
+          "id": "c14",
+          "prev": "c13",
+          "sha": "c14",
+          "changed_files": [
+            "src/orders.js"
+          ],
+          "controlled_type": "logic",
+          "per_file": [
+            {
+              "file": "src/orders.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 6,
+          "file_selected": 1,
+          "file_reduction": 0.8333,
+          "fn_only_selected": 0,
+          "fn_only_reduction": 1,
+          "graph_selected": 0,
+          "graph_reduction": 1,
+          "graph_safety_cov": 0,
+          "affected": 1,
+          "fallback": false
+        },
+        {
+          "project": "controlled",
+          "id": "c15",
+          "prev": "c14",
+          "sha": "c15",
+          "changed_files": [
+            "src/login.js"
+          ],
+          "controlled_type": "assertion_break",
+          "per_file": [
+            {
+              "file": "src/login.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 6,
+          "file_selected": 1,
+          "file_reduction": 0.8333,
+          "fn_only_selected": 1,
+          "fn_only_reduction": 0.8333,
+          "graph_selected": 1,
+          "graph_reduction": 0.8333,
+          "graph_safety_cov": 1,
+          "affected": 1,
+          "fallback": false
+        },
+        {
+          "project": "controlled",
+          "id": "c16",
+          "prev": "c15",
+          "sha": "c16",
+          "changed_files": [
+            "src/profile.js"
+          ],
+          "controlled_type": "ui_text",
+          "per_file": [
+            {
+              "file": "src/profile.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 6,
+          "file_selected": 1,
+          "file_reduction": 0.8333,
+          "fn_only_selected": 1,
+          "fn_only_reduction": 0.8333,
+          "graph_selected": 1,
+          "graph_reduction": 0.8333,
+          "graph_safety_cov": 1,
+          "affected": 1,
+          "fallback": false
+        },
+        {
+          "project": "controlled",
+          "id": "c17",
+          "prev": "c16",
+          "sha": "c17",
+          "changed_files": [
+            "src/util.js"
+          ],
+          "controlled_type": "logic",
+          "per_file": [
+            {
+              "file": "src/util.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 6,
+          "file_selected": 2,
+          "file_reduction": 0.6667,
+          "fn_only_selected": 0,
+          "fn_only_reduction": 1,
+          "graph_selected": 0,
+          "graph_reduction": 1,
+          "graph_safety_cov": 0,
+          "affected": 2,
+          "fallback": false
+        },
+        {
+          "project": "controlled",
+          "id": "c18",
+          "prev": "c17",
+          "sha": "c18",
+          "changed_files": [
+            "src/profile.js"
+          ],
+          "controlled_type": "ui_text",
+          "per_file": [
+            {
+              "file": "src/profile.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 6,
+          "file_selected": 1,
+          "file_reduction": 0.8333,
+          "fn_only_selected": 1,
+          "fn_only_reduction": 0.8333,
+          "graph_selected": 1,
+          "graph_reduction": 0.8333,
+          "graph_safety_cov": 1,
+          "affected": 1,
+          "fallback": false
+        },
+        {
+          "project": "controlled",
+          "id": "c19",
+          "prev": "c18",
+          "sha": "c19",
+          "changed_files": [
+            "src/faq.js",
+            "src/main.js"
+          ],
+          "controlled_type": "new_feature_gap",
+          "per_file": [
+            {
+              "file": "src/faq.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            },
+            {
+              "file": "src/main.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 6,
+          "file_selected": 6,
+          "file_reduction": 0,
+          "fn_only_selected": 0,
+          "fn_only_reduction": 1,
+          "graph_selected": 0,
+          "graph_reduction": 1,
+          "graph_safety_cov": 0,
+          "affected": 6,
+          "fallback": false
+        },
+        {
+          "project": "controlled",
+          "id": "c20",
+          "prev": "c19",
+          "sha": "c20",
+          "changed_files": [
+            "src/search.js"
+          ],
+          "controlled_type": "locator_break",
+          "per_file": [
+            {
+              "file": "src/search.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 6,
+          "file_selected": 1,
+          "file_reduction": 0.8333,
+          "fn_only_selected": 1,
+          "fn_only_reduction": 0.8333,
+          "graph_selected": 1,
+          "graph_reduction": 0.8333,
+          "graph_safety_cov": 1,
+          "affected": 1,
+          "fallback": false
+        },
+        {
+          "project": "controlled",
+          "id": "c21",
+          "prev": "c20",
+          "sha": "c21",
+          "changed_files": [
+            "src/orders.js"
+          ],
+          "controlled_type": "assertion_break",
+          "per_file": [
+            {
+              "file": "src/orders.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 6,
+          "file_selected": 1,
+          "file_reduction": 0.8333,
+          "fn_only_selected": 0,
+          "fn_only_reduction": 1,
+          "graph_selected": 1,
+          "graph_reduction": 0.8333,
+          "graph_safety_cov": 1,
+          "affected": 1,
+          "fallback": false
+        },
+        {
+          "project": "controlled",
+          "id": "c22",
+          "prev": "c21",
+          "sha": "c22",
+          "changed_files": [
+            "src/home.js",
+            "src/profile.js"
+          ],
+          "controlled_type": "multi_file",
+          "per_file": [
+            {
+              "file": "src/home.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            },
+            {
+              "file": "src/profile.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 6,
+          "file_selected": 2,
+          "file_reduction": 0.6667,
+          "fn_only_selected": 2,
+          "fn_only_reduction": 0.6667,
+          "graph_selected": 2,
+          "graph_reduction": 0.6667,
+          "graph_safety_cov": 1,
+          "affected": 2,
+          "fallback": false
+        },
+        {
+          "project": "controlled",
+          "id": "c23",
+          "prev": "c22",
+          "sha": "c23",
+          "changed_files": [
+            "src/main.js"
+          ],
+          "controlled_type": "route",
+          "per_file": [
+            {
+              "file": "src/main.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 6,
+          "file_selected": 6,
+          "file_reduction": 0,
+          "fn_only_selected": 0,
+          "fn_only_reduction": 1,
+          "graph_selected": 0,
+          "graph_reduction": 1,
+          "graph_safety_cov": 0,
+          "affected": 6,
+          "fallback": false
+        },
+        {
+          "project": "controlled",
+          "id": "c24",
+          "prev": "c23",
+          "sha": "c24",
+          "changed_files": [
+            "src/util.js"
+          ],
+          "controlled_type": "refactor_noise",
+          "per_file": [
+            {
+              "file": "src/util.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 6,
+          "file_selected": 2,
+          "file_reduction": 0.6667,
+          "fn_only_selected": 0,
+          "fn_only_reduction": 1,
+          "graph_selected": 0,
+          "graph_reduction": 1,
+          "graph_safety_cov": 0,
+          "affected": 2,
+          "fallback": false
+        }
+      ],
+      "by_controlled_type": {
+        "ui_text": {
+          "n": 5,
+          "total_full": 30,
+          "avg_full": 6,
+          "avg_file_reduction": 0.8333,
+          "avg_graph_reduction": 0.8333,
+          "avg_gain_graph_vs_file": 0,
+          "avg_safety_cov": 1,
+          "fallback_transitions": 0
+        },
+        "logic": {
+          "n": 5,
+          "total_full": 30,
+          "avg_full": 6,
+          "avg_file_reduction": 0.8,
+          "avg_graph_reduction": 0.9,
+          "avg_gain_graph_vs_file": 0.1,
+          "avg_safety_cov": 0.6,
+          "fallback_transitions": 0
+        },
+        "new_feature_gap": {
+          "n": 3,
+          "total_full": 18,
+          "avg_full": 6,
+          "avg_file_reduction": 0,
+          "avg_graph_reduction": 1,
+          "avg_gain_graph_vs_file": 1,
+          "avg_safety_cov": 0,
+          "fallback_transitions": 0
+        },
+        "multi_file": {
+          "n": 3,
+          "total_full": 18,
+          "avg_full": 6,
+          "avg_file_reduction": 0.6667,
+          "avg_graph_reduction": 0.7778,
+          "avg_gain_graph_vs_file": 0.1111,
+          "avg_safety_cov": 0.6667,
+          "fallback_transitions": 0
+        },
+        "locator_break": {
+          "n": 2,
+          "total_full": 12,
+          "avg_full": 6,
+          "avg_file_reduction": 0.8333,
+          "avg_graph_reduction": 0.8333,
+          "avg_gain_graph_vs_file": 0,
+          "avg_safety_cov": 1,
+          "fallback_transitions": 0
+        },
+        "refactor_noise": {
+          "n": 2,
+          "total_full": 12,
+          "avg_full": 6,
+          "avg_file_reduction": 0.75,
+          "avg_graph_reduction": 1,
+          "avg_gain_graph_vs_file": 0.25,
+          "avg_safety_cov": 0,
+          "fallback_transitions": 0
+        },
+        "route": {
+          "n": 2,
+          "total_full": 12,
+          "avg_full": 6,
+          "avg_file_reduction": 0,
+          "avg_graph_reduction": 1,
+          "avg_gain_graph_vs_file": 1,
+          "avg_safety_cov": 0,
+          "fallback_transitions": 0
+        },
+        "assertion_break": {
+          "n": 2,
+          "total_full": 12,
+          "avg_full": 6,
+          "avg_file_reduction": 0.8333,
+          "avg_graph_reduction": 0.8333,
+          "avg_gain_graph_vs_file": 0,
+          "avg_safety_cov": 1,
+          "fallback_transitions": 0
+        }
+      }
+    },
+    "actual_desktop": {
+      "n": 19,
+      "strata": {
+        "leaf_single_function": {
+          "n": 2,
+          "total_full": 68,
+          "avg_full": 34,
+          "avg_file_reduction": 0.5,
+          "avg_graph_reduction": 1,
+          "avg_gain_graph_vs_file": 0.5,
+          "avg_safety_cov": 0.5,
+          "fallback_transitions": 1
+        },
+        "small_multi_function": {
+          "n": 1,
+          "total_full": 34,
+          "avg_full": 34,
+          "avg_file_reduction": 0,
+          "avg_graph_reduction": 0.2941,
+          "avg_gain_graph_vs_file": 0.2941,
+          "avg_safety_cov": 0.7059,
+          "fallback_transitions": 0
+        },
+        "multi_function_shared": {
+          "n": 16,
+          "total_full": 544,
+          "avg_full": 34,
+          "avg_file_reduction": 0.0349,
+          "avg_graph_reduction": 0.5919,
+          "avg_gain_graph_vs_file": 0.557,
+          "avg_safety_cov": 0.443,
+          "fallback_transitions": 5
+        }
+      },
+      "transitions": [
+        {
+          "project": "actual_desktop",
+          "id": "b41776d→abb1e4f",
+          "prev": "b41776d4ebc575d0e75cfccbdf21a14e883c5c04",
+          "sha": "abb1e4fbd74074adbcd72fb157bd4aca9fcef58c",
+          "changed_files": [
+            "packages/desktop-client/src/components/reports/chart-theme.ts"
+          ],
+          "per_file": [
+            {
+              "file": "packages/desktop-client/src/components/reports/chart-theme.ts",
+              "functions": 3,
+              "added": 14,
+              "deleted": 10
+            }
+          ],
+          "max_functions_per_file": 3,
+          "sum_functions": 3,
+          "stratum": "small_multi_function",
+          "full": 34,
+          "file_selected": 34,
+          "file_reduction": 0,
+          "fn_only_selected": 24,
+          "fn_only_reduction": 0.2941,
+          "graph_selected": 24,
+          "graph_reduction": 0.2941,
+          "graph_safety_cov": 0.7059,
+          "affected": 34,
+          "fallback": false
+        },
+        {
+          "project": "actual_desktop",
+          "id": "abb1e4f→8f2302e",
+          "prev": "abb1e4fbd74074adbcd72fb157bd4aca9fcef58c",
+          "sha": "8f2302eb1c449cdcad8c5dcb62deaad31d6f817b",
+          "changed_files": [
+            "packages/desktop-client/src/components/autocomplete/CategoryAutocomplete.tsx",
+            "packages/desktop-client/src/components/autocomplete/filterCategorySuggestions.test.ts",
+            "packages/desktop-client/src/components/autocomplete/filterCategorySuggestions.ts"
+          ],
+          "per_file": [
+            {
+              "file": "packages/desktop-client/src/components/autocomplete/CategoryAutocomplete.tsx",
+              "functions": 12,
+              "added": 3,
+              "deleted": 29
+            },
+            {
+              "file": "packages/desktop-client/src/components/autocomplete/filterCategorySuggestions.test.ts",
+              "functions": 2,
+              "added": 70,
+              "deleted": 0
+            },
+            {
+              "file": "packages/desktop-client/src/components/autocomplete/filterCategorySuggestions.ts",
+              "functions": 7,
+              "added": 50,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 12,
+          "sum_functions": 21,
+          "stratum": "multi_function_shared",
+          "full": 34,
+          "file_selected": 34,
+          "file_reduction": 0,
+          "fn_only_selected": 4,
+          "fn_only_reduction": 0.8824,
+          "graph_selected": 4,
+          "graph_reduction": 0.8824,
+          "graph_safety_cov": 0.1176,
+          "affected": 34,
+          "fallback": false
+        },
+        {
+          "project": "actual_desktop",
+          "id": "8f2302e→1279e7c",
+          "prev": "8f2302eb1c449cdcad8c5dcb62deaad31d6f817b",
+          "sha": "1279e7cad8b1bf828d4896a8505f6d88db55b5d5",
+          "changed_files": [
+            "packages/desktop-client/src/data/customThemeCatalog.json"
+          ],
+          "per_file": [
+            {
+              "file": "packages/desktop-client/src/data/customThemeCatalog.json",
+              "functions": 0,
+              "added": 39,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 0,
+          "sum_functions": 0,
+          "stratum": "leaf_single_function",
+          "full": 34,
+          "file_selected": 0,
+          "file_reduction": 1,
+          "fn_only_selected": 0,
+          "fn_only_reduction": 1,
+          "graph_selected": 0,
+          "graph_reduction": 1,
+          "graph_safety_cov": 1,
+          "affected": 0,
+          "fallback": true
+        },
+        {
+          "project": "actual_desktop",
+          "id": "1279e7c→81ea158",
+          "prev": "1279e7cad8b1bf828d4896a8505f6d88db55b5d5",
+          "sha": "81ea158cf6f721397516f8d032010e371e30d845",
+          "changed_files": [
+            "packages/desktop-client/src/components/budget/goals/editor/HistoricalAutomationReadOnly.tsx"
+          ],
+          "per_file": [
+            {
+              "file": "packages/desktop-client/src/components/budget/goals/editor/HistoricalAutomationReadOnly.tsx",
+              "functions": 1,
+              "added": 2,
+              "deleted": 1
+            }
+          ],
+          "max_functions_per_file": 1,
+          "sum_functions": 1,
+          "stratum": "leaf_single_function",
+          "full": 34,
+          "file_selected": 34,
+          "file_reduction": 0,
+          "fn_only_selected": 0,
+          "fn_only_reduction": 1,
+          "graph_selected": 0,
+          "graph_reduction": 1,
+          "graph_safety_cov": 0,
+          "affected": 34,
+          "fallback": false
+        },
+        {
+          "project": "actual_desktop",
+          "id": "81ea158→674c6f1",
+          "prev": "81ea158cf6f721397516f8d032010e371e30d845",
+          "sha": "674c6f1b53b45890db161ba9e4f6b13647b9086c",
+          "changed_files": [
+            "packages/desktop-client/src/components/formula/codeMirror-excelLanguage.tsx",
+            "packages/desktop-client/src/components/formula/queryModeFunctions.ts",
+            "packages/desktop-client/src/components/formula/transactionModeFunctions.ts",
+            "packages/desktop-client/src/components/reports/FormulaResult.tsx",
+            "packages/desktop-client/src/components/reports/Overview.tsx",
+            "packages/desktop-client/src/components/reports/reports/Formula.tsx",
+            "packages/desktop-client/src/components/reports/reports/FormulaCard.tsx",
+            "packages/desktop-client/src/components/settings/Format.tsx",
+            "packages/desktop-client/src/components/settings/index.tsx",
+            "packages/desktop-client/src/hooks/useFormulaExecution.ts",
+            "packages/desktop-client/src/hooks/useTransactionFormulaExecution.ts",
+            "packages/desktop-client/src/util/bootstrapHyperFormula.ts"
+          ],
+          "per_file": [
+            {
+              "file": "packages/desktop-client/src/components/formula/codeMirror-excelLanguage.tsx",
+              "functions": 35,
+              "added": 270,
+              "deleted": 74
+            },
+            {
+              "file": "packages/desktop-client/src/components/formula/queryModeFunctions.ts",
+              "functions": 0,
+              "added": 58,
+              "deleted": 201
+            },
+            {
+              "file": "packages/desktop-client/src/components/formula/transactionModeFunctions.ts",
+              "functions": 0,
+              "added": 54,
+              "deleted": 5
+            },
+            {
+              "file": "packages/desktop-client/src/components/reports/FormulaResult.tsx",
+              "functions": 12,
+              "added": 15,
+              "deleted": 5
+            },
+            {
+              "file": "packages/desktop-client/src/components/reports/Overview.tsx",
+              "functions": 46,
+              "added": 9,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/components/reports/reports/Formula.tsx",
+              "functions": 14,
+              "added": 22,
+              "deleted": 3
+            },
+            {
+              "file": "packages/desktop-client/src/components/reports/reports/FormulaCard.tsx",
+              "functions": 4,
+              "added": 25,
+              "deleted": 18
+            },
+            {
+              "file": "packages/desktop-client/src/components/settings/Format.tsx",
+              "functions": 5,
+              "added": 9,
+              "deleted": 2
+            },
+            {
+              "file": "packages/desktop-client/src/components/settings/index.tsx",
+              "functions": 10,
+              "added": 3,
+              "deleted": 5
+            },
+            {
+              "file": "packages/desktop-client/src/hooks/useFormulaExecution.ts",
+              "functions": 47,
+              "added": 61,
+              "deleted": 29
+            },
+            {
+              "file": "packages/desktop-client/src/hooks/useTransactionFormulaExecution.ts",
+              "functions": 6,
+              "added": 26,
+              "deleted": 16
+            },
+            {
+              "file": "packages/desktop-client/src/util/bootstrapHyperFormula.ts",
+              "functions": 1,
+              "added": 16,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 47,
+          "sum_functions": 180,
+          "stratum": "multi_function_shared",
+          "full": 34,
+          "file_selected": 34,
+          "file_reduction": 0,
+          "fn_only_selected": 4,
+          "fn_only_reduction": 0.8824,
+          "graph_selected": 4,
+          "graph_reduction": 0.8824,
+          "graph_safety_cov": 0.1176,
+          "affected": 34,
+          "fallback": true
+        },
+        {
+          "project": "actual_desktop",
+          "id": "674c6f1→fbdad57",
+          "prev": "674c6f1b53b45890db161ba9e4f6b13647b9086c",
+          "sha": "fbdad57ff0aeee6561cc6fcbb9e65776b3118d75",
+          "changed_files": [
+            "packages/desktop-client/src/components/modals/SelectLinkedAccountsModal.tsx",
+            "packages/desktop-client/src/components/reports/Change.test.tsx",
+            "packages/desktop-client/src/components/rules/RuleEditor.tsx",
+            "packages/desktop-client/src/hooks/useInputRefValue.ts"
+          ],
+          "per_file": [
+            {
+              "file": "packages/desktop-client/src/components/modals/SelectLinkedAccountsModal.tsx",
+              "functions": 40,
+              "added": 1,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/components/reports/Change.test.tsx",
+              "functions": 2,
+              "added": 6,
+              "deleted": 5
+            },
+            {
+              "file": "packages/desktop-client/src/components/rules/RuleEditor.tsx",
+              "functions": 54,
+              "added": 1,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/hooks/useInputRefValue.ts",
+              "functions": 2,
+              "added": 1,
+              "deleted": 1
+            }
+          ],
+          "max_functions_per_file": 54,
+          "sum_functions": 98,
+          "stratum": "multi_function_shared",
+          "full": 34,
+          "file_selected": 34,
+          "file_reduction": 0,
+          "fn_only_selected": 0,
+          "fn_only_reduction": 1,
+          "graph_selected": 0,
+          "graph_reduction": 1,
+          "graph_safety_cov": 0,
+          "affected": 34,
+          "fallback": false
+        },
+        {
+          "project": "actual_desktop",
+          "id": "fbdad57→a492453",
+          "prev": "fbdad57ff0aeee6561cc6fcbb9e65776b3118d75",
+          "sha": "a492453e1ccbae0f8ac1cc15da2b6417d408b607",
+          "changed_files": [
+            "packages/desktop-client/src/components/transactions/TransactionList.tsx",
+            "packages/desktop-client/src/components/transactions/TransactionsTable.test.tsx",
+            "packages/desktop-client/src/components/transactions/TransactionsTable.tsx"
+          ],
+          "per_file": [
+            {
+              "file": "packages/desktop-client/src/components/transactions/TransactionList.tsx",
+              "functions": 39,
+              "added": 6,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/components/transactions/TransactionsTable.test.tsx",
+              "functions": 46,
+              "added": 1,
+              "deleted": 4
+            },
+            {
+              "file": "packages/desktop-client/src/components/transactions/TransactionsTable.tsx",
+              "functions": 107,
+              "added": 5,
+              "deleted": 1
+            }
+          ],
+          "max_functions_per_file": 107,
+          "sum_functions": 192,
+          "stratum": "multi_function_shared",
+          "full": 34,
+          "file_selected": 34,
+          "file_reduction": 0,
+          "fn_only_selected": 9,
+          "fn_only_reduction": 0.7353,
+          "graph_selected": 9,
+          "graph_reduction": 0.7353,
+          "graph_safety_cov": 0.2647,
+          "affected": 34,
+          "fallback": false
+        },
+        {
+          "project": "actual_desktop",
+          "id": "a492453→9cd5ed4",
+          "prev": "a492453e1ccbae0f8ac1cc15da2b6417d408b607",
+          "sha": "9cd5ed484974e24a782133ce87c680a2a2f7a719",
+          "changed_files": [
+            "packages/desktop-client/src/accounts/syncStatus.test.ts",
+            "packages/desktop-client/src/accounts/syncStatus.ts",
+            "packages/desktop-client/src/components/accounts/AccountSyncCheck.tsx"
+          ],
+          "per_file": [
+            {
+              "file": "packages/desktop-client/src/accounts/syncStatus.test.ts",
+              "functions": 1,
+              "added": 41,
+              "deleted": 4
+            },
+            {
+              "file": "packages/desktop-client/src/accounts/syncStatus.ts",
+              "functions": 2,
+              "added": 29,
+              "deleted": 3
+            },
+            {
+              "file": "packages/desktop-client/src/components/accounts/AccountSyncCheck.tsx",
+              "functions": 10,
+              "added": 7,
+              "deleted": 7
+            }
+          ],
+          "max_functions_per_file": 10,
+          "sum_functions": 13,
+          "stratum": "multi_function_shared",
+          "full": 34,
+          "file_selected": 34,
+          "file_reduction": 0,
+          "fn_only_selected": 34,
+          "fn_only_reduction": 0,
+          "graph_selected": 34,
+          "graph_reduction": 0,
+          "graph_safety_cov": 1,
+          "affected": 34,
+          "fallback": false
+        },
+        {
+          "project": "actual_desktop",
+          "id": "9cd5ed4→19cea1a",
+          "prev": "9cd5ed484974e24a782133ce87c680a2a2f7a719",
+          "sha": "19cea1aaff53b88058a78a8333585aa0d9553c30",
+          "changed_files": [
+            "packages/desktop-client/src/components/schedules/SchedulesTable.tsx"
+          ],
+          "per_file": [
+            {
+              "file": "packages/desktop-client/src/components/schedules/SchedulesTable.tsx",
+              "functions": 19,
+              "added": 38,
+              "deleted": 18
+            }
+          ],
+          "max_functions_per_file": 19,
+          "sum_functions": 19,
+          "stratum": "multi_function_shared",
+          "full": 34,
+          "file_selected": 34,
+          "file_reduction": 0,
+          "fn_only_selected": 4,
+          "fn_only_reduction": 0.8824,
+          "graph_selected": 4,
+          "graph_reduction": 0.8824,
+          "graph_safety_cov": 0.1176,
+          "affected": 34,
+          "fallback": false
+        },
+        {
+          "project": "actual_desktop",
+          "id": "19cea1a→f781cb1",
+          "prev": "19cea1aaff53b88058a78a8333585aa0d9553c30",
+          "sha": "f781cb15cad9046e651b8c77bb26ebce1314b638",
+          "changed_files": [
+            "packages/desktop-client/src/components/mobile/transactions/TransactionEdit.tsx",
+            "packages/desktop-client/src/components/transactions/TransactionList.tsx",
+            "packages/desktop-client/src/components/transactions/TransactionsTable.tsx"
+          ],
+          "per_file": [
+            {
+              "file": "packages/desktop-client/src/components/mobile/transactions/TransactionEdit.tsx",
+              "functions": 82,
+              "added": 6,
+              "deleted": 5
+            },
+            {
+              "file": "packages/desktop-client/src/components/transactions/TransactionList.tsx",
+              "functions": 39,
+              "added": 2,
+              "deleted": 2
+            },
+            {
+              "file": "packages/desktop-client/src/components/transactions/TransactionsTable.tsx",
+              "functions": 107,
+              "added": 6,
+              "deleted": 5
+            }
+          ],
+          "max_functions_per_file": 107,
+          "sum_functions": 228,
+          "stratum": "multi_function_shared",
+          "full": 34,
+          "file_selected": 34,
+          "file_reduction": 0,
+          "fn_only_selected": 9,
+          "fn_only_reduction": 0.7353,
+          "graph_selected": 9,
+          "graph_reduction": 0.7353,
+          "graph_safety_cov": 0.2647,
+          "affected": 34,
+          "fallback": false
+        },
+        {
+          "project": "actual_desktop",
+          "id": "f781cb1→9f84339",
+          "prev": "f781cb15cad9046e651b8c77bb26ebce1314b638",
+          "sha": "9f84339904414b8fc335e0bfe03ecad6adbd005f",
+          "changed_files": [
+            "packages/desktop-client/src/browser-preload.js",
+            "packages/desktop-client/src/build-shims.js",
+            "packages/desktop-client/src/components/App.tsx",
+            "packages/desktop-client/src/components/DevelopmentTopBar.tsx",
+            "packages/desktop-client/src/components/FinancesApp.tsx",
+            "packages/desktop-client/src/hooks/useThemeCatalog.ts",
+            "packages/desktop-client/src/util/versions.ts"
+          ],
+          "per_file": [
+            {
+              "file": "packages/desktop-client/src/browser-preload.js",
+              "functions": 26,
+              "added": 4,
+              "deleted": 4
+            },
+            {
+              "file": "packages/desktop-client/src/build-shims.js",
+              "functions": 0,
+              "added": 0,
+              "deleted": 10
+            },
+            {
+              "file": "packages/desktop-client/src/components/App.tsx",
+              "functions": 14,
+              "added": 1,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/components/DevelopmentTopBar.tsx",
+              "functions": 1,
+              "added": 2,
+              "deleted": 2
+            },
+            {
+              "file": "packages/desktop-client/src/components/FinancesApp.tsx",
+              "functions": 15,
+              "added": 1,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/hooks/useThemeCatalog.ts",
+              "functions": 2,
+              "added": 1,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/util/versions.ts",
+              "functions": 6,
+              "added": 1,
+              "deleted": 1
+            }
+          ],
+          "max_functions_per_file": 26,
+          "sum_functions": 64,
+          "stratum": "multi_function_shared",
+          "full": 34,
+          "file_selected": 34,
+          "file_reduction": 0,
+          "fn_only_selected": 34,
+          "fn_only_reduction": 0,
+          "graph_selected": 34,
+          "graph_reduction": 0,
+          "graph_safety_cov": 1,
+          "affected": 34,
+          "fallback": true
+        },
+        {
+          "project": "actual_desktop",
+          "id": "9f84339→0ccdc8d",
+          "prev": "9f84339904414b8fc335e0bfe03ecad6adbd005f",
+          "sha": "0ccdc8dde225b79ba8ad3077c4040fcc1c4ad598",
+          "changed_files": [
+            "packages/desktop-client/src/components/budget/goals/ActiveEditor.tsx",
+            "packages/desktop-client/src/components/budget/goals/CategoryAutomationButton.tsx",
+            "packages/desktop-client/src/components/budget/goals/editor/BySaveAutomation.tsx",
+            "packages/desktop-client/src/components/budget/goals/editor/FixedAutomation.tsx",
+            "packages/desktop-client/src/components/budget/goals/editor/LimitAutomation.tsx",
+            "packages/desktop-client/src/components/modals/BudgetAutomationsModal/AutomationEditorPane.tsx",
+            "packages/desktop-client/src/components/modals/BudgetAutomationsModal/BudgetAutomationsModal.test.ts",
+            "packages/desktop-client/src/components/modals/BudgetAutomationsModal/migrateTemplatesToAutomations.ts"
+          ],
+          "per_file": [
+            {
+              "file": "packages/desktop-client/src/components/budget/goals/ActiveEditor.tsx",
+              "functions": 1,
+              "added": 9,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/components/budget/goals/CategoryAutomationButton.tsx",
+              "functions": 11,
+              "added": 7,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/components/budget/goals/editor/BySaveAutomation.tsx",
+              "functions": 7,
+              "added": 11,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/components/budget/goals/editor/FixedAutomation.tsx",
+              "functions": 6,
+              "added": 15,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/components/budget/goals/editor/LimitAutomation.tsx",
+              "functions": 6,
+              "added": 14,
+              "deleted": 5
+            },
+            {
+              "file": "packages/desktop-client/src/components/modals/BudgetAutomationsModal/AutomationEditorPane.tsx",
+              "functions": 11,
+              "added": 24,
+              "deleted": 0
+            },
+            {
+              "file": "packages/desktop-client/src/components/modals/BudgetAutomationsModal/BudgetAutomationsModal.test.ts",
+              "functions": 1,
+              "added": 110,
+              "deleted": 9
+            },
+            {
+              "file": "packages/desktop-client/src/components/modals/BudgetAutomationsModal/migrateTemplatesToAutomations.ts",
+              "functions": 2,
+              "added": 34,
+              "deleted": 5
+            }
+          ],
+          "max_functions_per_file": 11,
+          "sum_functions": 45,
+          "stratum": "multi_function_shared",
+          "full": 34,
+          "file_selected": 34,
+          "file_reduction": 0,
+          "fn_only_selected": 0,
+          "fn_only_reduction": 1,
+          "graph_selected": 0,
+          "graph_reduction": 1,
+          "graph_safety_cov": 0,
+          "affected": 34,
+          "fallback": false
+        },
+        {
+          "project": "actual_desktop",
+          "id": "0ccdc8d→930d1d9",
+          "prev": "0ccdc8dde225b79ba8ad3077c4040fcc1c4ad598",
+          "sha": "930d1d9440d5d964929562f721ea050dfe6d18da",
+          "changed_files": [
+            "packages/desktop-client/src/components/accounts/Account.tsx"
+          ],
+          "per_file": [
+            {
+              "file": "packages/desktop-client/src/components/accounts/Account.tsx",
+              "functions": 114,
+              "added": 31,
+              "deleted": 2
+            }
+          ],
+          "max_functions_per_file": 114,
+          "sum_functions": 114,
+          "stratum": "multi_function_shared",
+          "full": 34,
+          "file_selected": 34,
+          "file_reduction": 0,
+          "fn_only_selected": 0,
+          "fn_only_reduction": 1,
+          "graph_selected": 0,
+          "graph_reduction": 1,
+          "graph_safety_cov": 0,
+          "affected": 34,
+          "fallback": false
+        },
+        {
+          "project": "actual_desktop",
+          "id": "930d1d9→240d72d",
+          "prev": "930d1d9440d5d964929562f721ea050dfe6d18da",
+          "sha": "240d72d06061330cb1c7d8e944a2b9652ff07179",
+          "changed_files": [
+            "packages/desktop-client/src/components/LoggedInUser.tsx",
+            "packages/desktop-client/src/components/Titlebar.tsx"
+          ],
+          "per_file": [
+            {
+              "file": "packages/desktop-client/src/components/LoggedInUser.tsx",
+              "functions": 18,
+              "added": 2,
+              "deleted": 12
+            },
+            {
+              "file": "packages/desktop-client/src/components/Titlebar.tsx",
+              "functions": 14,
+              "added": 3,
+              "deleted": 3
+            }
+          ],
+          "max_functions_per_file": 18,
+          "sum_functions": 32,
+          "stratum": "multi_function_shared",
+          "full": 34,
+          "file_selected": 34,
+          "file_reduction": 0,
+          "fn_only_selected": 34,
+          "fn_only_reduction": 0,
+          "graph_selected": 34,
+          "graph_reduction": 0,
+          "graph_safety_cov": 1,
+          "affected": 34,
+          "fallback": false
+        },
+        {
+          "project": "actual_desktop",
+          "id": "240d72d→db1940b",
+          "prev": "240d72d06061330cb1c7d8e944a2b9652ff07179",
+          "sha": "db1940b7320ccee98b5556a440afb0c3d0019989",
+          "changed_files": [
+            "packages/desktop-client/src/components/reports/disabledList.ts"
+          ],
+          "per_file": [
+            {
+              "file": "packages/desktop-client/src/components/reports/disabledList.ts",
+              "functions": 7,
+              "added": 4,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 7,
+          "sum_functions": 7,
+          "stratum": "multi_function_shared",
+          "full": 34,
+          "file_selected": 15,
+          "file_reduction": 0.5588,
+          "fn_only_selected": 0,
+          "fn_only_reduction": 1,
+          "graph_selected": 15,
+          "graph_reduction": 0.5588,
+          "graph_safety_cov": 1,
+          "affected": 15,
+          "fallback": true
+        },
+        {
+          "project": "actual_desktop",
+          "id": "db1940b→b7ea550",
+          "prev": "db1940b7320ccee98b5556a440afb0c3d0019989",
+          "sha": "b7ea5503a4313a78c486d7fb10207acbec50343c",
+          "changed_files": [
+            "packages/desktop-client/src/components/common/CalculatorButtons.test.tsx",
+            "packages/desktop-client/src/components/common/CalculatorButtons.tsx",
+            "packages/desktop-client/src/components/common/Modal.tsx",
+            "packages/desktop-client/src/components/mobile/transactions/AmountInput.tsx",
+            "packages/desktop-client/src/components/mobile/transactions/CalculatorAmountInput.tsx",
+            "packages/desktop-client/src/components/mobile/transactions/CalculatorKeyboard.tsx",
+            "packages/desktop-client/src/components/mobile/transactions/FocusableAmountInput.tsx",
+            "packages/desktop-client/src/components/mobile/transactions/SplitAmountInput.tsx",
+            "packages/desktop-client/src/components/mobile/transactions/TransactionEdit.tsx",
+            "packages/desktop-client/src/components/modals/EnvelopeBudgetMenuModal.tsx",
+            "packages/desktop-client/src/components/modals/TrackingBudgetMenuModal.tsx",
+            "packages/desktop-client/src/components/settings/Experimental.tsx",
+            "packages/desktop-client/src/hooks/useFeatureFlag.ts"
+          ],
+          "per_file": [
+            {
+              "file": "packages/desktop-client/src/components/common/CalculatorButtons.test.tsx",
+              "functions": 3,
+              "added": 134,
+              "deleted": 0
+            },
+            {
+              "file": "packages/desktop-client/src/components/common/CalculatorButtons.tsx",
+              "functions": 9,
+              "added": 311,
+              "deleted": 0
+            },
+            {
+              "file": "packages/desktop-client/src/components/common/Modal.tsx",
+              "functions": 17,
+              "added": 5,
+              "deleted": 0
+            },
+            {
+              "file": "packages/desktop-client/src/components/mobile/transactions/AmountInput.tsx",
+              "functions": 2,
+              "added": 100,
+              "deleted": 0
+            },
+            {
+              "file": "packages/desktop-client/src/components/mobile/transactions/CalculatorAmountInput.tsx",
+              "functions": 17,
+              "added": 282,
+              "deleted": 0
+            },
+            {
+              "file": "packages/desktop-client/src/components/mobile/transactions/CalculatorKeyboard.tsx",
+              "functions": 6,
+              "added": 162,
+              "deleted": 0
+            },
+            {
+              "file": "packages/desktop-client/src/components/mobile/transactions/FocusableAmountInput.tsx",
+              "functions": 18,
+              "added": 4,
+              "deleted": 3
+            },
+            {
+              "file": "packages/desktop-client/src/components/mobile/transactions/SplitAmountInput.tsx",
+              "functions": 3,
+              "added": 98,
+              "deleted": 0
+            },
+            {
+              "file": "packages/desktop-client/src/components/mobile/transactions/TransactionEdit.tsx",
+              "functions": 80,
+              "added": 80,
+              "deleted": 66
+            },
+            {
+              "file": "packages/desktop-client/src/components/modals/EnvelopeBudgetMenuModal.tsx",
+              "functions": 6,
+              "added": 15,
+              "deleted": 27
+            },
+            {
+              "file": "packages/desktop-client/src/components/modals/TrackingBudgetMenuModal.tsx",
+              "functions": 6,
+              "added": 15,
+              "deleted": 28
+            },
+            {
+              "file": "packages/desktop-client/src/components/settings/Experimental.tsx",
+              "functions": 10,
+              "added": 6,
+              "deleted": 0
+            },
+            {
+              "file": "packages/desktop-client/src/hooks/useFeatureFlag.ts",
+              "functions": 1,
+              "added": 1,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 80,
+          "sum_functions": 178,
+          "stratum": "multi_function_shared",
+          "full": 34,
+          "file_selected": 34,
+          "file_reduction": 0,
+          "fn_only_selected": 6,
+          "fn_only_reduction": 0.8235,
+          "graph_selected": 34,
+          "graph_reduction": 0,
+          "graph_safety_cov": 1,
+          "affected": 34,
+          "fallback": true
+        },
+        {
+          "project": "actual_desktop",
+          "id": "b7ea550→3a894b1",
+          "prev": "b7ea5503a4313a78c486d7fb10207acbec50343c",
+          "sha": "3a894b1bf6a110f444ccb7d76ec01568fb5506bd",
+          "changed_files": [
+            "packages/desktop-client/src/accounts/accountsSlice.ts",
+            "packages/desktop-client/src/components/App.tsx",
+            "packages/desktop-client/src/components/FixedSizeList.tsx",
+            "packages/desktop-client/src/components/accounts/Account.tsx",
+            "packages/desktop-client/src/components/budget/goals/automationExamples.ts",
+            "packages/desktop-client/src/components/modals/BudgetAutomationsModal/useBudgetAutomationsEditor.ts",
+            "packages/desktop-client/src/components/payees/ManagePayees.tsx",
+            "packages/desktop-client/src/components/reports/FormulaResult.tsx",
+            "packages/desktop-client/src/components/reports/SummaryNumber.tsx",
+            "packages/desktop-client/src/components/reports/reports/CalendarCard.tsx",
+            "packages/desktop-client/src/components/reports/reports/Sankey.tsx",
+            "packages/desktop-client/src/components/reports/reports/SankeyCard.tsx",
+            "packages/desktop-client/src/components/reports/spreadsheets/net-worth-spreadsheet.ts",
+            "packages/desktop-client/src/components/reports/spreadsheets/spending-spreadsheet.ts",
+            "packages/desktop-client/src/components/transactions/TransactionsTable.tsx",
+            "packages/desktop-client/src/components/util/LoadComponent.tsx",
+            "packages/desktop-client/src/hooks/useScrollListener.tsx",
+            "packages/desktop-client/src/hooks/useTransactionsSearch.ts",
+            "packages/desktop-client/src/payees/queries.ts",
+            "packages/desktop-client/src/setupTests.ts"
+          ],
+          "per_file": [
+            {
+              "file": "packages/desktop-client/src/accounts/accountsSlice.ts",
+              "functions": 8,
+              "added": 1,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/components/App.tsx",
+              "functions": 14,
+              "added": 1,
+              "deleted": 2
+            },
+            {
+              "file": "packages/desktop-client/src/components/FixedSizeList.tsx",
+              "functions": 43,
+              "added": 1,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/components/accounts/Account.tsx",
+              "functions": 114,
+              "added": 1,
+              "deleted": 2
+            },
+            {
+              "file": "packages/desktop-client/src/components/budget/goals/automationExamples.ts",
+              "functions": 3,
+              "added": 1,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/components/modals/BudgetAutomationsModal/useBudgetAutomationsEditor.ts",
+              "functions": 29,
+              "added": 1,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/components/payees/ManagePayees.tsx",
+              "functions": 23,
+              "added": 1,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/components/reports/FormulaResult.tsx",
+              "functions": 12,
+              "added": 1,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/components/reports/SummaryNumber.tsx",
+              "functions": 8,
+              "added": 1,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/components/reports/reports/CalendarCard.tsx",
+              "functions": 16,
+              "added": 1,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/components/reports/reports/Sankey.tsx",
+              "functions": 51,
+              "added": 1,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/components/reports/reports/SankeyCard.tsx",
+              "functions": 16,
+              "added": 1,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/components/reports/spreadsheets/net-worth-spreadsheet.ts",
+              "functions": 10,
+              "added": 2,
+              "deleted": 2
+            },
+            {
+              "file": "packages/desktop-client/src/components/reports/spreadsheets/spending-spreadsheet.ts",
+              "functions": 19,
+              "added": 2,
+              "deleted": 2
+            },
+            {
+              "file": "packages/desktop-client/src/components/transactions/TransactionsTable.tsx",
+              "functions": 107,
+              "added": 1,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/components/util/LoadComponent.tsx",
+              "functions": 2,
+              "added": 1,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/hooks/useScrollListener.tsx",
+              "functions": 19,
+              "added": 1,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/hooks/useTransactionsSearch.ts",
+              "functions": 4,
+              "added": 1,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/payees/queries.ts",
+              "functions": 12,
+              "added": 1,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/setupTests.ts",
+              "functions": 1,
+              "added": 0,
+              "deleted": 3
+            }
+          ],
+          "max_functions_per_file": 114,
+          "sum_functions": 511,
+          "stratum": "multi_function_shared",
+          "full": 34,
+          "file_selected": 34,
+          "file_reduction": 0,
+          "fn_only_selected": 34,
+          "fn_only_reduction": 0,
+          "graph_selected": 34,
+          "graph_reduction": 0,
+          "graph_safety_cov": 1,
+          "affected": 34,
+          "fallback": true
+        },
+        {
+          "project": "actual_desktop",
+          "id": "3a894b1→208283a",
+          "prev": "3a894b1bf6a110f444ccb7d76ec01568fb5506bd",
+          "sha": "208283a51720224ed70cba9a441d5510f8692c3a",
+          "changed_files": [
+            "packages/desktop-client/src/components/payees/ManagePayeesWithData.tsx",
+            "packages/desktop-client/src/components/rules/ScheduleValue.tsx",
+            "packages/desktop-client/src/components/schedules/schedule-edit-utils.ts"
+          ],
+          "per_file": [
+            {
+              "file": "packages/desktop-client/src/components/payees/ManagePayeesWithData.tsx",
+              "functions": 10,
+              "added": 4,
+              "deleted": 1
+            },
+            {
+              "file": "packages/desktop-client/src/components/rules/ScheduleValue.tsx",
+              "functions": 3,
+              "added": 7,
+              "deleted": 13
+            },
+            {
+              "file": "packages/desktop-client/src/components/schedules/schedule-edit-utils.ts",
+              "functions": 3,
+              "added": 3,
+              "deleted": 2
+            }
+          ],
+          "max_functions_per_file": 10,
+          "sum_functions": 16,
+          "stratum": "multi_function_shared",
+          "full": 34,
+          "file_selected": 34,
+          "file_reduction": 0,
+          "fn_only_selected": 7,
+          "fn_only_reduction": 0.7941,
+          "graph_selected": 7,
+          "graph_reduction": 0.7941,
+          "graph_safety_cov": 0.2059,
+          "affected": 34,
+          "fallback": false
+        },
+        {
+          "project": "actual_desktop",
+          "id": "208283a→b6ac7d5",
+          "prev": "208283a51720224ed70cba9a441d5510f8692c3a",
+          "sha": "b6ac7d514d935584b1a84cd7d10221603b087397",
+          "changed_files": [
+            "packages/desktop-client/src/components/mobile/transactions/TransactionEdit.tsx"
+          ],
+          "per_file": [
+            {
+              "file": "packages/desktop-client/src/components/mobile/transactions/TransactionEdit.tsx",
+              "functions": 81,
+              "added": 21,
+              "deleted": 6
+            }
+          ],
+          "max_functions_per_file": 81,
+          "sum_functions": 81,
+          "stratum": "multi_function_shared",
+          "full": 34,
+          "file_selected": 34,
+          "file_reduction": 0,
+          "fn_only_selected": 0,
+          "fn_only_reduction": 1,
+          "graph_selected": 0,
+          "graph_reduction": 1,
+          "graph_safety_cov": 0,
+          "affected": 34,
+          "fallback": false
+        }
+      ]
+    },
+    "koenig_lexical": {
+      "n": 10,
+      "strata": {
+        "leaf_single_function": {
+          "n": 1,
+          "total_full": 747,
+          "avg_full": 747,
+          "avg_file_reduction": 0.9411,
+          "avg_graph_reduction": 0.9411,
+          "avg_gain_graph_vs_file": 0,
+          "avg_safety_cov": 1,
+          "fallback_transitions": 0
+        },
+        "small_multi_function": {
+          "n": 1,
+          "total_full": 746,
+          "avg_full": 746,
+          "avg_file_reduction": 0.9397,
+          "avg_graph_reduction": 0.9397,
+          "avg_gain_graph_vs_file": 0,
+          "avg_safety_cov": 1,
+          "fallback_transitions": 0
+        },
+        "multi_function_shared": {
+          "n": 8,
+          "total_full": 5965,
+          "avg_full": 745.625,
+          "avg_file_reduction": 0.6453,
+          "avg_graph_reduction": 0.6453,
+          "avg_gain_graph_vs_file": 0,
+          "avg_safety_cov": 1,
+          "fallback_transitions": 0
+        }
+      },
+      "transitions": [
+        {
+          "project": "koenig_lexical",
+          "id": "fa3bc09→23e229e",
+          "prev": "fa3bc09266db825568a2297dddb2ca81e1116fea",
+          "sha": "23e229ef9d85ce8741b0827021f416f22e533439",
+          "changed_files": [
+            "packages/koenig-lexical/src/utils/dataSrcToFile.js",
+            "packages/koenig-lexical/src/utils/sanitize-html.js"
+          ],
+          "per_file": [
+            {
+              "file": "packages/koenig-lexical/src/utils/dataSrcToFile.js",
+              "functions": 1,
+              "added": 1,
+              "deleted": 1
+            },
+            {
+              "file": "packages/koenig-lexical/src/utils/sanitize-html.js",
+              "functions": 1,
+              "added": 2,
+              "deleted": 2
+            }
+          ],
+          "max_functions_per_file": 1,
+          "sum_functions": 2,
+          "stratum": "leaf_single_function",
+          "full": 747,
+          "file_selected": 44,
+          "file_reduction": 0.9411,
+          "fn_only_selected": 44,
+          "fn_only_reduction": 0.9411,
+          "graph_selected": 44,
+          "graph_reduction": 0.9411,
+          "graph_safety_cov": 1,
+          "affected": 44,
+          "fallback": false
+        },
+        {
+          "project": "koenig_lexical",
+          "id": "34eb376→fc80aee",
+          "prev": "34eb376aacd4d3684e56a9b736570e6e4094bf1a",
+          "sha": "fc80aee545619077d6258c40d66ccafef7d30c26",
+          "changed_files": [
+            "packages/koenig-lexical/src/utils/services/gif.js"
+          ],
+          "per_file": [
+            {
+              "file": "packages/koenig-lexical/src/utils/services/gif.js",
+              "functions": 31,
+              "added": 11,
+              "deleted": 6
+            }
+          ],
+          "max_functions_per_file": 31,
+          "sum_functions": 31,
+          "stratum": "multi_function_shared",
+          "full": 746,
+          "file_selected": 5,
+          "file_reduction": 0.9933,
+          "fn_only_selected": 5,
+          "fn_only_reduction": 0.9933,
+          "graph_selected": 5,
+          "graph_reduction": 0.9933,
+          "graph_safety_cov": 1,
+          "affected": 5,
+          "fallback": false
+        },
+        {
+          "project": "koenig_lexical",
+          "id": "1f675cc→34eb376",
+          "prev": "1f675cc8a84f09b48a8e018fd98d304787458422",
+          "sha": "34eb376aacd4d3684e56a9b736570e6e4094bf1a",
+          "changed_files": [
+            "packages/koenig-lexical/src/utils/services/gif.js"
+          ],
+          "per_file": [
+            {
+              "file": "packages/koenig-lexical/src/utils/services/gif.js",
+              "functions": 30,
+              "added": 1,
+              "deleted": 1
+            }
+          ],
+          "max_functions_per_file": 30,
+          "sum_functions": 30,
+          "stratum": "multi_function_shared",
+          "full": 746,
+          "file_selected": 5,
+          "file_reduction": 0.9933,
+          "fn_only_selected": 5,
+          "fn_only_reduction": 0.9933,
+          "graph_selected": 5,
+          "graph_reduction": 0.9933,
+          "graph_safety_cov": 1,
+          "affected": 5,
+          "fallback": false
+        },
+        {
+          "project": "koenig_lexical",
+          "id": "9e6dd96→44ca3d6",
+          "prev": "9e6dd9649818aa866101261c8286528bdf323218",
+          "sha": "44ca3d6013faaf1b01118f5ebf4bb6f6097ed1e7",
+          "changed_files": [
+            "packages/koenig-lexical/src/components/ui/CardMenu.jsx"
+          ],
+          "per_file": [
+            {
+              "file": "packages/koenig-lexical/src/components/ui/CardMenu.jsx",
+              "functions": 10,
+              "added": 5,
+              "deleted": 5
+            }
+          ],
+          "max_functions_per_file": 10,
+          "sum_functions": 10,
+          "stratum": "multi_function_shared",
+          "full": 745,
+          "file_selected": 382,
+          "file_reduction": 0.4872,
+          "fn_only_selected": 382,
+          "fn_only_reduction": 0.4872,
+          "graph_selected": 382,
+          "graph_reduction": 0.4872,
+          "graph_safety_cov": 1,
+          "affected": 382,
+          "fallback": false
+        },
+        {
+          "project": "koenig_lexical",
+          "id": "3138f1e→1707645",
+          "prev": "3138f1eedb33d9eb160be7460a9a96e66b231f81",
+          "sha": "17076459ffef58ca7d5bf821b2438edfb9862d61",
+          "changed_files": [
+            "packages/koenig-lexical/src/components/KoenigCardWrapper.jsx"
+          ],
+          "per_file": [
+            {
+              "file": "packages/koenig-lexical/src/components/KoenigCardWrapper.jsx",
+              "functions": 9,
+              "added": 7,
+              "deleted": 4
+            }
+          ],
+          "max_functions_per_file": 9,
+          "sum_functions": 9,
+          "stratum": "multi_function_shared",
+          "full": 746,
+          "file_selected": 515,
+          "file_reduction": 0.3097,
+          "fn_only_selected": 515,
+          "fn_only_reduction": 0.3097,
+          "graph_selected": 515,
+          "graph_reduction": 0.3097,
+          "graph_safety_cov": 1,
+          "affected": 515,
+          "fallback": false
+        },
+        {
+          "project": "koenig_lexical",
+          "id": "e035760→3d04404",
+          "prev": "e035760313f3f325e091b0c0b17c94af76b7c9a7",
+          "sha": "3d044046fb2acde943654d7bf80704552dc25dd0",
+          "changed_files": [
+            "packages/koenig-lexical/src/components/EmailEditor.jsx"
+          ],
+          "per_file": [
+            {
+              "file": "packages/koenig-lexical/src/components/EmailEditor.jsx",
+              "functions": 3,
+              "added": 10,
+              "deleted": 1
+            }
+          ],
+          "max_functions_per_file": 3,
+          "sum_functions": 3,
+          "stratum": "small_multi_function",
+          "full": 746,
+          "file_selected": 45,
+          "file_reduction": 0.9397,
+          "fn_only_selected": 45,
+          "fn_only_reduction": 0.9397,
+          "graph_selected": 45,
+          "graph_reduction": 0.9397,
+          "graph_safety_cov": 1,
+          "affected": 45,
+          "fallback": false
+        },
+        {
+          "project": "koenig_lexical",
+          "id": "1b5561a→5a45b9f",
+          "prev": "1b5561a9eeab55f4c538baec6f8e4bbb44ed323f",
+          "sha": "5a45b9fa1b21b21fffb94cfeed5bb6b1f62ac717",
+          "changed_files": [
+            "packages/koenig-lexical/src/plugins/DragDropReorderPlugin.jsx",
+            "packages/koenig-lexical/src/utils/draggable/DragDropHandler.jsx"
+          ],
+          "per_file": [
+            {
+              "file": "packages/koenig-lexical/src/plugins/DragDropReorderPlugin.jsx",
+              "functions": 25,
+              "added": 21,
+              "deleted": 15
+            },
+            {
+              "file": "packages/koenig-lexical/src/utils/draggable/DragDropHandler.jsx",
+              "functions": 67,
+              "added": 13,
+              "deleted": 22
+            }
+          ],
+          "max_functions_per_file": 67,
+          "sum_functions": 92,
+          "stratum": "multi_function_shared",
+          "full": 746,
+          "file_selected": 746,
+          "file_reduction": 0,
+          "fn_only_selected": 746,
+          "fn_only_reduction": 0,
+          "graph_selected": 746,
+          "graph_reduction": 0,
+          "graph_safety_cov": 1,
+          "affected": 746,
+          "fallback": false
+        },
+        {
+          "project": "koenig_lexical",
+          "id": "44ca3d6→4cb3d06",
+          "prev": "44ca3d6013faaf1b01118f5ebf4bb6f6097ed1e7",
+          "sha": "4cb3d06a781676846af3a5bee609ff3b832ab0f9",
+          "changed_files": [
+            "packages/koenig-lexical/src/utils/visibility.js"
+          ],
+          "per_file": [
+            {
+              "file": "packages/koenig-lexical/src/utils/visibility.js",
+              "functions": 6,
+              "added": 3,
+              "deleted": 3
+            }
+          ],
+          "max_functions_per_file": 6,
+          "sum_functions": 6,
+          "stratum": "multi_function_shared",
+          "full": 745,
+          "file_selected": 69,
+          "file_reduction": 0.9074,
+          "fn_only_selected": 69,
+          "fn_only_reduction": 0.9074,
+          "graph_selected": 69,
+          "graph_reduction": 0.9074,
+          "graph_safety_cov": 1,
+          "affected": 69,
+          "fallback": false
+        },
+        {
+          "project": "koenig_lexical",
+          "id": "9e6dd96→4cb3d06",
+          "prev": "9e6dd9649818aa866101261c8286528bdf323218",
+          "sha": "4cb3d06a781676846af3a5bee609ff3b832ab0f9",
+          "changed_files": [
+            "packages/koenig-lexical/src/components/ui/CardMenu.jsx",
+            "packages/koenig-lexical/src/utils/visibility.js"
+          ],
+          "per_file": [
+            {
+              "file": "packages/koenig-lexical/src/components/ui/CardMenu.jsx",
+              "functions": 10,
+              "added": 5,
+              "deleted": 5
+            },
+            {
+              "file": "packages/koenig-lexical/src/utils/visibility.js",
+              "functions": 6,
+              "added": 3,
+              "deleted": 3
+            }
+          ],
+          "max_functions_per_file": 10,
+          "sum_functions": 16,
+          "stratum": "multi_function_shared",
+          "full": 745,
+          "file_selected": 389,
+          "file_reduction": 0.4779,
+          "fn_only_selected": 389,
+          "fn_only_reduction": 0.4779,
+          "graph_selected": 389,
+          "graph_reduction": 0.4779,
+          "graph_safety_cov": 1,
+          "affected": 389,
+          "fallback": false
+        },
+        {
+          "project": "koenig_lexical",
+          "id": "1f675cc→fc80aee",
+          "prev": "1f675cc8a84f09b48a8e018fd98d304787458422",
+          "sha": "fc80aee545619077d6258c40d66ccafef7d30c26",
+          "changed_files": [
+            "packages/koenig-lexical/src/utils/services/gif.js"
+          ],
+          "per_file": [
+            {
+              "file": "packages/koenig-lexical/src/utils/services/gif.js",
+              "functions": 31,
+              "added": 12,
+              "deleted": 7
+            }
+          ],
+          "max_functions_per_file": 31,
+          "sum_functions": 31,
+          "stratum": "multi_function_shared",
+          "full": 746,
+          "file_selected": 5,
+          "file_reduction": 0.9933,
+          "fn_only_selected": 5,
+          "fn_only_reduction": 0.9933,
+          "graph_selected": 5,
+          "graph_reduction": 0.9933,
+          "graph_safety_cov": 1,
+          "affected": 5,
+          "fallback": false
+        }
+      ]
+    },
+    "mermaid_live": {
+      "n": 5,
+      "strata": {
+        "leaf_single_function": {
+          "n": 1,
+          "total_full": 23,
+          "avg_full": 23,
+          "avg_file_reduction": 0,
+          "avg_graph_reduction": 0,
+          "avg_gain_graph_vs_file": 0,
+          "avg_safety_cov": 1,
+          "fallback_transitions": 0
+        },
+        "small_multi_function": {
+          "n": 1,
+          "total_full": 23,
+          "avg_full": 23,
+          "avg_file_reduction": 0,
+          "avg_graph_reduction": 0,
+          "avg_gain_graph_vs_file": 0,
+          "avg_safety_cov": 1,
+          "fallback_transitions": 0
+        },
+        "multi_function_shared": {
+          "n": 3,
+          "total_full": 69,
+          "avg_full": 23,
+          "avg_file_reduction": 0,
+          "avg_graph_reduction": 0,
+          "avg_gain_graph_vs_file": 0,
+          "avg_safety_cov": 1,
+          "fallback_transitions": 0
+        }
+      },
+      "transitions": [
+        {
+          "project": "mermaid_live",
+          "id": "144b4dc→5910562",
+          "prev": "144b4dc190ca5f65f35000f724610adaaafd1e9e",
+          "sha": "59105628f4692549341ee262a1342dac78561bf9",
+          "changed_files": [
+            "src/lib/util/persist.svelte.test.ts",
+            "src/lib/util/persist.svelte.ts"
+          ],
+          "per_file": [
+            {
+              "file": "src/lib/util/persist.svelte.test.ts",
+              "functions": 2,
+              "added": 12,
+              "deleted": 0
+            },
+            {
+              "file": "src/lib/util/persist.svelte.ts",
+              "functions": 1,
+              "added": 6,
+              "deleted": 1
+            }
+          ],
+          "max_functions_per_file": 2,
+          "sum_functions": 3,
+          "stratum": "small_multi_function",
+          "full": 23,
+          "file_selected": 23,
+          "file_reduction": 0,
+          "fn_only_selected": null,
+          "fn_only_reduction": null,
+          "graph_selected": 23,
+          "graph_reduction": 0,
+          "graph_safety_cov": 1,
+          "affected": 23,
+          "fallback": false
+        },
+        {
+          "project": "mermaid_live",
+          "id": "5910562→d2f067a",
+          "prev": "59105628f4692549341ee262a1342dac78561bf9",
+          "sha": "d2f067a540f9aeb553670997287680a666117565",
+          "changed_files": [
+            "src/lib/util/state.svelte.test.ts",
+            "src/lib/util/state.svelte.ts"
+          ],
+          "per_file": [
+            {
+              "file": "src/lib/util/state.svelte.test.ts",
+              "functions": 5,
+              "added": 88,
+              "deleted": 0
+            },
+            {
+              "file": "src/lib/util/state.svelte.ts",
+              "functions": 28,
+              "added": 76,
+              "deleted": 54
+            }
+          ],
+          "max_functions_per_file": 28,
+          "sum_functions": 33,
+          "stratum": "multi_function_shared",
+          "full": 23,
+          "file_selected": 23,
+          "file_reduction": 0,
+          "fn_only_selected": null,
+          "fn_only_reduction": null,
+          "graph_selected": 23,
+          "graph_reduction": 0,
+          "graph_safety_cov": 1,
+          "affected": 23,
+          "fallback": false
+        },
+        {
+          "project": "mermaid_live",
+          "id": "d2f067a→c253054",
+          "prev": "d2f067a540f9aeb553670997287680a666117565",
+          "sha": "c2530549165a5185b19d355d505fe2dd27e66af6",
+          "changed_files": [
+            "src/lib/util/persist.svelte.ts"
+          ],
+          "per_file": [
+            {
+              "file": "src/lib/util/persist.svelte.ts",
+              "functions": 1,
+              "added": 3,
+              "deleted": 1
+            }
+          ],
+          "max_functions_per_file": 1,
+          "sum_functions": 1,
+          "stratum": "leaf_single_function",
+          "full": 23,
+          "file_selected": 23,
+          "file_reduction": 0,
+          "fn_only_selected": null,
+          "fn_only_reduction": null,
+          "graph_selected": 23,
+          "graph_reduction": 0,
+          "graph_safety_cov": 1,
+          "affected": 23,
+          "fallback": false
+        },
+        {
+          "project": "mermaid_live",
+          "id": "c253054→a257f78",
+          "prev": "c2530549165a5185b19d355d505fe2dd27e66af6",
+          "sha": "a257f78d8e626da876b7cd9ae652db40bd7f4d43",
+          "changed_files": [
+            "src/lib/components/MobileEditor.svelte",
+            "src/lib/components/Preset.svelte",
+            "src/lib/util/mermaid.test.ts",
+            "src/lib/util/mermaid.ts",
+            "src/lib/util/persist.svelte.test.ts",
+            "src/lib/util/persist.svelte.ts",
+            "src/lib/util/state.svelte.ts"
+          ],
+          "per_file": [
+            {
+              "file": "src/lib/components/MobileEditor.svelte",
+              "functions": 0,
+              "added": 1,
+              "deleted": 4
+            },
+            {
+              "file": "src/lib/components/Preset.svelte",
+              "functions": 1,
+              "added": 53,
+              "deleted": 16
+            },
+            {
+              "file": "src/lib/util/mermaid.test.ts",
+              "functions": 1,
+              "added": 23,
+              "deleted": 0
+            },
+            {
+              "file": "src/lib/util/mermaid.ts",
+              "functions": 6,
+              "added": 11,
+              "deleted": 11
+            },
+            {
+              "file": "src/lib/util/persist.svelte.test.ts",
+              "functions": 1,
+              "added": 0,
+              "deleted": 12
+            },
+            {
+              "file": "src/lib/util/persist.svelte.ts",
+              "functions": 1,
+              "added": 2,
+              "deleted": 9
+            },
+            {
+              "file": "src/lib/util/state.svelte.ts",
+              "functions": 26,
+              "added": 54,
+              "deleted": 76
+            }
+          ],
+          "max_functions_per_file": 26,
+          "sum_functions": 36,
+          "stratum": "multi_function_shared",
+          "full": 23,
+          "file_selected": 23,
+          "file_reduction": 0,
+          "fn_only_selected": null,
+          "fn_only_reduction": null,
+          "graph_selected": 23,
+          "graph_reduction": 0,
+          "graph_safety_cov": 1,
+          "affected": 23,
+          "fallback": false
+        },
+        {
+          "project": "mermaid_live",
+          "id": "a257f78→7f08e5b",
+          "prev": "a257f78d8e626da876b7cd9ae652db40bd7f4d43",
+          "sha": "7f08e5b970e43b9c0394a2e715fcd8ae764df768",
+          "changed_files": [
+            "src/lib/components/MobileEditor.svelte",
+            "src/lib/util/persist.svelte.test.ts",
+            "src/lib/util/persist.svelte.ts",
+            "src/lib/util/state.svelte.test.ts",
+            "src/lib/util/state.svelte.ts"
+          ],
+          "per_file": [
+            {
+              "file": "src/lib/components/MobileEditor.svelte",
+              "functions": 0,
+              "added": 4,
+              "deleted": 1
+            },
+            {
+              "file": "src/lib/util/persist.svelte.test.ts",
+              "functions": 2,
+              "added": 12,
+              "deleted": 0
+            },
+            {
+              "file": "src/lib/util/persist.svelte.ts",
+              "functions": 1,
+              "added": 9,
+              "deleted": 2
+            },
+            {
+              "file": "src/lib/util/state.svelte.test.ts",
+              "functions": 5,
+              "added": 88,
+              "deleted": 0
+            },
+            {
+              "file": "src/lib/util/state.svelte.ts",
+              "functions": 28,
+              "added": 76,
+              "deleted": 54
+            }
+          ],
+          "max_functions_per_file": 28,
+          "sum_functions": 36,
+          "stratum": "multi_function_shared",
+          "full": 23,
+          "file_selected": 23,
+          "file_reduction": 0,
+          "fn_only_selected": null,
+          "fn_only_reduction": null,
+          "graph_selected": 23,
+          "graph_reduction": 0,
+          "graph_safety_cov": 1,
+          "affected": 23,
+          "fallback": false
+        }
+      ]
+    },
+    "tldraw_examples": {
+      "n": 12,
+      "strata": {
+        "multi_function_shared": {
+          "n": 12,
+          "total_full": 132,
+          "avg_full": 11,
+          "avg_file_reduction": 0.25,
+          "avg_graph_reduction": 0.5,
+          "avg_gain_graph_vs_file": 0.25,
+          "avg_safety_cov": 0.75,
+          "fallback_transitions": 0
+        }
+      },
+      "transitions": [
+        {
+          "project": "tldraw_examples",
+          "id": "7f68118→363f03c",
+          "prev": "7f68118c3f00739690e2135d3305166913061a01",
+          "sha": "363f03cec5d65c431e1c9295c1f4d6279ebf2e1b",
+          "changed_files": [
+            "packages/tldraw/src/index.ts",
+            "packages/tldraw/src/lib/ui/components/ActionsMenu/DefaultActionsMenuContent.tsx",
+            "packages/tldraw/src/lib/ui/components/MainMenu/DefaultMainMenuContent.tsx",
+            "packages/tldraw/src/lib/ui/components/QuickActions/DefaultQuickActionsContent.tsx",
+            "packages/tldraw/src/lib/ui/components/menu-items.tsx",
+            "packages/tldraw/src/lib/ui/components/primitives/menus/TldrawUiMenuActionCheckboxItem.tsx",
+            "packages/tldraw/src/lib/ui/components/primitives/menus/TldrawUiMenuActionItem.tsx",
+            "packages/tldraw/src/lib/ui/components/primitives/menus/TldrawUiMenuItem.tsx",
+            "packages/tldraw/src/lib/ui/context/action-predicates.ts",
+            "packages/tldraw/src/lib/ui/context/actions.tsx",
+            "packages/tldraw/src/lib/ui/hooks/menu-hooks.ts",
+            "packages/tldraw/src/lib/ui/hooks/useActionState.ts",
+            "packages/tldraw/src/test/ui/actionGating.test.tsx",
+            "packages/tldraw/src/test/ui/actionPredicates.test.ts",
+            "packages/tldraw/src/test/ui/menuActionItem.test.tsx",
+            "packages/tldraw/src/test/ui/menuGating.test.tsx",
+            "packages/tldraw/src/test/ui/menuPaste.test.tsx",
+            "packages/tldraw/src/test/ui/menuSubmenus.test.tsx"
+          ],
+          "per_file": [
+            {
+              "file": "packages/tldraw/src/index.ts",
+              "functions": 0,
+              "added": 1,
+              "deleted": 0
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/ActionsMenu/DefaultActionsMenuContent.tsx",
+              "functions": 14,
+              "added": 26,
+              "deleted": 63
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/MainMenu/DefaultMainMenuContent.tsx",
+              "functions": 10,
+              "added": 2,
+              "deleted": 5
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/QuickActions/DefaultQuickActionsContent.tsx",
+              "functions": 9,
+              "added": 4,
+              "deleted": 15
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/menu-items.tsx",
+              "functions": 62,
+              "added": 113,
+              "deleted": 406
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/primitives/menus/TldrawUiMenuActionCheckboxItem.tsx",
+              "functions": 2,
+              "added": 17,
+              "deleted": 2
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/primitives/menus/TldrawUiMenuActionItem.tsx",
+              "functions": 2,
+              "added": 25,
+              "deleted": 2
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/primitives/menus/TldrawUiMenuItem.tsx",
+              "functions": 14,
+              "added": 6,
+              "deleted": 1
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/context/action-predicates.ts",
+              "functions": 27,
+              "added": 175,
+              "deleted": 0
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/context/actions.tsx",
+              "functions": 55,
+              "added": 127,
+              "deleted": 12
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/hooks/menu-hooks.ts",
+              "functions": 8,
+              "added": 10,
+              "deleted": 118
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/hooks/useActionState.ts",
+              "functions": 17,
+              "added": 123,
+              "deleted": 0
+            },
+            {
+              "file": "packages/tldraw/src/test/ui/actionGating.test.tsx",
+              "functions": 28,
+              "added": 346,
+              "deleted": 0
+            },
+            {
+              "file": "packages/tldraw/src/test/ui/actionPredicates.test.ts",
+              "functions": 9,
+              "added": 132,
+              "deleted": 0
+            },
+            {
+              "file": "packages/tldraw/src/test/ui/menuActionItem.test.tsx",
+              "functions": 19,
+              "added": 511,
+              "deleted": 0
+            },
+            {
+              "file": "packages/tldraw/src/test/ui/menuGating.test.tsx",
+              "functions": 9,
+              "added": 336,
+              "deleted": 0
+            },
+            {
+              "file": "packages/tldraw/src/test/ui/menuPaste.test.tsx",
+              "functions": 0,
+              "added": 18,
+              "deleted": 0
+            },
+            {
+              "file": "packages/tldraw/src/test/ui/menuSubmenus.test.tsx",
+              "functions": 5,
+              "added": 111,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 62,
+          "sum_functions": 290,
+          "stratum": "multi_function_shared",
+          "full": 11,
+          "file_selected": 11,
+          "file_reduction": 0,
+          "fn_only_selected": null,
+          "fn_only_reduction": null,
+          "graph_selected": 11,
+          "graph_reduction": 0,
+          "graph_safety_cov": 1,
+          "affected": 11,
+          "fallback": false
+        },
+        {
+          "project": "tldraw_examples",
+          "id": "363f03c→0c497c7",
+          "prev": "363f03cec5d65c431e1c9295c1f4d6279ebf2e1b",
+          "sha": "0c497c75123dac0f8f09f49e7563c6ddded53b5a",
+          "changed_files": [
+            "packages/tldraw/src/test/resizing.test.ts"
+          ],
+          "per_file": [
+            {
+              "file": "packages/tldraw/src/test/resizing.test.ts",
+              "functions": 44,
+              "added": 87,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 44,
+          "sum_functions": 44,
+          "stratum": "multi_function_shared",
+          "full": 11,
+          "file_selected": 0,
+          "file_reduction": 1,
+          "fn_only_selected": null,
+          "fn_only_reduction": null,
+          "graph_selected": 0,
+          "graph_reduction": 1,
+          "graph_safety_cov": 1,
+          "affected": 0,
+          "fallback": false
+        },
+        {
+          "project": "tldraw_examples",
+          "id": "0c497c7→e599aa1",
+          "prev": "0c497c75123dac0f8f09f49e7563c6ddded53b5a",
+          "sha": "e599aa1a1df78ba656fb952db55d25fc66653a50",
+          "changed_files": [
+            "packages/tldraw/src/lib/tools/SelectTool/childStates/Idle.ts",
+            "packages/tldraw/src/test/cropping.test.ts",
+            "packages/tldraw/src/test/frames.test.ts"
+          ],
+          "per_file": [
+            {
+              "file": "packages/tldraw/src/lib/tools/SelectTool/childStates/Idle.ts",
+              "functions": 33,
+              "added": 8,
+              "deleted": 7
+            },
+            {
+              "file": "packages/tldraw/src/test/cropping.test.ts",
+              "functions": 11,
+              "added": 25,
+              "deleted": 0
+            },
+            {
+              "file": "packages/tldraw/src/test/frames.test.ts",
+              "functions": 43,
+              "added": 70,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 43,
+          "sum_functions": 87,
+          "stratum": "multi_function_shared",
+          "full": 11,
+          "file_selected": 11,
+          "file_reduction": 0,
+          "fn_only_selected": null,
+          "fn_only_reduction": null,
+          "graph_selected": 11,
+          "graph_reduction": 0,
+          "graph_safety_cov": 1,
+          "affected": 11,
+          "fallback": false
+        },
+        {
+          "project": "tldraw_examples",
+          "id": "e599aa1→4010383",
+          "prev": "e599aa1a1df78ba656fb952db55d25fc66653a50",
+          "sha": "4010383220f70515640e1b2c886573ca16b75037",
+          "changed_files": [
+            "packages/tldraw/src/test/pinch-dom.test.tsx",
+            "packages/tldraw/src/test/pointercancel-dom.test.tsx"
+          ],
+          "per_file": [
+            {
+              "file": "packages/tldraw/src/test/pinch-dom.test.tsx",
+              "functions": 5,
+              "added": 1,
+              "deleted": 24
+            },
+            {
+              "file": "packages/tldraw/src/test/pointercancel-dom.test.tsx",
+              "functions": 6,
+              "added": 1,
+              "deleted": 23
+            }
+          ],
+          "max_functions_per_file": 6,
+          "sum_functions": 11,
+          "stratum": "multi_function_shared",
+          "full": 11,
+          "file_selected": 0,
+          "file_reduction": 1,
+          "fn_only_selected": null,
+          "fn_only_reduction": null,
+          "graph_selected": 0,
+          "graph_reduction": 1,
+          "graph_safety_cov": 1,
+          "affected": 0,
+          "fallback": false
+        },
+        {
+          "project": "tldraw_examples",
+          "id": "4010383→91a4718",
+          "prev": "4010383220f70515640e1b2c886573ca16b75037",
+          "sha": "91a4718829a52aafcd7232c3a399456f712786f2",
+          "changed_files": [
+            "packages/tldraw/src/lib/ui/components/PageMenu/DefaultPageMenu.tsx",
+            "packages/tldraw/src/test/ui/PageMenu.test.tsx"
+          ],
+          "per_file": [
+            {
+              "file": "packages/tldraw/src/lib/ui/components/PageMenu/DefaultPageMenu.tsx",
+              "functions": 54,
+              "added": 35,
+              "deleted": 18
+            },
+            {
+              "file": "packages/tldraw/src/test/ui/PageMenu.test.tsx",
+              "functions": 8,
+              "added": 165,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 54,
+          "sum_functions": 62,
+          "stratum": "multi_function_shared",
+          "full": 11,
+          "file_selected": 11,
+          "file_reduction": 0,
+          "fn_only_selected": null,
+          "fn_only_reduction": null,
+          "graph_selected": 11,
+          "graph_reduction": 0,
+          "graph_safety_cov": 1,
+          "affected": 11,
+          "fallback": false
+        },
+        {
+          "project": "tldraw_examples",
+          "id": "91a4718→dd11653",
+          "prev": "91a4718829a52aafcd7232c3a399456f712786f2",
+          "sha": "dd116535b138520d560c9881ad095ab782dc74c7",
+          "changed_files": [
+            "packages/tldraw/src/lib/utils/text/richText.test.ts",
+            "packages/tldraw/src/lib/utils/text/richText.ts"
+          ],
+          "per_file": [
+            {
+              "file": "packages/tldraw/src/lib/utils/text/richText.test.ts",
+              "functions": 7,
+              "added": 37,
+              "deleted": 0
+            },
+            {
+              "file": "packages/tldraw/src/lib/utils/text/richText.ts",
+              "functions": 18,
+              "added": 3,
+              "deleted": 2
+            }
+          ],
+          "max_functions_per_file": 18,
+          "sum_functions": 25,
+          "stratum": "multi_function_shared",
+          "full": 11,
+          "file_selected": 11,
+          "file_reduction": 0,
+          "fn_only_selected": null,
+          "fn_only_reduction": null,
+          "graph_selected": 0,
+          "graph_reduction": 1,
+          "graph_safety_cov": 0,
+          "affected": 11,
+          "fallback": false
+        },
+        {
+          "project": "tldraw_examples",
+          "id": "dd11653→0bba15d",
+          "prev": "dd116535b138520d560c9881ad095ab782dc74c7",
+          "sha": "0bba15d71780aca66e48804c0aeaf6ae5bc3aa37",
+          "changed_files": [
+            "packages/tldraw/src/lib/tools/SelectTool/childStates/Brushing.ts",
+            "packages/tldraw/src/lib/tools/SelectTool/childStates/Idle.ts",
+            "packages/tldraw/src/lib/tools/SelectTool/childStates/PointingCanvas.ts",
+            "packages/tldraw/src/test/select.test.tsx"
+          ],
+          "per_file": [
+            {
+              "file": "packages/tldraw/src/lib/tools/SelectTool/childStates/Brushing.ts",
+              "functions": 30,
+              "added": 18,
+              "deleted": 7
+            },
+            {
+              "file": "packages/tldraw/src/lib/tools/SelectTool/childStates/Idle.ts",
+              "functions": 33,
+              "added": 5,
+              "deleted": 1
+            },
+            {
+              "file": "packages/tldraw/src/lib/tools/SelectTool/childStates/PointingCanvas.ts",
+              "functions": 9,
+              "added": 9,
+              "deleted": 1
+            },
+            {
+              "file": "packages/tldraw/src/test/select.test.tsx",
+              "functions": 1,
+              "added": 143,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 33,
+          "sum_functions": 73,
+          "stratum": "multi_function_shared",
+          "full": 11,
+          "file_selected": 11,
+          "file_reduction": 0,
+          "fn_only_selected": null,
+          "fn_only_reduction": null,
+          "graph_selected": 11,
+          "graph_reduction": 0,
+          "graph_safety_cov": 1,
+          "affected": 11,
+          "fallback": false
+        },
+        {
+          "project": "tldraw_examples",
+          "id": "0bba15d→2cf23f0",
+          "prev": "0bba15d71780aca66e48804c0aeaf6ae5bc3aa37",
+          "sha": "2cf23f0cd8c300c6850df8157fc44184452f4112",
+          "changed_files": [
+            "packages/tldraw/src/lib/tools/LaserTool/LaserTool.ts",
+            "packages/tldraw/src/lib/tools/LaserTool/childStates/Idle.ts",
+            "packages/tldraw/src/lib/tools/LaserTool/childStates/Lasering.ts",
+            "packages/tldraw/src/test/LaserTool.test.ts"
+          ],
+          "per_file": [
+            {
+              "file": "packages/tldraw/src/lib/tools/LaserTool/LaserTool.ts",
+              "functions": 9,
+              "added": 15,
+              "deleted": 0
+            },
+            {
+              "file": "packages/tldraw/src/lib/tools/LaserTool/childStates/Idle.ts",
+              "functions": 2,
+              "added": 2,
+              "deleted": 8
+            },
+            {
+              "file": "packages/tldraw/src/lib/tools/LaserTool/childStates/Lasering.ts",
+              "functions": 9,
+              "added": 12,
+              "deleted": 1
+            },
+            {
+              "file": "packages/tldraw/src/test/LaserTool.test.ts",
+              "functions": 5,
+              "added": 86,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 9,
+          "sum_functions": 25,
+          "stratum": "multi_function_shared",
+          "full": 11,
+          "file_selected": 11,
+          "file_reduction": 0,
+          "fn_only_selected": null,
+          "fn_only_reduction": null,
+          "graph_selected": 0,
+          "graph_reduction": 1,
+          "graph_safety_cov": 0,
+          "affected": 11,
+          "fallback": false
+        },
+        {
+          "project": "tldraw_examples",
+          "id": "2cf23f0→9067709",
+          "prev": "2cf23f0cd8c300c6850df8157fc44184452f4112",
+          "sha": "90677090cf11a5fb0e7f6283e95882b0117249c8",
+          "changed_files": [
+            "packages/tldraw/src/test/shapeIdsInCurrentPage.test.ts",
+            "packages/tldraw/src/test/spatialIndex.test.ts"
+          ],
+          "per_file": [
+            {
+              "file": "packages/tldraw/src/test/shapeIdsInCurrentPage.test.ts",
+              "functions": 3,
+              "added": 37,
+              "deleted": 0
+            },
+            {
+              "file": "packages/tldraw/src/test/spatialIndex.test.ts",
+              "functions": 23,
+              "added": 35,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 23,
+          "sum_functions": 26,
+          "stratum": "multi_function_shared",
+          "full": 11,
+          "file_selected": 0,
+          "file_reduction": 1,
+          "fn_only_selected": null,
+          "fn_only_reduction": null,
+          "graph_selected": 0,
+          "graph_reduction": 1,
+          "graph_safety_cov": 1,
+          "affected": 0,
+          "fallback": false
+        },
+        {
+          "project": "tldraw_examples",
+          "id": "9067709→4e8f622",
+          "prev": "90677090cf11a5fb0e7f6283e95882b0117249c8",
+          "sha": "4e8f62261c4b45f2263151371181347ceabf0f47",
+          "changed_files": [
+            "packages/tldraw/src/lib/ui/components/A11y.tsx",
+            "packages/tldraw/src/test/A11y.test.tsx",
+            "packages/tldraw/src/test/navigation.test.ts",
+            "packages/tldraw/src/test/ui/SkipToMainContent.test.tsx"
+          ],
+          "per_file": [
+            {
+              "file": "packages/tldraw/src/lib/ui/components/A11y.tsx",
+              "functions": 24,
+              "added": 11,
+              "deleted": 6
+            },
+            {
+              "file": "packages/tldraw/src/test/A11y.test.tsx",
+              "functions": 7,
+              "added": 60,
+              "deleted": 0
+            },
+            {
+              "file": "packages/tldraw/src/test/navigation.test.ts",
+              "functions": 2,
+              "added": 54,
+              "deleted": 0
+            },
+            {
+              "file": "packages/tldraw/src/test/ui/SkipToMainContent.test.tsx",
+              "functions": 5,
+              "added": 61,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 24,
+          "sum_functions": 38,
+          "stratum": "multi_function_shared",
+          "full": 11,
+          "file_selected": 11,
+          "file_reduction": 0,
+          "fn_only_selected": null,
+          "fn_only_reduction": null,
+          "graph_selected": 11,
+          "graph_reduction": 0,
+          "graph_safety_cov": 1,
+          "affected": 11,
+          "fallback": false
+        },
+        {
+          "project": "tldraw_examples",
+          "id": "4e8f622→5e46744",
+          "prev": "4e8f62261c4b45f2263151371181347ceabf0f47",
+          "sha": "5e46744c5daa35aaa94b46f32e7ec7a2088cc1f3",
+          "changed_files": [
+            "packages/tldraw/src/lib/ui/components/A11y.tsx",
+            "packages/tldraw/src/test/A11y.test.tsx",
+            "packages/tldraw/src/test/navigation.test.ts",
+            "packages/tldraw/src/test/ui/SkipToMainContent.test.tsx"
+          ],
+          "per_file": [
+            {
+              "file": "packages/tldraw/src/lib/ui/components/A11y.tsx",
+              "functions": 24,
+              "added": 2,
+              "deleted": 2
+            },
+            {
+              "file": "packages/tldraw/src/test/A11y.test.tsx",
+              "functions": 8,
+              "added": 9,
+              "deleted": 31
+            },
+            {
+              "file": "packages/tldraw/src/test/navigation.test.ts",
+              "functions": 2,
+              "added": 15,
+              "deleted": 109
+            },
+            {
+              "file": "packages/tldraw/src/test/ui/SkipToMainContent.test.tsx",
+              "functions": 5,
+              "added": 2,
+              "deleted": 12
+            }
+          ],
+          "max_functions_per_file": 24,
+          "sum_functions": 39,
+          "stratum": "multi_function_shared",
+          "full": 11,
+          "file_selected": 11,
+          "file_reduction": 0,
+          "fn_only_selected": null,
+          "fn_only_reduction": null,
+          "graph_selected": 0,
+          "graph_reduction": 1,
+          "graph_safety_cov": 0,
+          "affected": 11,
+          "fallback": false
+        },
+        {
+          "project": "tldraw_examples",
+          "id": "5e46744→2d72105",
+          "prev": "5e46744c5daa35aaa94b46f32e7ec7a2088cc1f3",
+          "sha": "2d721051fbc04ce3780f146387415f70803f6830",
+          "changed_files": [
+            "apps/examples/src/examples/ui/custom-language-translations/CustomLanguageTranslationExample.tsx",
+            "apps/examples/src/examples/ui/custom-language-translations/README.md",
+            "apps/examples/src/examples/ui/custom-language-translations/custom-language-translations.css",
+            "packages/tldraw/src/index.ts",
+            "packages/tldraw/src/lib/Tldraw.test.tsx",
+            "packages/tldraw/src/lib/Tldraw.tsx",
+            "packages/tldraw/src/lib/defaultExternalContentHandlers.ts",
+            "packages/tldraw/src/lib/shapes/bookmark/BookmarkShapeUtil.tsx",
+            "packages/tldraw/src/lib/shapes/frame/components/FrameLabelInput.tsx",
+            "packages/tldraw/src/lib/shapes/geo/GeoShapeUtil.tsx",
+            "packages/tldraw/src/lib/shapes/image/ImageShapeUtil.tsx",
+            "packages/tldraw/src/lib/shapes/video/VideoShapeUtil.tsx",
+            "packages/tldraw/src/lib/ui/TldrawUi.tsx",
+            "packages/tldraw/src/lib/ui/components/A11y.tsx",
+            "packages/tldraw/src/lib/ui/components/AccessibilityMenu.tsx",
+            "packages/tldraw/src/lib/ui/components/ActionsMenu/DefaultActionsMenu.tsx",
+            "packages/tldraw/src/lib/ui/components/ColorSchemeMenu.tsx",
+            "packages/tldraw/src/lib/ui/components/ContextMenu/DefaultContextMenu.tsx",
+            "packages/tldraw/src/lib/ui/components/CursorChatBubble.tsx",
+            "packages/tldraw/src/lib/ui/components/DefaultMenuPanel.tsx",
+            "packages/tldraw/src/lib/ui/components/EditLinkDialog.tsx",
+            "packages/tldraw/src/lib/ui/components/EmbedDialog.tsx",
+            "packages/tldraw/src/lib/ui/components/HelpMenu/DefaultHelpMenu.tsx",
+            "packages/tldraw/src/lib/ui/components/HelpMenu/DefaultHelpMenuContent.tsx",
+            "packages/tldraw/src/lib/ui/components/InputModeMenu.tsx",
+            "packages/tldraw/src/lib/ui/components/KeyboardShortcutsDialog/DefaultKeyboardShortcutsDialog.tsx",
+            "packages/tldraw/src/lib/ui/components/KeyboardShortcutsDialog/DefaultKeyboardShortcutsDialogContent.tsx",
+            "packages/tldraw/src/lib/ui/components/LanguageMenu.tsx",
+            "packages/tldraw/src/lib/ui/components/MainMenu/DefaultMainMenu.tsx",
+            "packages/tldraw/src/lib/ui/components/MainMenu/DefaultMainMenuContent.tsx",
+            "packages/tldraw/src/lib/ui/components/Minimap/DefaultMinimap.tsx",
+            "packages/tldraw/src/lib/ui/components/MobileStylePanel.tsx",
+            "packages/tldraw/src/lib/ui/components/NavigationPanel/DefaultNavigationPanel.tsx",
+            "packages/tldraw/src/lib/ui/components/OfflineIndicator/OfflineIndicator.tsx",
+            "packages/tldraw/src/lib/ui/components/PageMenu/DefaultPageMenu.tsx",
+            "packages/tldraw/src/lib/ui/components/PageMenu/PageItemSubmenu.tsx",
+            "packages/tldraw/src/lib/ui/components/SharePanel/DefaultPeopleMenu.tsx",
+            "packages/tldraw/src/lib/ui/components/SharePanel/DefaultPeopleMenuItem.tsx",
+            "packages/tldraw/src/lib/ui/components/SharePanel/DefaultUserPresenceEditor.tsx",
+            "packages/tldraw/src/lib/ui/components/SharePanel/UserPresenceColorPicker.tsx",
+            "packages/tldraw/src/lib/ui/components/Spinner.tsx",
+            "packages/tldraw/src/lib/ui/components/StylePanel/DefaultStylePanelContent.tsx",
+            "packages/tldraw/src/lib/ui/components/StylePanel/StylePanelButtonPicker.tsx",
+            "packages/tldraw/src/lib/ui/components/StylePanel/StylePanelDoubleDropdownPicker.tsx",
+            "packages/tldraw/src/lib/ui/components/StylePanel/StylePanelDropdownPicker.tsx",
+            "packages/tldraw/src/lib/ui/components/Toasts.tsx",
+            "packages/tldraw/src/lib/ui/components/Toolbar/AltTextEditor.tsx",
+            "packages/tldraw/src/lib/ui/components/Toolbar/DefaultImageToolbar.tsx",
+            "packages/tldraw/src/lib/ui/components/Toolbar/DefaultImageToolbarContent.tsx",
+            "packages/tldraw/src/lib/ui/components/Toolbar/DefaultRichTextToolbar.tsx",
+            "packages/tldraw/src/lib/ui/components/Toolbar/DefaultRichTextToolbarContent.tsx",
+            "packages/tldraw/src/lib/ui/components/Toolbar/DefaultToolbar.tsx",
+            "packages/tldraw/src/lib/ui/components/Toolbar/DefaultVideoToolbar.tsx",
+            "packages/tldraw/src/lib/ui/components/Toolbar/DefaultVideoToolbarContent.tsx",
+            "packages/tldraw/src/lib/ui/components/Toolbar/LinkEditor.tsx",
+            "packages/tldraw/src/lib/ui/components/Toolbar/OverflowingToolbar.tsx",
+            "packages/tldraw/src/lib/ui/components/Toolbar/ToggleToolLockedButton.tsx",
+            "packages/tldraw/src/lib/ui/components/ZoomMenu/DefaultZoomMenu.tsx",
+            "packages/tldraw/src/lib/ui/components/menu-items.tsx",
+            "packages/tldraw/src/lib/ui/components/primitives/Button/TldrawUiButtonCheck.tsx",
+            "packages/tldraw/src/lib/ui/components/primitives/TldrawUiDialog.tsx",
+            "packages/tldraw/src/lib/ui/components/primitives/TldrawUiDropdownMenu.tsx",
+            "packages/tldraw/src/lib/ui/components/primitives/menus/TldrawUiMenuCheckboxItem.tsx",
+            "packages/tldraw/src/lib/ui/consumerMessages.ts",
+            "packages/tldraw/src/lib/ui/context/TldrawUiContextProvider.tsx",
+            "packages/tldraw/src/lib/ui/context/actions.tsx",
+            "packages/tldraw/src/lib/ui/context/i18n.test.tsx",
+            "packages/tldraw/src/lib/ui/context/i18n.tsx",
+            "packages/tldraw/src/lib/ui/hooks/useCopyAs.ts",
+            "packages/tldraw/src/lib/ui/hooks/useExportAs.ts",
+            "packages/tldraw/src/lib/ui/hooks/useTools.tsx",
+            "packages/tldraw/src/lib/ui/hooks/useTranslation/TLUiTranslationKey.ts",
+            "packages/tldraw/src/lib/ui/hooks/useTranslation/translations.ts",
+            "packages/tldraw/src/lib/ui/hooks/useTranslation/useTranslation.test.tsx",
+            "packages/tldraw/src/lib/ui/hooks/useTranslation/useTranslation.tsx",
+            "packages/tldraw/src/lib/ui/styleMessages.test.ts",
+            "packages/tldraw/src/lib/ui/styleMessages.ts",
+            "packages/tldraw/src/lib/utils/tldr/file.ts",
+            "packages/tldraw/src/test/A11y.test.tsx",
+            "packages/tldraw/src/test/TldrawEditor.test.tsx",
+            "packages/tldraw/src/test/toolbar-tool-selection.test.tsx"
+          ],
+          "per_file": [
+            {
+              "file": "apps/examples/src/examples/ui/custom-language-translations/CustomLanguageTranslationExample.tsx",
+              "functions": 5,
+              "added": 28,
+              "deleted": 10
+            },
+            {
+              "file": "apps/examples/src/examples/ui/custom-language-translations/README.md",
+              "functions": 1,
+              "added": 4,
+              "deleted": 0
+            },
+            {
+              "file": "apps/examples/src/examples/ui/custom-language-translations/custom-language-translations.css",
+              "functions": 0,
+              "added": 8,
+              "deleted": 0
+            },
+            {
+              "file": "packages/tldraw/src/index.ts",
+              "functions": 0,
+              "added": 7,
+              "deleted": 0
+            },
+            {
+              "file": "packages/tldraw/src/lib/Tldraw.test.tsx",
+              "functions": 12,
+              "added": 16,
+              "deleted": 0
+            },
+            {
+              "file": "packages/tldraw/src/lib/Tldraw.tsx",
+              "functions": 28,
+              "added": 4,
+              "deleted": 1
+            },
+            {
+              "file": "packages/tldraw/src/lib/defaultExternalContentHandlers.ts",
+              "functions": 56,
+              "added": 43,
+              "deleted": 20
+            },
+            {
+              "file": "packages/tldraw/src/lib/shapes/bookmark/BookmarkShapeUtil.tsx",
+              "functions": 24,
+              "added": 13,
+              "deleted": 3
+            },
+            {
+              "file": "packages/tldraw/src/lib/shapes/frame/components/FrameLabelInput.tsx",
+              "functions": 14,
+              "added": 6,
+              "deleted": 2
+            },
+            {
+              "file": "packages/tldraw/src/lib/shapes/geo/GeoShapeUtil.tsx",
+              "functions": 77,
+              "added": 26,
+              "deleted": 14
+            },
+            {
+              "file": "packages/tldraw/src/lib/shapes/image/ImageShapeUtil.tsx",
+              "functions": 41,
+              "added": 22,
+              "deleted": 12
+            },
+            {
+              "file": "packages/tldraw/src/lib/shapes/video/VideoShapeUtil.tsx",
+              "functions": 22,
+              "added": 13,
+              "deleted": 3
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/TldrawUi.tsx",
+              "functions": 19,
+              "added": 16,
+              "deleted": 2
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/A11y.tsx",
+              "functions": 25,
+              "added": 27,
+              "deleted": 14
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/AccessibilityMenu.tsx",
+              "functions": 2,
+              "added": 6,
+              "deleted": 1
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/ActionsMenu/DefaultActionsMenu.tsx",
+              "functions": 5,
+              "added": 7,
+              "deleted": 2
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/ColorSchemeMenu.tsx",
+              "functions": 5,
+              "added": 12,
+              "deleted": 5
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/ContextMenu/DefaultContextMenu.tsx",
+              "functions": 16,
+              "added": 6,
+              "deleted": 1
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/CursorChatBubble.tsx",
+              "functions": 17,
+              "added": 6,
+              "deleted": 2
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/DefaultMenuPanel.tsx",
+              "functions": 8,
+              "added": 6,
+              "deleted": 2
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/EditLinkDialog.tsx",
+              "functions": 17,
+              "added": 25,
+              "deleted": 11
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/EmbedDialog.tsx",
+              "functions": 9,
+              "added": 27,
+              "deleted": 10
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/HelpMenu/DefaultHelpMenu.tsx",
+              "functions": 5,
+              "added": 10,
+              "deleted": 2
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/HelpMenu/DefaultHelpMenuContent.tsx",
+              "functions": 4,
+              "added": 9,
+              "deleted": 1
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/InputModeMenu.tsx",
+              "functions": 7,
+              "added": 19,
+              "deleted": 4
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/KeyboardShortcutsDialog/DefaultKeyboardShortcutsDialog.tsx",
+              "functions": 6,
+              "added": 12,
+              "deleted": 3
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/KeyboardShortcutsDialog/DefaultKeyboardShortcutsDialogContent.tsx",
+              "functions": 3,
+              "added": 94,
+              "deleted": 26
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/LanguageMenu.tsx",
+              "functions": 5,
+              "added": 6,
+              "deleted": 2
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/MainMenu/DefaultMainMenu.tsx",
+              "functions": 5,
+              "added": 6,
+              "deleted": 2
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/MainMenu/DefaultMainMenuContent.tsx",
+              "functions": 11,
+              "added": 12,
+              "deleted": 4
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/Minimap/DefaultMinimap.tsx",
+              "functions": 24,
+              "added": 9,
+              "deleted": 4
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/MobileStylePanel.tsx",
+              "functions": 8,
+              "added": 2,
+              "deleted": 1
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/NavigationPanel/DefaultNavigationPanel.tsx",
+              "functions": 8,
+              "added": 11,
+              "deleted": 3
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/OfflineIndicator/OfflineIndicator.tsx",
+              "functions": 3,
+              "added": 7,
+              "deleted": 2
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/PageMenu/DefaultPageMenu.tsx",
+              "functions": 55,
+              "added": 25,
+              "deleted": 11
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/PageMenu/PageItemSubmenu.tsx",
+              "functions": 10,
+              "added": 28,
+              "deleted": 8
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/SharePanel/DefaultPeopleMenu.tsx",
+              "functions": 10,
+              "added": 6,
+              "deleted": 2
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/SharePanel/DefaultPeopleMenuItem.tsx",
+              "functions": 7,
+              "added": 18,
+              "deleted": 6
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/SharePanel/DefaultUserPresenceEditor.tsx",
+              "functions": 12,
+              "added": 10,
+              "deleted": 4
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/SharePanel/UserPresenceColorPicker.tsx",
+              "functions": 15,
+              "added": 13,
+              "deleted": 2
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/Spinner.tsx",
+              "functions": 3,
+              "added": 6,
+              "deleted": 2
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/StylePanel/DefaultStylePanelContent.tsx",
+              "functions": 34,
+              "added": 12,
+              "deleted": 11
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/StylePanel/StylePanelButtonPicker.tsx",
+              "functions": 14,
+              "added": 4,
+              "deleted": 4
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/StylePanel/StylePanelDoubleDropdownPicker.tsx",
+              "functions": 7,
+              "added": 4,
+              "deleted": 3
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/StylePanel/StylePanelDropdownPicker.tsx",
+              "functions": 7,
+              "added": 6,
+              "deleted": 9
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/Toasts.tsx",
+              "functions": 8,
+              "added": 22,
+              "deleted": 4
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/Toolbar/AltTextEditor.tsx",
+              "functions": 13,
+              "added": 16,
+              "deleted": 4
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/Toolbar/DefaultImageToolbar.tsx",
+              "functions": 19,
+              "added": 6,
+              "deleted": 2
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/Toolbar/DefaultImageToolbarContent.tsx",
+              "functions": 22,
+              "added": 34,
+              "deleted": 10
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/Toolbar/DefaultRichTextToolbar.tsx",
+              "functions": 22,
+              "added": 17,
+              "deleted": 2
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/Toolbar/DefaultRichTextToolbarContent.tsx",
+              "functions": 12,
+              "added": 22,
+              "deleted": 2
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/Toolbar/DefaultToolbar.tsx",
+              "functions": 8,
+              "added": 6,
+              "deleted": 2
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/Toolbar/DefaultVideoToolbar.tsx",
+              "functions": 13,
+              "added": 6,
+              "deleted": 2
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/Toolbar/DefaultVideoToolbarContent.tsx",
+              "functions": 10,
+              "added": 10,
+              "deleted": 4
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/Toolbar/LinkEditor.tsx",
+              "functions": 12,
+              "added": 8,
+              "deleted": 3
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/Toolbar/OverflowingToolbar.tsx",
+              "functions": 19,
+              "added": 9,
+              "deleted": 3
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/Toolbar/ToggleToolLockedButton.tsx",
+              "functions": 8,
+              "added": 7,
+              "deleted": 3
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/ZoomMenu/DefaultZoomMenu.tsx",
+              "functions": 10,
+              "added": 7,
+              "deleted": 3
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/menu-items.tsx",
+              "functions": 64,
+              "added": 22,
+              "deleted": 9
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/primitives/Button/TldrawUiButtonCheck.tsx",
+              "functions": 3,
+              "added": 7,
+              "deleted": 1
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/primitives/TldrawUiDialog.tsx",
+              "functions": 8,
+              "added": 6,
+              "deleted": 1
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/primitives/TldrawUiDropdownMenu.tsx",
+              "functions": 14,
+              "added": 7,
+              "deleted": 3
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/components/primitives/menus/TldrawUiMenuCheckboxItem.tsx",
+              "functions": 7,
+              "added": 7,
+              "deleted": 2
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/consumerMessages.ts",
+              "functions": 1,
+              "added": 60,
+              "deleted": 0
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/context/TldrawUiContextProvider.tsx",
+              "functions": 7,
+              "added": 25,
+              "deleted": 2
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/context/actions.tsx",
+              "functions": 56,
+              "added": 371,
+              "deleted": 139
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/context/i18n.test.tsx",
+              "functions": 20,
+              "added": 343,
+              "deleted": 0
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/context/i18n.tsx",
+              "functions": 6,
+              "added": 111,
+              "deleted": 0
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/hooks/useCopyAs.ts",
+              "functions": 4,
+              "added": 11,
+              "deleted": 3
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/hooks/useExportAs.ts",
+              "functions": 4,
+              "added": 14,
+              "deleted": 3
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/hooks/useTools.tsx",
+              "functions": 23,
+              "added": 62,
+              "deleted": 14
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/hooks/useTranslation/TLUiTranslationKey.ts",
+              "functions": 0,
+              "added": 333,
+              "deleted": 386
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/hooks/useTranslation/translations.ts",
+              "functions": 3,
+              "added": 15,
+              "deleted": 22
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/hooks/useTranslation/useTranslation.test.tsx",
+              "functions": 3,
+              "added": 55,
+              "deleted": 2
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/hooks/useTranslation/useTranslation.tsx",
+              "functions": 24,
+              "added": 163,
+              "deleted": 24
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/styleMessages.test.ts",
+              "functions": 0,
+              "added": 83,
+              "deleted": 0
+            },
+            {
+              "file": "packages/tldraw/src/lib/ui/styleMessages.ts",
+              "functions": 4,
+              "added": 169,
+              "deleted": 0
+            },
+            {
+              "file": "packages/tldraw/src/lib/utils/tldr/file.ts",
+              "functions": 15,
+              "added": 36,
+              "deleted": 14
+            },
+            {
+              "file": "packages/tldraw/src/test/A11y.test.tsx",
+              "functions": 11,
+              "added": 49,
+              "deleted": 15
+            },
+            {
+              "file": "packages/tldraw/src/test/TldrawEditor.test.tsx",
+              "functions": 28,
+              "added": 66,
+              "deleted": 1
+            },
+            {
+              "file": "packages/tldraw/src/test/toolbar-tool-selection.test.tsx",
+              "functions": 5,
+              "added": 41,
+              "deleted": 0
+            }
+          ],
+          "max_functions_per_file": 77,
+          "sum_functions": 1152,
+          "stratum": "multi_function_shared",
+          "full": 11,
+          "file_selected": 11,
+          "file_reduction": 0,
+          "fn_only_selected": null,
+          "fn_only_reduction": null,
+          "graph_selected": 11,
+          "graph_reduction": 0,
+          "graph_safety_cov": 1,
+          "affected": 11,
+          "fallback": false
+        }
+      ]
+    }
+  }
+}

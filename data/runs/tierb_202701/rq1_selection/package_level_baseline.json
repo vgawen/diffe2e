@@ -1,0 +1,973 @@
+{
+  "generated_at": "2027-01-01T03:55:07.115Z",
+  "definition": "Nx/Turborepo-style package-level affected approximation: select all tests in the test package if any changed file belongs to the test package or its transitive workspace dependencies.",
+  "projects": {
+    "actual_desktop": {
+      "n": 19,
+      "total_full": 646,
+      "total_selected": 646,
+      "reduction": 0,
+      "safety_cov": 1,
+      "precision_cov_nonempty": 0.918,
+      "precision_n": 19,
+      "selects_full_transitions": 19,
+      "transitions": [
+        {
+          "prev": "b41776d4ebc575d0e75cfccbdf21a14e883c5c04",
+          "sha": "abb1e4fbd74074adbcd72fb157bd4aca9fcef58c",
+          "test_package": "@actual-app/web",
+          "changed_packages": [
+            "@actual-app/web"
+          ],
+          "selects_full_package": true,
+          "full": 34,
+          "selected": 34,
+          "reduction": 0,
+          "affected_count": 34,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "abb1e4fbd74074adbcd72fb157bd4aca9fcef58c",
+          "sha": "8f2302eb1c449cdcad8c5dcb62deaad31d6f817b",
+          "test_package": "@actual-app/web",
+          "changed_packages": [
+            "@actual-app/web"
+          ],
+          "selects_full_package": true,
+          "full": 34,
+          "selected": 34,
+          "reduction": 0,
+          "affected_count": 34,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "8f2302eb1c449cdcad8c5dcb62deaad31d6f817b",
+          "sha": "1279e7cad8b1bf828d4896a8505f6d88db55b5d5",
+          "test_package": "@actual-app/web",
+          "changed_packages": [
+            "@actual-app/web"
+          ],
+          "selects_full_package": true,
+          "full": 34,
+          "selected": 34,
+          "reduction": 0,
+          "affected_count": 0,
+          "safety_cov": 1,
+          "precision_cov": 0
+        },
+        {
+          "prev": "1279e7cad8b1bf828d4896a8505f6d88db55b5d5",
+          "sha": "81ea158cf6f721397516f8d032010e371e30d845",
+          "test_package": "@actual-app/web",
+          "changed_packages": [
+            "@actual-app/web"
+          ],
+          "selects_full_package": true,
+          "full": 34,
+          "selected": 34,
+          "reduction": 0,
+          "affected_count": 34,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "81ea158cf6f721397516f8d032010e371e30d845",
+          "sha": "674c6f1b53b45890db161ba9e4f6b13647b9086c",
+          "test_package": "@actual-app/web",
+          "changed_packages": [
+            "@actual-app/web"
+          ],
+          "selects_full_package": true,
+          "full": 34,
+          "selected": 34,
+          "reduction": 0,
+          "affected_count": 34,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "674c6f1b53b45890db161ba9e4f6b13647b9086c",
+          "sha": "fbdad57ff0aeee6561cc6fcbb9e65776b3118d75",
+          "test_package": "@actual-app/web",
+          "changed_packages": [
+            "@actual-app/web"
+          ],
+          "selects_full_package": true,
+          "full": 34,
+          "selected": 34,
+          "reduction": 0,
+          "affected_count": 34,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "fbdad57ff0aeee6561cc6fcbb9e65776b3118d75",
+          "sha": "a492453e1ccbae0f8ac1cc15da2b6417d408b607",
+          "test_package": "@actual-app/web",
+          "changed_packages": [
+            "@actual-app/web"
+          ],
+          "selects_full_package": true,
+          "full": 34,
+          "selected": 34,
+          "reduction": 0,
+          "affected_count": 34,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "a492453e1ccbae0f8ac1cc15da2b6417d408b607",
+          "sha": "9cd5ed484974e24a782133ce87c680a2a2f7a719",
+          "test_package": "@actual-app/web",
+          "changed_packages": [
+            "@actual-app/web"
+          ],
+          "selects_full_package": true,
+          "full": 34,
+          "selected": 34,
+          "reduction": 0,
+          "affected_count": 34,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "9cd5ed484974e24a782133ce87c680a2a2f7a719",
+          "sha": "19cea1aaff53b88058a78a8333585aa0d9553c30",
+          "test_package": "@actual-app/web",
+          "changed_packages": [
+            "@actual-app/web"
+          ],
+          "selects_full_package": true,
+          "full": 34,
+          "selected": 34,
+          "reduction": 0,
+          "affected_count": 34,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "19cea1aaff53b88058a78a8333585aa0d9553c30",
+          "sha": "f781cb15cad9046e651b8c77bb26ebce1314b638",
+          "test_package": "@actual-app/web",
+          "changed_packages": [
+            "@actual-app/web"
+          ],
+          "selects_full_package": true,
+          "full": 34,
+          "selected": 34,
+          "reduction": 0,
+          "affected_count": 34,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "f781cb15cad9046e651b8c77bb26ebce1314b638",
+          "sha": "9f84339904414b8fc335e0bfe03ecad6adbd005f",
+          "test_package": "@actual-app/web",
+          "changed_packages": [
+            "@actual-app/web"
+          ],
+          "selects_full_package": true,
+          "full": 34,
+          "selected": 34,
+          "reduction": 0,
+          "affected_count": 34,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "9f84339904414b8fc335e0bfe03ecad6adbd005f",
+          "sha": "0ccdc8dde225b79ba8ad3077c4040fcc1c4ad598",
+          "test_package": "@actual-app/web",
+          "changed_packages": [
+            "@actual-app/web"
+          ],
+          "selects_full_package": true,
+          "full": 34,
+          "selected": 34,
+          "reduction": 0,
+          "affected_count": 34,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "0ccdc8dde225b79ba8ad3077c4040fcc1c4ad598",
+          "sha": "930d1d9440d5d964929562f721ea050dfe6d18da",
+          "test_package": "@actual-app/web",
+          "changed_packages": [
+            "@actual-app/web"
+          ],
+          "selects_full_package": true,
+          "full": 34,
+          "selected": 34,
+          "reduction": 0,
+          "affected_count": 34,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "930d1d9440d5d964929562f721ea050dfe6d18da",
+          "sha": "240d72d06061330cb1c7d8e944a2b9652ff07179",
+          "test_package": "@actual-app/web",
+          "changed_packages": [
+            "@actual-app/web"
+          ],
+          "selects_full_package": true,
+          "full": 34,
+          "selected": 34,
+          "reduction": 0,
+          "affected_count": 34,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "240d72d06061330cb1c7d8e944a2b9652ff07179",
+          "sha": "db1940b7320ccee98b5556a440afb0c3d0019989",
+          "test_package": "@actual-app/web",
+          "changed_packages": [
+            "@actual-app/web"
+          ],
+          "selects_full_package": true,
+          "full": 34,
+          "selected": 34,
+          "reduction": 0,
+          "affected_count": 15,
+          "safety_cov": 1,
+          "precision_cov": 0.4412
+        },
+        {
+          "prev": "db1940b7320ccee98b5556a440afb0c3d0019989",
+          "sha": "b7ea5503a4313a78c486d7fb10207acbec50343c",
+          "test_package": "@actual-app/web",
+          "changed_packages": [
+            "@actual-app/web"
+          ],
+          "selects_full_package": true,
+          "full": 34,
+          "selected": 34,
+          "reduction": 0,
+          "affected_count": 34,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "b7ea5503a4313a78c486d7fb10207acbec50343c",
+          "sha": "3a894b1bf6a110f444ccb7d76ec01568fb5506bd",
+          "test_package": "@actual-app/web",
+          "changed_packages": [
+            "@actual-app/web"
+          ],
+          "selects_full_package": true,
+          "full": 34,
+          "selected": 34,
+          "reduction": 0,
+          "affected_count": 34,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "3a894b1bf6a110f444ccb7d76ec01568fb5506bd",
+          "sha": "208283a51720224ed70cba9a441d5510f8692c3a",
+          "test_package": "@actual-app/web",
+          "changed_packages": [
+            "@actual-app/web"
+          ],
+          "selects_full_package": true,
+          "full": 34,
+          "selected": 34,
+          "reduction": 0,
+          "affected_count": 34,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "208283a51720224ed70cba9a441d5510f8692c3a",
+          "sha": "b6ac7d514d935584b1a84cd7d10221603b087397",
+          "test_package": "@actual-app/web",
+          "changed_packages": [
+            "@actual-app/web"
+          ],
+          "selects_full_package": true,
+          "full": 34,
+          "selected": 34,
+          "reduction": 0,
+          "affected_count": 34,
+          "safety_cov": 1,
+          "precision_cov": 1
+        }
+      ]
+    },
+    "mermaid_live": {
+      "n": 5,
+      "total_full": 115,
+      "total_selected": 115,
+      "reduction": 0,
+      "safety_cov": 1,
+      "precision_cov_nonempty": 1,
+      "precision_n": 5,
+      "selects_full_transitions": 5,
+      "transitions": [
+        {
+          "prev": "144b4dc190ca5f65f35000f724610adaaafd1e9e",
+          "sha": "59105628f4692549341ee262a1342dac78561bf9",
+          "test_package": "mermaid-live-editor",
+          "changed_packages": [
+            "mermaid-live-editor"
+          ],
+          "selects_full_package": true,
+          "full": 23,
+          "selected": 23,
+          "reduction": 0,
+          "affected_count": 23,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "59105628f4692549341ee262a1342dac78561bf9",
+          "sha": "d2f067a540f9aeb553670997287680a666117565",
+          "test_package": "mermaid-live-editor",
+          "changed_packages": [
+            "mermaid-live-editor"
+          ],
+          "selects_full_package": true,
+          "full": 23,
+          "selected": 23,
+          "reduction": 0,
+          "affected_count": 23,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "d2f067a540f9aeb553670997287680a666117565",
+          "sha": "c2530549165a5185b19d355d505fe2dd27e66af6",
+          "test_package": "mermaid-live-editor",
+          "changed_packages": [
+            "mermaid-live-editor"
+          ],
+          "selects_full_package": true,
+          "full": 23,
+          "selected": 23,
+          "reduction": 0,
+          "affected_count": 23,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "c2530549165a5185b19d355d505fe2dd27e66af6",
+          "sha": "a257f78d8e626da876b7cd9ae652db40bd7f4d43",
+          "test_package": "mermaid-live-editor",
+          "changed_packages": [
+            "mermaid-live-editor"
+          ],
+          "selects_full_package": true,
+          "full": 23,
+          "selected": 23,
+          "reduction": 0,
+          "affected_count": 23,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "a257f78d8e626da876b7cd9ae652db40bd7f4d43",
+          "sha": "7f08e5b970e43b9c0394a2e715fcd8ae764df768",
+          "test_package": "mermaid-live-editor",
+          "changed_packages": [
+            "mermaid-live-editor"
+          ],
+          "selects_full_package": true,
+          "full": 23,
+          "selected": 23,
+          "reduction": 0,
+          "affected_count": 23,
+          "safety_cov": 1,
+          "precision_cov": 1
+        }
+      ]
+    },
+    "tldraw_examples": {
+      "n": 12,
+      "total_full": 132,
+      "total_selected": 132,
+      "reduction": 0,
+      "safety_cov": 1,
+      "precision_cov_nonempty": 0.75,
+      "precision_n": 12,
+      "selects_full_transitions": 12,
+      "transitions": [
+        {
+          "prev": "7f68118c3f00739690e2135d3305166913061a01",
+          "sha": "363f03cec5d65c431e1c9295c1f4d6279ebf2e1b",
+          "test_package": "examples.tldraw.com",
+          "changed_packages": [
+            "tldraw"
+          ],
+          "selects_full_package": true,
+          "full": 11,
+          "selected": 11,
+          "reduction": 0,
+          "affected_count": 11,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "363f03cec5d65c431e1c9295c1f4d6279ebf2e1b",
+          "sha": "0c497c75123dac0f8f09f49e7563c6ddded53b5a",
+          "test_package": "examples.tldraw.com",
+          "changed_packages": [
+            "tldraw"
+          ],
+          "selects_full_package": true,
+          "full": 11,
+          "selected": 11,
+          "reduction": 0,
+          "affected_count": 0,
+          "safety_cov": 1,
+          "precision_cov": 0
+        },
+        {
+          "prev": "0c497c75123dac0f8f09f49e7563c6ddded53b5a",
+          "sha": "e599aa1a1df78ba656fb952db55d25fc66653a50",
+          "test_package": "examples.tldraw.com",
+          "changed_packages": [
+            "tldraw"
+          ],
+          "selects_full_package": true,
+          "full": 11,
+          "selected": 11,
+          "reduction": 0,
+          "affected_count": 11,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "e599aa1a1df78ba656fb952db55d25fc66653a50",
+          "sha": "4010383220f70515640e1b2c886573ca16b75037",
+          "test_package": "examples.tldraw.com",
+          "changed_packages": [
+            "tldraw"
+          ],
+          "selects_full_package": true,
+          "full": 11,
+          "selected": 11,
+          "reduction": 0,
+          "affected_count": 0,
+          "safety_cov": 1,
+          "precision_cov": 0
+        },
+        {
+          "prev": "4010383220f70515640e1b2c886573ca16b75037",
+          "sha": "91a4718829a52aafcd7232c3a399456f712786f2",
+          "test_package": "examples.tldraw.com",
+          "changed_packages": [
+            "tldraw"
+          ],
+          "selects_full_package": true,
+          "full": 11,
+          "selected": 11,
+          "reduction": 0,
+          "affected_count": 11,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "91a4718829a52aafcd7232c3a399456f712786f2",
+          "sha": "dd116535b138520d560c9881ad095ab782dc74c7",
+          "test_package": "examples.tldraw.com",
+          "changed_packages": [
+            "tldraw"
+          ],
+          "selects_full_package": true,
+          "full": 11,
+          "selected": 11,
+          "reduction": 0,
+          "affected_count": 11,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "dd116535b138520d560c9881ad095ab782dc74c7",
+          "sha": "0bba15d71780aca66e48804c0aeaf6ae5bc3aa37",
+          "test_package": "examples.tldraw.com",
+          "changed_packages": [
+            "tldraw"
+          ],
+          "selects_full_package": true,
+          "full": 11,
+          "selected": 11,
+          "reduction": 0,
+          "affected_count": 11,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "0bba15d71780aca66e48804c0aeaf6ae5bc3aa37",
+          "sha": "2cf23f0cd8c300c6850df8157fc44184452f4112",
+          "test_package": "examples.tldraw.com",
+          "changed_packages": [
+            "tldraw"
+          ],
+          "selects_full_package": true,
+          "full": 11,
+          "selected": 11,
+          "reduction": 0,
+          "affected_count": 11,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "2cf23f0cd8c300c6850df8157fc44184452f4112",
+          "sha": "90677090cf11a5fb0e7f6283e95882b0117249c8",
+          "test_package": "examples.tldraw.com",
+          "changed_packages": [
+            "tldraw"
+          ],
+          "selects_full_package": true,
+          "full": 11,
+          "selected": 11,
+          "reduction": 0,
+          "affected_count": 0,
+          "safety_cov": 1,
+          "precision_cov": 0
+        },
+        {
+          "prev": "90677090cf11a5fb0e7f6283e95882b0117249c8",
+          "sha": "4e8f62261c4b45f2263151371181347ceabf0f47",
+          "test_package": "examples.tldraw.com",
+          "changed_packages": [
+            "tldraw"
+          ],
+          "selects_full_package": true,
+          "full": 11,
+          "selected": 11,
+          "reduction": 0,
+          "affected_count": 11,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "4e8f62261c4b45f2263151371181347ceabf0f47",
+          "sha": "5e46744c5daa35aaa94b46f32e7ec7a2088cc1f3",
+          "test_package": "examples.tldraw.com",
+          "changed_packages": [
+            "tldraw"
+          ],
+          "selects_full_package": true,
+          "full": 11,
+          "selected": 11,
+          "reduction": 0,
+          "affected_count": 11,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "5e46744c5daa35aaa94b46f32e7ec7a2088cc1f3",
+          "sha": "2d721051fbc04ce3780f146387415f70803f6830",
+          "test_package": "examples.tldraw.com",
+          "changed_packages": [
+            "examples.tldraw.com",
+            "tldraw"
+          ],
+          "selects_full_package": true,
+          "full": 11,
+          "selected": 11,
+          "reduction": 0,
+          "affected_count": 11,
+          "safety_cov": 1,
+          "precision_cov": 1
+        }
+      ]
+    },
+    "koenig_lexical": {
+      "n": 10,
+      "total_full": 7458,
+      "total_selected": 7458,
+      "reduction": 0,
+      "safety_cov": 1,
+      "precision_cov_nonempty": 0.2957,
+      "precision_n": 10,
+      "selects_full_transitions": 10,
+      "transitions": [
+        {
+          "prev": "fa3bc09266db825568a2297dddb2ca81e1116fea",
+          "sha": "23e229ef9d85ce8741b0827021f416f22e533439",
+          "test_package": "@tryghost/koenig-lexical",
+          "changed_packages": [
+            "@tryghost/koenig-lexical"
+          ],
+          "selects_full_package": true,
+          "full": 747,
+          "selected": 747,
+          "reduction": 0,
+          "affected_count": 44,
+          "safety_cov": 1,
+          "precision_cov": 0.0589
+        },
+        {
+          "prev": "34eb376aacd4d3684e56a9b736570e6e4094bf1a",
+          "sha": "fc80aee545619077d6258c40d66ccafef7d30c26",
+          "test_package": "@tryghost/koenig-lexical",
+          "changed_packages": [
+            "@tryghost/koenig-lexical"
+          ],
+          "selects_full_package": true,
+          "full": 746,
+          "selected": 746,
+          "reduction": 0,
+          "affected_count": 5,
+          "safety_cov": 1,
+          "precision_cov": 0.0067
+        },
+        {
+          "prev": "1f675cc8a84f09b48a8e018fd98d304787458422",
+          "sha": "34eb376aacd4d3684e56a9b736570e6e4094bf1a",
+          "test_package": "@tryghost/koenig-lexical",
+          "changed_packages": [
+            "@tryghost/koenig-lexical"
+          ],
+          "selects_full_package": true,
+          "full": 746,
+          "selected": 746,
+          "reduction": 0,
+          "affected_count": 5,
+          "safety_cov": 1,
+          "precision_cov": 0.0067
+        },
+        {
+          "prev": "9e6dd9649818aa866101261c8286528bdf323218",
+          "sha": "44ca3d6013faaf1b01118f5ebf4bb6f6097ed1e7",
+          "test_package": "@tryghost/koenig-lexical",
+          "changed_packages": [
+            "@tryghost/koenig-lexical"
+          ],
+          "selects_full_package": true,
+          "full": 745,
+          "selected": 745,
+          "reduction": 0,
+          "affected_count": 382,
+          "safety_cov": 1,
+          "precision_cov": 0.5128
+        },
+        {
+          "prev": "3138f1eedb33d9eb160be7460a9a96e66b231f81",
+          "sha": "17076459ffef58ca7d5bf821b2438edfb9862d61",
+          "test_package": "@tryghost/koenig-lexical",
+          "changed_packages": [
+            "@tryghost/koenig-lexical"
+          ],
+          "selects_full_package": true,
+          "full": 746,
+          "selected": 746,
+          "reduction": 0,
+          "affected_count": 515,
+          "safety_cov": 1,
+          "precision_cov": 0.6903
+        },
+        {
+          "prev": "e035760313f3f325e091b0c0b17c94af76b7c9a7",
+          "sha": "3d044046fb2acde943654d7bf80704552dc25dd0",
+          "test_package": "@tryghost/koenig-lexical",
+          "changed_packages": [
+            "@tryghost/koenig-lexical"
+          ],
+          "selects_full_package": true,
+          "full": 746,
+          "selected": 746,
+          "reduction": 0,
+          "affected_count": 45,
+          "safety_cov": 1,
+          "precision_cov": 0.0603
+        },
+        {
+          "prev": "1b5561a9eeab55f4c538baec6f8e4bbb44ed323f",
+          "sha": "5a45b9fa1b21b21fffb94cfeed5bb6b1f62ac717",
+          "test_package": "@tryghost/koenig-lexical",
+          "changed_packages": [
+            "@tryghost/koenig-lexical"
+          ],
+          "selects_full_package": true,
+          "full": 746,
+          "selected": 746,
+          "reduction": 0,
+          "affected_count": 746,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "prev": "44ca3d6013faaf1b01118f5ebf4bb6f6097ed1e7",
+          "sha": "4cb3d06a781676846af3a5bee609ff3b832ab0f9",
+          "test_package": "@tryghost/koenig-lexical",
+          "changed_packages": [
+            "@tryghost/koenig-lexical"
+          ],
+          "selects_full_package": true,
+          "full": 745,
+          "selected": 745,
+          "reduction": 0,
+          "affected_count": 69,
+          "safety_cov": 1,
+          "precision_cov": 0.0926
+        },
+        {
+          "prev": "9e6dd9649818aa866101261c8286528bdf323218",
+          "sha": "4cb3d06a781676846af3a5bee609ff3b832ab0f9",
+          "test_package": "@tryghost/koenig-lexical",
+          "changed_packages": [
+            "@tryghost/koenig-lexical"
+          ],
+          "selects_full_package": true,
+          "full": 745,
+          "selected": 745,
+          "reduction": 0,
+          "affected_count": 389,
+          "safety_cov": 1,
+          "precision_cov": 0.5221
+        },
+        {
+          "prev": "1f675cc8a84f09b48a8e018fd98d304787458422",
+          "sha": "fc80aee545619077d6258c40d66ccafef7d30c26",
+          "test_package": "@tryghost/koenig-lexical",
+          "changed_packages": [
+            "@tryghost/koenig-lexical"
+          ],
+          "selects_full_package": true,
+          "full": 746,
+          "selected": 746,
+          "reduction": 0,
+          "affected_count": 5,
+          "safety_cov": 1,
+          "precision_cov": 0.0067
+        }
+      ]
+    },
+    "controlled": {
+      "n": 24,
+      "total_full": 144,
+      "total_selected": 144,
+      "reduction": 0,
+      "safety_cov": 1,
+      "precision_cov_nonempty": 0.375,
+      "precision_n": 24,
+      "selects_full_transitions": 24,
+      "transitions": [
+        {
+          "tag": "c01",
+          "full": 6,
+          "selected": 6,
+          "reduction": 0,
+          "affected_count": 1,
+          "safety_cov": 1,
+          "precision_cov": 0.1667
+        },
+        {
+          "tag": "c02",
+          "full": 6,
+          "selected": 6,
+          "reduction": 0,
+          "affected_count": 1,
+          "safety_cov": 1,
+          "precision_cov": 0.1667
+        },
+        {
+          "tag": "c03",
+          "full": 6,
+          "selected": 6,
+          "reduction": 0,
+          "affected_count": 6,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "tag": "c04",
+          "full": 6,
+          "selected": 6,
+          "reduction": 0,
+          "affected_count": 2,
+          "safety_cov": 1,
+          "precision_cov": 0.3333
+        },
+        {
+          "tag": "c05",
+          "full": 6,
+          "selected": 6,
+          "reduction": 0,
+          "affected_count": 1,
+          "safety_cov": 1,
+          "precision_cov": 0.1667
+        },
+        {
+          "tag": "c06",
+          "full": 6,
+          "selected": 6,
+          "reduction": 0,
+          "affected_count": 1,
+          "safety_cov": 1,
+          "precision_cov": 0.1667
+        },
+        {
+          "tag": "c07",
+          "full": 6,
+          "selected": 6,
+          "reduction": 0,
+          "affected_count": 1,
+          "safety_cov": 1,
+          "precision_cov": 0.1667
+        },
+        {
+          "tag": "c08",
+          "full": 6,
+          "selected": 6,
+          "reduction": 0,
+          "affected_count": 1,
+          "safety_cov": 1,
+          "precision_cov": 0.1667
+        },
+        {
+          "tag": "c09",
+          "full": 6,
+          "selected": 6,
+          "reduction": 0,
+          "affected_count": 1,
+          "safety_cov": 1,
+          "precision_cov": 0.1667
+        },
+        {
+          "tag": "c10",
+          "full": 6,
+          "selected": 6,
+          "reduction": 0,
+          "affected_count": 1,
+          "safety_cov": 1,
+          "precision_cov": 0.1667
+        },
+        {
+          "tag": "c11",
+          "full": 6,
+          "selected": 6,
+          "reduction": 0,
+          "affected_count": 2,
+          "safety_cov": 1,
+          "precision_cov": 0.3333
+        },
+        {
+          "tag": "c12",
+          "full": 6,
+          "selected": 6,
+          "reduction": 0,
+          "affected_count": 6,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "tag": "c13",
+          "full": 6,
+          "selected": 6,
+          "reduction": 0,
+          "affected_count": 6,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "tag": "c14",
+          "full": 6,
+          "selected": 6,
+          "reduction": 0,
+          "affected_count": 1,
+          "safety_cov": 1,
+          "precision_cov": 0.1667
+        },
+        {
+          "tag": "c15",
+          "full": 6,
+          "selected": 6,
+          "reduction": 0,
+          "affected_count": 1,
+          "safety_cov": 1,
+          "precision_cov": 0.1667
+        },
+        {
+          "tag": "c16",
+          "full": 6,
+          "selected": 6,
+          "reduction": 0,
+          "affected_count": 1,
+          "safety_cov": 1,
+          "precision_cov": 0.1667
+        },
+        {
+          "tag": "c17",
+          "full": 6,
+          "selected": 6,
+          "reduction": 0,
+          "affected_count": 2,
+          "safety_cov": 1,
+          "precision_cov": 0.3333
+        },
+        {
+          "tag": "c18",
+          "full": 6,
+          "selected": 6,
+          "reduction": 0,
+          "affected_count": 1,
+          "safety_cov": 1,
+          "precision_cov": 0.1667
+        },
+        {
+          "tag": "c19",
+          "full": 6,
+          "selected": 6,
+          "reduction": 0,
+          "affected_count": 6,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "tag": "c20",
+          "full": 6,
+          "selected": 6,
+          "reduction": 0,
+          "affected_count": 1,
+          "safety_cov": 1,
+          "precision_cov": 0.1667
+        },
+        {
+          "tag": "c21",
+          "full": 6,
+          "selected": 6,
+          "reduction": 0,
+          "affected_count": 1,
+          "safety_cov": 1,
+          "precision_cov": 0.1667
+        },
+        {
+          "tag": "c22",
+          "full": 6,
+          "selected": 6,
+          "reduction": 0,
+          "affected_count": 2,
+          "safety_cov": 1,
+          "precision_cov": 0.3333
+        },
+        {
+          "tag": "c23",
+          "full": 6,
+          "selected": 6,
+          "reduction": 0,
+          "affected_count": 6,
+          "safety_cov": 1,
+          "precision_cov": 1
+        },
+        {
+          "tag": "c24",
+          "full": 6,
+          "selected": 6,
+          "reduction": 0,
+          "affected_count": 2,
+          "safety_cov": 1,
+          "precision_cov": 0.3333
+        }
+      ]
+    }
+  }
+}

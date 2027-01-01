@@ -1,0 +1,612 @@
+[
+ {
+  "i": 0,
+  "prev": "b41776d4",
+  "sha": "abb1e4fb",
+  "exit": 0,
+  "selected_count": 0,
+  "selected_ids": [],
+  "affected_count": 34,
+  "inter": 0,
+  "safety_cov": 0.0,
+  "precision": 0.0,
+  "changed": [
+   "packages/desktop-client/src/components/reports/chart-theme.ts"
+  ],
+  "stats": {
+   "startTime": "2027-01-01T03:50:34.540Z",
+   "duration": 96.83799999999997,
+   "expected": 0,
+   "skipped": 0,
+   "unexpected": 0,
+   "flaky": 0
+  },
+  "stderr": ""
+ },
+ {
+  "i": 1,
+  "prev": "abb1e4fb",
+  "sha": "8f2302eb",
+  "exit": 0,
+  "selected_count": 0,
+  "selected_ids": [],
+  "affected_count": 34,
+  "inter": 0,
+  "safety_cov": 0.0,
+  "precision": 0.0,
+  "changed": [
+   "packages/desktop-client/src/components/autocomplete/CategoryAutocomplete.tsx",
+   "packages/desktop-client/src/components/autocomplete/filterCategorySuggestions.test.ts",
+   "packages/desktop-client/src/components/autocomplete/filterCategorySuggestions.ts"
+  ],
+  "stats": {
+   "startTime": "2027-01-01T03:50:34.912Z",
+   "duration": 65.46199999999999,
+   "expected": 0,
+   "skipped": 0,
+   "unexpected": 0,
+   "flaky": 0
+  },
+  "stderr": ""
+ },
+ {
+  "i": 2,
+  "prev": "8f2302eb",
+  "sha": "1279e7ca",
+  "exit": 0,
+  "selected_count": 0,
+  "selected_ids": [],
+  "affected_count": 0,
+  "inter": 0,
+  "safety_cov": 1.0,
+  "precision": 0.0,
+  "changed": [
+   "packages/desktop-client/src/data/customThemeCatalog.json"
+  ],
+  "stats": {
+   "startTime": "2027-01-01T03:50:35.253Z",
+   "duration": 55.92499999999998,
+   "expected": 0,
+   "skipped": 0,
+   "unexpected": 0,
+   "flaky": 0
+  },
+  "stderr": ""
+ },
+ {
+  "i": 3,
+  "prev": "1279e7ca",
+  "sha": "81ea158c",
+  "exit": 0,
+  "selected_count": 0,
+  "selected_ids": [],
+  "affected_count": 34,
+  "inter": 0,
+  "safety_cov": 0.0,
+  "precision": 0.0,
+  "changed": [
+   "packages/desktop-client/src/components/budget/goals/editor/HistoricalAutomationReadOnly.tsx"
+  ],
+  "stats": {
+   "startTime": "2027-01-01T03:50:35.573Z",
+   "duration": 57.22800000000001,
+   "expected": 0,
+   "skipped": 0,
+   "unexpected": 0,
+   "flaky": 0
+  },
+  "stderr": ""
+ },
+ {
+  "i": 4,
+  "prev": "81ea158c",
+  "sha": "674c6f1b",
+  "exit": 0,
+  "selected_count": 0,
+  "selected_ids": [],
+  "affected_count": 34,
+  "inter": 0,
+  "safety_cov": 0.0,
+  "precision": 0.0,
+  "changed": [
+   "packages/desktop-client/src/components/formula/codeMirror-excelLanguage.tsx",
+   "packages/desktop-client/src/components/formula/queryModeFunctions.ts",
+   "packages/desktop-client/src/components/formula/transactionModeFunctions.ts",
+   "packages/desktop-client/src/components/reports/FormulaResult.tsx",
+   "packages/desktop-client/src/components/reports/Overview.tsx",
+   "packages/desktop-client/src/components/reports/reports/Formula.tsx",
+   "packages/desktop-client/src/components/reports/reports/FormulaCard.tsx",
+   "packages/desktop-client/src/components/settings/Format.tsx",
+   "packages/desktop-client/src/components/settings/index.tsx",
+   "packages/desktop-client/src/hooks/useFormulaExecution.ts",
+   "packages/desktop-client/src/hooks/useTransactionFormulaExecution.ts",
+   "packages/desktop-client/src/util/bootstrapHyperFormula.ts"
+  ],
+  "stats": {
+   "startTime": "2027-01-01T03:50:35.899Z",
+   "duration": 61.22599999999997,
+   "expected": 0,
+   "skipped": 0,
+   "unexpected": 0,
+   "flaky": 0
+  },
+  "stderr": ""
+ },
+ {
+  "i": 5,
+  "prev": "674c6f1b",
+  "sha": "fbdad57f",
+  "exit": 0,
+  "selected_count": 0,
+  "selected_ids": [],
+  "affected_count": 34,
+  "inter": 0,
+  "safety_cov": 0.0,
+  "precision": 0.0,
+  "changed": [
+   "packages/desktop-client/src/components/modals/SelectLinkedAccountsModal.tsx",
+   "packages/desktop-client/src/components/reports/Change.test.tsx",
+   "packages/desktop-client/src/components/rules/RuleEditor.tsx",
+   "packages/desktop-client/src/hooks/useInputRefValue.ts"
+  ],
+  "stats": {
+   "startTime": "2027-01-01T03:50:36.230Z",
+   "duration": 61.76000000000002,
+   "expected": 0,
+   "skipped": 0,
+   "unexpected": 0,
+   "flaky": 0
+  },
+  "stderr": ""
+ },
+ {
+  "i": 6,
+  "prev": "fbdad57f",
+  "sha": "a492453e",
+  "exit": 0,
+  "selected_count": 34,
+  "selected_ids": [
+   "command-bar.test.ts > Command bar > Check the command bar search works correctly",
+   "command-bar.test.ts > Command bar > Check the command bar visuals",
+   "payees.test.ts > Payees > checks the payees page visuals",
+   "payees.test.ts > Payees > filters out unrelated payees",
+   "payees.test.ts > Payees > shows \"Create rule\" text for a payee",
+   "payees.test.ts > Payees > shows Fast Internet in the payee list",
+   "reports.test.ts > Reports > balance forecast > loads balance forecast report with monthly granularity",
+   "reports.test.ts > Reports > balance forecast > loads tracking budget forecast report",
+   "reports.test.ts > Reports > balance forecast > switches to daily granularity",
+   "reports.test.ts > Reports > custom reports > Switches to Area Graph and checks the visuals",
+   "reports.test.ts > Reports > custom reports > Switches to Bar Graph and checks the visuals",
+   "reports.test.ts > Reports > custom reports > Switches to Data Table and checks the visuals",
+   "reports.test.ts > Reports > custom reports > Switches to Donut Graph and checks the visuals",
+   "reports.test.ts > Reports > custom reports > Switches to Line Graph and checks the visuals",
+   "reports.test.ts > Reports > custom reports > Validates that \"show labels\" button shows the labels",
+   "reports.test.ts > Reports > custom reports > Validates that \"show legend\" button shows the legend side-bar",
+   "reports.test.ts > Reports > custom reports > Validates that \"show summary\" button shows the summary",
+   "reports.test.ts > Reports > loads cash flow graph and checks visuals",
+   "reports.test.ts > Reports > loads net worth and cash flow reports",
+   "reports.test.ts > Reports > loads net worth graph and checks visuals",
+   "schedules.test.ts > Schedules > checks the page visuals",
+   "schedules.test.ts > Schedules > creates a \"full\" list of schedules",
+   "schedules.test.ts > Schedules > creates a new schedule, posts the transaction and later completes it",
+   "schedules.test.ts > Schedules > creates two new schedules, posts both transactions and later completes one",
+   "settings.test.ts > Settings > checks the page visuals",
+   "settings.test.ts > Settings > downloads the export of the budget",
+   "transactions.test.ts > Transactions > checks the page visuals",
+   "transactions.test.ts > Transactions > creates a split test transaction",
+   "transactions.test.ts > Transactions > creates a test transaction",
+   "transactions.test.ts > Transactions > creates a transfer test transaction",
+   "transactions.test.ts > Transactions > filters transactions > by category",
+   "transactions.test.ts > Transactions > filters transactions > by category group",
+   "transactions.test.ts > Transactions > filters transactions > by date",
+   "transactions.test.ts > Transactions > filters transactions > by payee"
+  ],
+  "affected_count": 34,
+  "inter": 34,
+  "safety_cov": 1.0,
+  "precision": 1.0,
+  "changed": [
+   "packages/desktop-client/src/components/transactions/TransactionList.tsx",
+   "packages/desktop-client/src/components/transactions/TransactionsTable.test.tsx",
+   "packages/desktop-client/src/components/transactions/TransactionsTable.tsx"
+  ],
+  "stats": {
+   "startTime": "2027-01-01T03:50:36.571Z",
+   "duration": 97.195,
+   "expected": 0,
+   "skipped": 34,
+   "unexpected": 0,
+   "flaky": 0
+  },
+  "stderr": ""
+ },
+ {
+  "i": 7,
+  "prev": "a492453e",
+  "sha": "9cd5ed48",
+  "exit": 0,
+  "selected_count": 0,
+  "selected_ids": [],
+  "affected_count": 34,
+  "inter": 0,
+  "safety_cov": 0.0,
+  "precision": 0.0,
+  "changed": [
+   "packages/desktop-client/src/accounts/syncStatus.test.ts",
+   "packages/desktop-client/src/accounts/syncStatus.ts",
+   "packages/desktop-client/src/components/accounts/AccountSyncCheck.tsx"
+  ],
+  "stats": {
+   "startTime": "2027-01-01T03:50:36.941Z",
+   "duration": 57.561000000000035,
+   "expected": 0,
+   "skipped": 0,
+   "unexpected": 0,
+   "flaky": 0
+  },
+  "stderr": ""
+ },
+ {
+  "i": 8,
+  "prev": "9cd5ed48",
+  "sha": "19cea1aa",
+  "exit": 0,
+  "selected_count": 0,
+  "selected_ids": [],
+  "affected_count": 34,
+  "inter": 0,
+  "safety_cov": 0.0,
+  "precision": 0.0,
+  "changed": [
+   "packages/desktop-client/src/components/schedules/SchedulesTable.tsx"
+  ],
+  "stats": {
+   "startTime": "2027-01-01T03:50:37.273Z",
+   "duration": 54.983000000000004,
+   "expected": 0,
+   "skipped": 0,
+   "unexpected": 0,
+   "flaky": 0
+  },
+  "stderr": ""
+ },
+ {
+  "i": 9,
+  "prev": "19cea1aa",
+  "sha": "f781cb15",
+  "exit": 0,
+  "selected_count": 14,
+  "selected_ids": [
+   "reports.test.ts > Reports > balance forecast > loads balance forecast report with monthly granularity",
+   "reports.test.ts > Reports > balance forecast > loads tracking budget forecast report",
+   "reports.test.ts > Reports > balance forecast > switches to daily granularity",
+   "reports.test.ts > Reports > custom reports > Switches to Area Graph and checks the visuals",
+   "reports.test.ts > Reports > custom reports > Switches to Bar Graph and checks the visuals",
+   "reports.test.ts > Reports > custom reports > Switches to Data Table and checks the visuals",
+   "reports.test.ts > Reports > custom reports > Switches to Donut Graph and checks the visuals",
+   "reports.test.ts > Reports > custom reports > Switches to Line Graph and checks the visuals",
+   "reports.test.ts > Reports > custom reports > Validates that \"show labels\" button shows the labels",
+   "reports.test.ts > Reports > custom reports > Validates that \"show legend\" button shows the legend side-bar",
+   "reports.test.ts > Reports > custom reports > Validates that \"show summary\" button shows the summary",
+   "reports.test.ts > Reports > loads cash flow graph and checks visuals",
+   "reports.test.ts > Reports > loads net worth and cash flow reports",
+   "reports.test.ts > Reports > loads net worth graph and checks visuals"
+  ],
+  "affected_count": 34,
+  "inter": 14,
+  "safety_cov": 0.4118,
+  "precision": 1.0,
+  "changed": [
+   "packages/desktop-client/src/components/mobile/transactions/TransactionEdit.tsx",
+   "packages/desktop-client/src/components/transactions/TransactionList.tsx",
+   "packages/desktop-client/src/components/transactions/TransactionsTable.tsx"
+  ],
+  "stats": {
+   "startTime": "2027-01-01T03:50:37.604Z",
+   "duration": 93.09199999999998,
+   "expected": 0,
+   "skipped": 14,
+   "unexpected": 0,
+   "flaky": 0
+  },
+  "stderr": ""
+ },
+ {
+  "i": 10,
+  "prev": "f781cb15",
+  "sha": "9f843399",
+  "exit": 0,
+  "selected_count": 0,
+  "selected_ids": [],
+  "affected_count": 34,
+  "inter": 0,
+  "safety_cov": 0.0,
+  "precision": 0.0,
+  "changed": [
+   "packages/desktop-client/src/browser-preload.js",
+   "packages/desktop-client/src/build-shims.js",
+   "packages/desktop-client/src/components/App.tsx",
+   "packages/desktop-client/src/components/DevelopmentTopBar.tsx",
+   "packages/desktop-client/src/components/FinancesApp.tsx",
+   "packages/desktop-client/src/hooks/useThemeCatalog.ts",
+   "packages/desktop-client/src/util/versions.ts"
+  ],
+  "stats": {
+   "startTime": "2027-01-01T03:50:37.972Z",
+   "duration": 63.96900000000002,
+   "expected": 0,
+   "skipped": 0,
+   "unexpected": 0,
+   "flaky": 0
+  },
+  "stderr": ""
+ },
+ {
+  "i": 11,
+  "prev": "9f843399",
+  "sha": "0ccdc8dd",
+  "exit": 0,
+  "selected_count": 0,
+  "selected_ids": [],
+  "affected_count": 34,
+  "inter": 0,
+  "safety_cov": 0.0,
+  "precision": 0.0,
+  "changed": [
+   "packages/desktop-client/src/components/budget/goals/ActiveEditor.tsx",
+   "packages/desktop-client/src/components/budget/goals/CategoryAutomationButton.tsx",
+   "packages/desktop-client/src/components/budget/goals/editor/BySaveAutomation.tsx",
+   "packages/desktop-client/src/components/budget/goals/editor/FixedAutomation.tsx",
+   "packages/desktop-client/src/components/budget/goals/editor/LimitAutomation.tsx",
+   "packages/desktop-client/src/components/modals/BudgetAutomationsModal/AutomationEditorPane.tsx",
+   "packages/desktop-client/src/components/modals/BudgetAutomationsModal/BudgetAutomationsModal.test.ts",
+   "packages/desktop-client/src/components/modals/BudgetAutomationsModal/migrateTemplatesToAutomations.ts"
+  ],
+  "stats": {
+   "startTime": "2027-01-01T03:50:38.314Z",
+   "duration": 56.873999999999995,
+   "expected": 0,
+   "skipped": 0,
+   "unexpected": 0,
+   "flaky": 0
+  },
+  "stderr": ""
+ },
+ {
+  "i": 12,
+  "prev": "0ccdc8dd",
+  "sha": "930d1d94",
+  "exit": 0,
+  "selected_count": 0,
+  "selected_ids": [],
+  "affected_count": 34,
+  "inter": 0,
+  "safety_cov": 0.0,
+  "precision": 0.0,
+  "changed": [
+   "packages/desktop-client/src/components/accounts/Account.tsx"
+  ],
+  "stats": {
+   "startTime": "2027-01-01T03:50:38.642Z",
+   "duration": 60.492999999999995,
+   "expected": 0,
+   "skipped": 0,
+   "unexpected": 0,
+   "flaky": 0
+  },
+  "stderr": ""
+ },
+ {
+  "i": 13,
+  "prev": "930d1d94",
+  "sha": "240d72d0",
+  "exit": 0,
+  "selected_count": 0,
+  "selected_ids": [],
+  "affected_count": 34,
+  "inter": 0,
+  "safety_cov": 0.0,
+  "precision": 0.0,
+  "changed": [
+   "packages/desktop-client/src/components/LoggedInUser.tsx",
+   "packages/desktop-client/src/components/Titlebar.tsx"
+  ],
+  "stats": {
+   "startTime": "2027-01-01T03:50:39.033Z",
+   "duration": 85.82300000000001,
+   "expected": 0,
+   "skipped": 0,
+   "unexpected": 0,
+   "flaky": 0
+  },
+  "stderr": ""
+ },
+ {
+  "i": 14,
+  "prev": "240d72d0",
+  "sha": "db1940b7",
+  "exit": 0,
+  "selected_count": 0,
+  "selected_ids": [],
+  "affected_count": 15,
+  "inter": 0,
+  "safety_cov": 0.0,
+  "precision": 0.0,
+  "changed": [
+   "packages/desktop-client/src/components/reports/disabledList.ts"
+  ],
+  "stats": {
+   "startTime": "2027-01-01T03:50:39.439Z",
+   "duration": 55.01000000000002,
+   "expected": 0,
+   "skipped": 0,
+   "unexpected": 0,
+   "flaky": 0
+  },
+  "stderr": ""
+ },
+ {
+  "i": 15,
+  "prev": "db1940b7",
+  "sha": "b7ea5503",
+  "exit": 0,
+  "selected_count": 0,
+  "selected_ids": [],
+  "affected_count": 34,
+  "inter": 0,
+  "safety_cov": 0.0,
+  "precision": 0.0,
+  "changed": [
+   "packages/desktop-client/src/components/common/CalculatorButtons.test.tsx",
+   "packages/desktop-client/src/components/common/CalculatorButtons.tsx",
+   "packages/desktop-client/src/components/common/Modal.tsx",
+   "packages/desktop-client/src/components/mobile/transactions/AmountInput.tsx",
+   "packages/desktop-client/src/components/mobile/transactions/CalculatorAmountInput.tsx",
+   "packages/desktop-client/src/components/mobile/transactions/CalculatorKeyboard.tsx",
+   "packages/desktop-client/src/components/mobile/transactions/FocusableAmountInput.tsx",
+   "packages/desktop-client/src/components/mobile/transactions/SplitAmountInput.tsx",
+   "packages/desktop-client/src/components/mobile/transactions/TransactionEdit.tsx",
+   "packages/desktop-client/src/components/modals/EnvelopeBudgetMenuModal.tsx",
+   "packages/desktop-client/src/components/modals/TrackingBudgetMenuModal.tsx",
+   "packages/desktop-client/src/components/settings/Experimental.tsx",
+   "packages/desktop-client/src/hooks/useFeatureFlag.ts"
+  ],
+  "stats": {
+   "startTime": "2027-01-01T03:50:39.762Z",
+   "duration": 61.73100000000002,
+   "expected": 0,
+   "skipped": 0,
+   "unexpected": 0,
+   "flaky": 0
+  },
+  "stderr": ""
+ },
+ {
+  "i": 16,
+  "prev": "b7ea5503",
+  "sha": "3a894b1b",
+  "exit": 0,
+  "selected_count": 0,
+  "selected_ids": [],
+  "affected_count": 34,
+  "inter": 0,
+  "safety_cov": 0.0,
+  "precision": 0.0,
+  "changed": [
+   "packages/desktop-client/src/accounts/accountsSlice.ts",
+   "packages/desktop-client/src/components/App.tsx",
+   "packages/desktop-client/src/components/FixedSizeList.tsx",
+   "packages/desktop-client/src/components/accounts/Account.tsx",
+   "packages/desktop-client/src/components/budget/goals/automationExamples.ts",
+   "packages/desktop-client/src/components/modals/BudgetAutomationsModal/useBudgetAutomationsEditor.ts",
+   "packages/desktop-client/src/components/payees/ManagePayees.tsx",
+   "packages/desktop-client/src/components/reports/FormulaResult.tsx",
+   "packages/desktop-client/src/components/reports/SummaryNumber.tsx",
+   "packages/desktop-client/src/components/reports/reports/CalendarCard.tsx",
+   "packages/desktop-client/src/components/reports/reports/Sankey.tsx",
+   "packages/desktop-client/src/components/reports/reports/SankeyCard.tsx",
+   "packages/desktop-client/src/components/reports/spreadsheets/net-worth-spreadsheet.ts",
+   "packages/desktop-client/src/components/reports/spreadsheets/spending-spreadsheet.ts",
+   "packages/desktop-client/src/components/transactions/TransactionsTable.tsx",
+   "packages/desktop-client/src/components/util/LoadComponent.tsx",
+   "packages/desktop-client/src/hooks/useScrollListener.tsx",
+   "packages/desktop-client/src/hooks/useTransactionsSearch.ts",
+   "packages/desktop-client/src/payees/queries.ts",
+   "packages/desktop-client/src/setupTests.ts"
+  ],
+  "stats": {
+   "startTime": "2027-01-01T03:50:40.124Z",
+   "duration": 60.50800000000001,
+   "expected": 0,
+   "skipped": 0,
+   "unexpected": 0,
+   "flaky": 0
+  },
+  "stderr": ""
+ },
+ {
+  "i": 17,
+  "prev": "3a894b1b",
+  "sha": "208283a5",
+  "exit": 0,
+  "selected_count": 34,
+  "selected_ids": [
+   "command-bar.test.ts > Command bar > Check the command bar search works correctly",
+   "command-bar.test.ts > Command bar > Check the command bar visuals",
+   "payees.test.ts > Payees > checks the payees page visuals",
+   "payees.test.ts > Payees > filters out unrelated payees",
+   "payees.test.ts > Payees > shows \"Create rule\" text for a payee",
+   "payees.test.ts > Payees > shows Fast Internet in the payee list",
+   "reports.test.ts > Reports > balance forecast > loads balance forecast report with monthly granularity",
+   "reports.test.ts > Reports > balance forecast > loads tracking budget forecast report",
+   "reports.test.ts > Reports > balance forecast > switches to daily granularity",
+   "reports.test.ts > Reports > custom reports > Switches to Area Graph and checks the visuals",
+   "reports.test.ts > Reports > custom reports > Switches to Bar Graph and checks the visuals",
+   "reports.test.ts > Reports > custom reports > Switches to Data Table and checks the visuals",
+   "reports.test.ts > Reports > custom reports > Switches to Donut Graph and checks the visuals",
+   "reports.test.ts > Reports > custom reports > Switches to Line Graph and checks the visuals",
+   "reports.test.ts > Reports > custom reports > Validates that \"show labels\" button shows the labels",
+   "reports.test.ts > Reports > custom reports > Validates that \"show legend\" button shows the legend side-bar",
+   "reports.test.ts > Reports > custom reports > Validates that \"show summary\" button shows the summary",
+   "reports.test.ts > Reports > loads cash flow graph and checks visuals",
+   "reports.test.ts > Reports > loads net worth and cash flow reports",
+   "reports.test.ts > Reports > loads net worth graph and checks visuals",
+   "schedules.test.ts > Schedules > checks the page visuals",
+   "schedules.test.ts > Schedules > creates a \"full\" list of schedules",
+   "schedules.test.ts > Schedules > creates a new schedule, posts the transaction and later completes it",
+   "schedules.test.ts > Schedules > creates two new schedules, posts both transactions and later completes one",
+   "settings.test.ts > Settings > checks the page visuals",
+   "settings.test.ts > Settings > downloads the export of the budget",
+   "transactions.test.ts > Transactions > checks the page visuals",
+   "transactions.test.ts > Transactions > creates a split test transaction",
+   "transactions.test.ts > Transactions > creates a test transaction",
+   "transactions.test.ts > Transactions > creates a transfer test transaction",
+   "transactions.test.ts > Transactions > filters transactions > by category",
+   "transactions.test.ts > Transactions > filters transactions > by category group",
+   "transactions.test.ts > Transactions > filters transactions > by date",
+   "transactions.test.ts > Transactions > filters transactions > by payee"
+  ],
+  "affected_count": 34,
+  "inter": 34,
+  "safety_cov": 1.0,
+  "precision": 1.0,
+  "changed": [
+   "packages/desktop-client/src/components/payees/ManagePayeesWithData.tsx",
+   "packages/desktop-client/src/components/rules/ScheduleValue.tsx",
+   "packages/desktop-client/src/components/schedules/schedule-edit-utils.ts"
+  ],
+  "stats": {
+   "startTime": "2027-01-01T03:50:40.460Z",
+   "duration": 99.54600000000002,
+   "expected": 0,
+   "skipped": 34,
+   "unexpected": 0,
+   "flaky": 0
+  },
+  "stderr": ""
+ },
+ {
+  "i": 18,
+  "prev": "208283a5",
+  "sha": "b6ac7d51",
+  "exit": 0,
+  "selected_count": 0,
+  "selected_ids": [],
+  "affected_count": 34,
+  "inter": 0,
+  "safety_cov": 0.0,
+  "precision": 0.0,
+  "changed": [
+   "packages/desktop-client/src/components/mobile/transactions/TransactionEdit.tsx"
+  ],
+  "stats": {
+   "startTime": "2027-01-01T03:50:40.829Z",
+   "duration": 56.752999999999986,
+   "expected": 0,
+   "skipped": 0,
+   "unexpected": 0,
+   "flaky": 0
+  },
+  "stderr": ""
+ }
+]
