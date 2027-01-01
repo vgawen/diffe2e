@@ -1,21 +1,25 @@
 {
   "project": "koenig_lexical",
   "n": 10,
+  "distinct_targets": 10,
   "summary": {
     "coverage_only": {
-      "Reduction": 0.6366,
-      "Safety": 0.9791,
-      "Precision": 0.9942
+      "Reduction": 0.5956,
+      "Reduction_median": 0.8423,
+      "Safety": 0.9805,
+      "Precision": 0.9932
     },
     "uidiff_only": {
       "Reduction": 1,
+      "Reduction_median": 1,
       "Safety": 0,
       "Precision": 1
     },
     "dual": {
-      "Reduction": 0.7043,
-      "Safety": 0.5256,
-      "Precision": 1
+      "Reduction": 0.6482,
+      "Reduction_median": 0.8926,
+      "Safety": 0.6289,
+      "Precision": 0.9997
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T03:55:07.115Z",
+  "generated_at": "2027-01-01T09:11:34.043Z",
   "definition": "Nx/Turborepo-style package-level affected approximation: select all tests in the test package if any changed file belongs to the test package or its transitive workspace dependencies.",
   "projects": {
     "actual_desktop": {
@@ -581,11 +581,11 @@
     },
     "koenig_lexical": {
       "n": 10,
-      "total_full": 7458,
-      "total_selected": 7458,
+      "total_full": 7459,
+      "total_selected": 7459,
       "reduction": 0,
       "safety_cov": 1,
-      "precision_cov_nonempty": 0.2957,
+      "precision_cov_nonempty": 0.4067,
       "precision_n": 10,
       "selects_full_transitions": 10,
       "transitions": [
@@ -600,9 +600,9 @@
           "full": 747,
           "selected": 747,
           "reduction": 0,
-          "affected_count": 44,
+          "affected_count": 100,
           "safety_cov": 1,
-          "precision_cov": 0.0589
+          "precision_cov": 0.1339
         },
         {
           "prev": "34eb376aacd4d3684e56a9b736570e6e4094bf1a",
@@ -615,9 +615,9 @@
           "full": 746,
           "selected": 746,
           "reduction": 0,
-          "affected_count": 5,
+          "affected_count": 68,
           "safety_cov": 1,
-          "precision_cov": 0.0067
+          "precision_cov": 0.0912
         },
         {
           "prev": "1f675cc8a84f09b48a8e018fd98d304787458422",
@@ -630,9 +630,9 @@
           "full": 746,
           "selected": 746,
           "reduction": 0,
-          "affected_count": 5,
+          "affected_count": 67,
           "safety_cov": 1,
-          "precision_cov": 0.0067
+          "precision_cov": 0.0898
         },
         {
           "prev": "9e6dd9649818aa866101261c8286528bdf323218",
@@ -645,9 +645,9 @@
           "full": 745,
           "selected": 745,
           "reduction": 0,
-          "affected_count": 382,
+          "affected_count": 432,
           "safety_cov": 1,
-          "precision_cov": 0.5128
+          "precision_cov": 0.5799
         },
         {
           "prev": "3138f1eedb33d9eb160be7460a9a96e66b231f81",
@@ -660,9 +660,9 @@
           "full": 746,
           "selected": 746,
           "reduction": 0,
-          "affected_count": 515,
+          "affected_count": 557,
           "safety_cov": 1,
-          "precision_cov": 0.6903
+          "precision_cov": 0.7466
         },
         {
           "prev": "e035760313f3f325e091b0c0b17c94af76b7c9a7",
@@ -675,9 +675,9 @@
           "full": 746,
           "selected": 746,
           "reduction": 0,
-          "affected_count": 45,
+          "affected_count": 105,
           "safety_cov": 1,
-          "precision_cov": 0.0603
+          "precision_cov": 0.1408
         },
         {
           "prev": "1b5561a9eeab55f4c538baec6f8e4bbb44ed323f",
@@ -705,13 +705,28 @@
           "full": 745,
           "selected": 745,
           "reduction": 0,
-          "affected_count": 69,
+          "affected_count": 145,
           "safety_cov": 1,
-          "precision_cov": 0.0926
+          "precision_cov": 0.1946
         },
         {
-          "prev": "9e6dd9649818aa866101261c8286528bdf323218",
-          "sha": "4cb3d06a781676846af3a5bee609ff3b832ab0f9",
+          "prev": "10aa7c5145be99bf2872297fd299e5817faa442d",
+          "sha": "8e801a8af867b621c9f6a00b43bd84ea0422d4d5",
+          "test_package": "@tryghost/koenig-lexical",
+          "changed_packages": [
+            "@tryghost/koenig-lexical"
+          ],
+          "selects_full_package": true,
+          "full": 747,
+          "selected": 747,
+          "reduction": 0,
+          "affected_count": 722,
+          "safety_cov": 1,
+          "precision_cov": 0.9665
+        },
+        {
+          "prev": "1592c22980c9a64786d7249fb9b2d5cc4407eeaf",
+          "sha": "66307db40023ca7091ff8bb6766931c82e417f5b",
           "test_package": "@tryghost/koenig-lexical",
           "changed_packages": [
             "@tryghost/koenig-lexical"
@@ -720,24 +735,9 @@
           "full": 745,
           "selected": 745,
           "reduction": 0,
-          "affected_count": 389,
+          "affected_count": 92,
           "safety_cov": 1,
-          "precision_cov": 0.5221
-        },
-        {
-          "prev": "1f675cc8a84f09b48a8e018fd98d304787458422",
-          "sha": "fc80aee545619077d6258c40d66ccafef7d30c26",
-          "test_package": "@tryghost/koenig-lexical",
-          "changed_packages": [
-            "@tryghost/koenig-lexical"
-          ],
-          "selects_full_package": true,
-          "full": 746,
-          "selected": 746,
-          "reduction": 0,
-          "affected_count": 5,
-          "safety_cov": 1,
-          "precision_cov": 0.0067
+          "precision_cov": 0.1235
         }
       ]
     },

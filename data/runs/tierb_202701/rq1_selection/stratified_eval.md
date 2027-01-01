@@ -1,6 +1,6 @@
 # Stratified change-characteristic evaluation
 
-generated: 2027-01-01T06:56:51.674Z
+generated: 2027-01-01T09:11:34.015Z
 
 ## controlled
 
@@ -41,13 +41,13 @@ generated: 2027-01-01T06:56:51.674Z
 
 | stratum | n | avg full | file reduction | graph reduction | gain (graph-file) | Safety_cov | fallback |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| leaf_single_function | 1 | 747 | 0.8688 | 0.9411 | 0.0723 | 0.4444 | 0 |
-| small_multi_function | 1 | 746 | 0.8566 | 0.9397 | 0.0831 | 0.4206 | 0 |
-| multi_function_shared | 8 | 745.625 | 0.58 | 0.6453 | 0.0652 | 0.5489 | 0 |
+| leaf_single_function | 1 | 747 | 0.8661 | 0.9411 | 0.075 | 0.44 | 0 |
+| small_multi_function | 2 | 745.5 | 0.8685 | 0.9088 | 0.0403 | 0.7088 | 1 |
+| multi_function_shared | 7 | 745.8571 | 0.479 | 0.5319 | 0.0529 | 0.6331 | 1 |
 
 | T_file/T_fn group | n | avg T_file | avg T_fn | file reduction | graph reduction | gain | Safety_cov |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| spread_positive | 9 | 218.2222 | 162.1111 | 0.7073 | 0.7825 | 0.0752 | 0.4729 |
+| spread_positive | 9 | 252.3333 | 123.3333 | 0.6618 | 0.7202 | 0.0584 | 0.5877 |
 | overlap_equal | 1 | 746 | 746 | 0 | 0 | 0 | 1 |
 
 ## mermaid_live

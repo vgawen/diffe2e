@@ -80,7 +80,7 @@ for (const spec of real) {
       if (dep) selects = true;
     }
     const full = rows.length && r.vold_tests ? r.vold_tests : 0;
-    const affected = (r.affected || []).length;
+    const affected = r.metrics?.dual?.affected_count ?? (r.affected || []).length;
     transitions.push({
       prev: r.prev, sha: r.sha,
       test_package: testPkg?.name || null,

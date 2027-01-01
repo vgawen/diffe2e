@@ -34,6 +34,7 @@ const norm = (p) => String(p || '').replace(/^\/+/, '');
 
 const LAYERS = process.argv.includes('--layers');
 const SKIP_INSTALL = process.env.DIFFE2E_SKIP_INSTALL === '1';
+const SKIP_BROWSER = process.env.DIFFE2E_SKIP_BROWSER === '1';
 const positional = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const adapterFile = positional[0];
 const maxN = parseInt(positional[1] || '9', 10);
@@ -259,7 +260,7 @@ async function main() {
       ensureCommit(t.sha);
       checkoutSha(adapter.repoAbs, t.prev);
       if (!SKIP_INSTALL && !installLive(adapter)) { out.push({ tag, skipped: 'install_vold' }); console.log(`${tag} SKIP install_vold`); continue; }
-      ensureBrowser();
+      if (!SKIP_BROWSER) ensureBrowser();
       injectCdpCoverage(adapter);
       // Playwright JSON reporter is needed for the outcome oracle (A_obs). The
       // actual-budget config only declares html/list reporters, so ask for json
@@ -273,7 +274,7 @@ async function main() {
       // V_new: file-level coverage for the affected oracle + pass/fail
       checkoutSha(adapter.repoAbs, t.sha);
       if (!SKIP_INSTALL && !installLive(adapter)) { out.push({ tag, skipped: 'install_vnew' }); console.log(`${tag} SKIP install_vnew`); continue; }
-      ensureBrowser();
+      if (!SKIP_BROWSER) ensureBrowser();
       injectCdpCoverage(adapter);
       const rNew = runSuiteLive(adapter, '', reportOpts);
       const covNew = loadCovFunc(rNew.covAbs);

@@ -6,101 +6,96 @@
       "key": "L0_file",
       "label": "文件级覆盖基线（粗粒度对照）",
       "transitions": 10,
-      "total_selected": 2710,
-      "total_full": null,
-      "Reduction": 0.6366,
+      "total_selected": 3017,
+      "total_full": 7459,
+      "Reduction": 0.5956,
+      "Reduction_median": 0.8423,
       "Reduction_CI95": [
-        0.4266,
-        0.8255
+        0.3647,
+        0.7957
       ],
-      "Safety_cov": 0.9791,
-      "Precision_cov_nonempty": 0.9942,
+      "Safety_cov": 0.9805,
+      "Precision_cov_nonempty": 0.9932,
       "Precision_cov_n": 10,
       "SafetyEmp_obs": null,
       "obs_transitions": 0,
-      "fallback_transitions": 0,
-      "wilcoxon_p_vs_file": null,
-      "cliffs_delta_vs_file": null
+      "fallback_transitions": 0
     },
     {
       "key": "L1_fn_only",
       "label": "仅第 1 层（函数执行边，关闭回退）",
       "transitions": 10,
-      "total_selected": 2205,
-      "total_full": null,
-      "Reduction": 0.7043,
+      "total_selected": 1856,
+      "total_full": 7459,
+      "Reduction": 0.7511,
+      "Reduction_median": 0.9397,
       "Reduction_CI95": [
-        0.4802,
-        0.9043
+        0.5218,
+        0.9537
       ],
-      "Safety_cov": 0.5256,
-      "Precision_cov_nonempty": 1,
-      "Precision_cov_n": 10,
+      "Safety_cov": 0.4361,
+      "Precision_cov_nonempty": 0.9951,
+      "Precision_cov_n": 9,
       "SafetyEmp_obs": null,
       "obs_transitions": 0,
-      "fallback_transitions": 0,
-      "wilcoxon_p_vs_file": 0.0092,
-      "cliffs_delta_vs_file": 0.35
+      "fallback_transitions": 0
     },
     {
       "key": "L1_fn_fb",
       "label": "第 1 层函数级 + 保守回退（关变量/路由）",
       "transitions": 10,
-      "total_selected": 2205,
-      "total_full": null,
-      "Reduction": 0.7043,
+      "total_selected": 2625,
+      "total_full": 7459,
+      "Reduction": 0.6482,
+      "Reduction_median": 0.8926,
       "Reduction_CI95": [
-        0.4802,
-        0.9043
+        0.4015,
+        0.8592
       ],
-      "Safety_cov": 0.5256,
-      "Precision_cov_nonempty": 1,
+      "Safety_cov": 0.6289,
+      "Precision_cov_nonempty": 0.9997,
       "Precision_cov_n": 10,
       "SafetyEmp_obs": null,
       "obs_transitions": 0,
-      "fallback_transitions": 0,
-      "wilcoxon_p_vs_file": 0.0092,
-      "cliffs_delta_vs_file": 0.35
+      "fallback_transitions": 2
     },
     {
       "key": "L2_fn_var_fb",
       "label": "第 1+2 层（函数 + 变量引用 + 保守回退）",
       "transitions": 10,
-      "total_selected": 2205,
-      "total_full": null,
-      "Reduction": 0.7043,
+      "total_selected": 2625,
+      "total_full": 7459,
+      "Reduction": 0.6482,
+      "Reduction_median": 0.8926,
       "Reduction_CI95": [
-        0.4802,
-        0.9043
+        0.4015,
+        0.8592
       ],
-      "Safety_cov": 0.5256,
-      "Precision_cov_nonempty": 1,
+      "Safety_cov": 0.6289,
+      "Precision_cov_nonempty": 0.9997,
       "Precision_cov_n": 10,
       "SafetyEmp_obs": null,
       "obs_transitions": 0,
-      "fallback_transitions": 0,
-      "wilcoxon_p_vs_file": 0.0092,
-      "cliffs_delta_vs_file": 0.35
+      "fallback_transitions": 2
     },
     {
       "key": "L4_full",
       "label": "完整四层归因（函数+变量+路由+回退）",
       "transitions": 10,
-      "total_selected": 2205,
-      "total_full": null,
-      "Reduction": 0.7043,
+      "total_selected": 2625,
+      "total_full": 7459,
+      "Reduction": 0.6482,
+      "Reduction_median": 0.8926,
       "Reduction_CI95": [
-        0.4802,
-        0.9043
+        0.4015,
+        0.8592
       ],
-      "Safety_cov": 0.5256,
-      "Precision_cov_nonempty": 1,
+      "Safety_cov": 0.6289,
+      "Precision_cov_nonempty": 0.9997,
       "Precision_cov_n": 10,
       "SafetyEmp_obs": null,
       "obs_transitions": 0,
-      "fallback_transitions": 0,
-      "wilcoxon_p_vs_file": 0.0092,
-      "cliffs_delta_vs_file": 0.35
+      "fallback_transitions": 2
     }
   ]
 }

@@ -129,7 +129,7 @@ for (const spec of realSpecs) {
       graph_selected: l4?.selected ?? g?.graph?.selected ?? null,
       graph_reduction: l4?.Reduction ?? g?.graph?.Reduction ?? null,
       graph_safety_cov: l4?.Safety_cov ?? g?.graph?.Safety ?? null,
-      affected: (r.affected || []).length,
+      affected: r.metrics?.dual?.affected_count ?? (r.affected || []).length,
       fallback: l4?.fallbackTriggered ?? false,
     });
   }
