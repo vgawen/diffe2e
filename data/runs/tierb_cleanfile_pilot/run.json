@@ -1,0 +1,6 @@
+{
+  "run_id": "tierb_cleanfile_pilot",
+  "created_at": "2027-01-01T05:00:52.654Z",
+  "input_from": "data/inputs/reprobreak_breaks.json",
+  "note": "Run scripts with DIFFE2E_RUN=tierb_cleanfile_pilot; results are written under data/runs/tierb_cleanfile_pilot/"
+}

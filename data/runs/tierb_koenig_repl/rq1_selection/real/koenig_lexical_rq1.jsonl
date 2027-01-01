@@ -1,0 +1,2 @@
+{"prev": "10aa7c5145be99bf2872297fd299e5817faa442d", "sha": "8e801a8af867b621c9f6a00b43bd84ea0422d4d5", "changed": ["packages/koenig-lexical/src/components/EmailEditor.jsx", "packages/koenig-lexical/src/nodes/EmbedNode.jsx"]}
+{"prev": "1592c22980c9a64786d7249fb9b2d5cc4407eeaf", "sha": "66307db40023ca7091ff8bb6766931c82e417f5b", "changed": ["packages/koenig-lexical/src/utils/codemirror-config.js"]}

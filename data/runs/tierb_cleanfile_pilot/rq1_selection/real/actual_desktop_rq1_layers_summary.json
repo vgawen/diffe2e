@@ -1,0 +1,106 @@
+{
+  "project": "actual_desktop",
+  "transitions": 1,
+  "summary": [
+    {
+      "key": "L0_file",
+      "label": "文件级覆盖基线（粗粒度对照）",
+      "transitions": 1,
+      "total_selected": 4,
+      "total_full": null,
+      "Reduction": 0.8824,
+      "Reduction_CI95": [
+        0.8824,
+        0.8824
+      ],
+      "Safety_cov": 1,
+      "Precision_cov_nonempty": 1,
+      "Precision_cov_n": 1,
+      "SafetyEmp_obs": null,
+      "obs_transitions": 0,
+      "fallback_transitions": 0,
+      "wilcoxon_p_vs_file": null,
+      "cliffs_delta_vs_file": null
+    },
+    {
+      "key": "L1_fn_only",
+      "label": "仅第 1 层（函数执行边，关闭回退）",
+      "transitions": 1,
+      "total_selected": 4,
+      "total_full": null,
+      "Reduction": 0.8824,
+      "Reduction_CI95": [
+        0.8824,
+        0.8824
+      ],
+      "Safety_cov": 1,
+      "Precision_cov_nonempty": 1,
+      "Precision_cov_n": 1,
+      "SafetyEmp_obs": null,
+      "obs_transitions": 0,
+      "fallback_transitions": 0,
+      "wilcoxon_p_vs_file": 1,
+      "cliffs_delta_vs_file": 0
+    },
+    {
+      "key": "L1_fn_fb",
+      "label": "第 1 层函数级 + 保守回退（关变量/路由）",
+      "transitions": 1,
+      "total_selected": 4,
+      "total_full": null,
+      "Reduction": 0.8824,
+      "Reduction_CI95": [
+        0.8824,
+        0.8824
+      ],
+      "Safety_cov": 1,
+      "Precision_cov_nonempty": 1,
+      "Precision_cov_n": 1,
+      "SafetyEmp_obs": null,
+      "obs_transitions": 0,
+      "fallback_transitions": 0,
+      "wilcoxon_p_vs_file": 1,
+      "cliffs_delta_vs_file": 0
+    },
+    {
+      "key": "L2_fn_var_fb",
+      "label": "第 1+2 层（函数 + 变量引用 + 保守回退）",
+      "transitions": 1,
+      "total_selected": 4,
+      "total_full": null,
+      "Reduction": 0.8824,
+      "Reduction_CI95": [
+        0.8824,
+        0.8824
+      ],
+      "Safety_cov": 1,
+      "Precision_cov_nonempty": 1,
+      "Precision_cov_n": 1,
+      "SafetyEmp_obs": null,
+      "obs_transitions": 0,
+      "fallback_transitions": 0,
+      "wilcoxon_p_vs_file": 1,
+      "cliffs_delta_vs_file": 0
+    },
+    {
+      "key": "L4_full",
+      "label": "完整四层归因（函数+变量+路由+回退）",
+      "transitions": 1,
+      "total_selected": 4,
+      "total_full": null,
+      "Reduction": 0.8824,
+      "Reduction_CI95": [
+        0.8824,
+        0.8824
+      ],
+      "Safety_cov": 1,
+      "Precision_cov_nonempty": 1,
+      "Precision_cov_n": 1,
+      "SafetyEmp_obs": null,
+      "obs_transitions": 0,
+      "fallback_transitions": 0,
+      "wilcoxon_p_vs_file": 1,
+      "cliffs_delta_vs_file": 0
+    }
+  ]
+}

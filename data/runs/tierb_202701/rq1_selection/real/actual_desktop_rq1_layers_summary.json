@@ -1,0 +1,101 @@
+{
+  "project": "actual_desktop",
+  "transitions": 19,
+  "summary": [
+    {
+      "key": "L0_file",
+      "transitions": 19,
+      "total_selected": 593,
+      "total_full": 646,
+      "Reduction": 0.082,
+      "Reduction_CI95": [
+        0,
+        0.2105
+      ],
+      "Safety_cov": 1,
+      "Precision_cov_nonempty": 1,
+      "Precision_cov_n": 18,
+      "SafetyEmp_obs": 1,
+      "obs_transitions": 2,
+      "fallback_transitions": 0,
+      "wilcoxon_p_vs_file": null,
+      "cliffs_delta_vs_file": null
+    },
+    {
+      "key": "L1_fn_only",
+      "transitions": 19,
+      "total_selected": 203,
+      "total_full": 646,
+      "Reduction": 0.6858,
+      "Reduction_CI95": [
+        0.5046,
+        0.8545
+      ],
+      "Safety_cov": 0.3669,
+      "Precision_cov_nonempty": 1,
+      "Precision_cov_n": 12,
+      "SafetyEmp_obs": 1,
+      "obs_transitions": 2,
+      "fallback_transitions": 0,
+      "wilcoxon_p_vs_file": 0.0011,
+      "cliffs_delta_vs_file": 0.6981
+    },
+    {
+      "key": "L1_fn_fb",
+      "transitions": 19,
+      "total_selected": 246,
+      "total_full": 646,
+      "Reduction": 0.6192,
+      "Reduction_CI95": [
+        0.4381,
+        0.7988
+      ],
+      "Safety_cov": 0.4628,
+      "Precision_cov_nonempty": 1,
+      "Precision_cov_n": 13,
+      "SafetyEmp_obs": 1,
+      "obs_transitions": 2,
+      "fallback_transitions": 6,
+      "wilcoxon_p_vs_file": 0.0025,
+      "cliffs_delta_vs_file": 0.6399
+    },
+    {
+      "key": "L2_fn_var_fb",
+      "transitions": 19,
+      "total_selected": 246,
+      "total_full": 646,
+      "Reduction": 0.6192,
+      "Reduction_CI95": [
+        0.4381,
+        0.7988
+      ],
+      "Safety_cov": 0.4628,
+      "Precision_cov_nonempty": 1,
+      "Precision_cov_n": 13,
+      "SafetyEmp_obs": 1,
+      "obs_transitions": 2,
+      "fallback_transitions": 6,
+      "wilcoxon_p_vs_file": 0.0025,
+      "cliffs_delta_vs_file": 0.6399
+    },
+    {
+      "key": "L4_full",
+      "transitions": 19,
+      "total_selected": 246,
+      "total_full": 646,
+      "Reduction": 0.6192,
+      "Reduction_CI95": [
+        0.4381,
+        0.7988
+      ],
+      "Safety_cov": 0.4628,
+      "Precision_cov_nonempty": 1,
+      "Precision_cov_n": 13,
+      "SafetyEmp_obs": 1,
+      "obs_transitions": 2,
+      "fallback_transitions": 6,
+      "wilcoxon_p_vs_file": 0.0025,
+      "cliffs_delta_vs_file": 0.6399
+    }
+  ]
+}

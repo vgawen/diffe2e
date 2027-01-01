@@ -1,0 +1,6 @@
+{
+  "run_id": "tierb_koenig_rerun",
+  "created_at": "2027-01-01T07:37:59.047Z",
+  "input_from": "data/inputs/reprobreak_breaks.json",
+  "note": "Run scripts with DIFFE2E_RUN=tierb_koenig_rerun; results are written under data/runs/tierb_koenig_rerun/"
+}

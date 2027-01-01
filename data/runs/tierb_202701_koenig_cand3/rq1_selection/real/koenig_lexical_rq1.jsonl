@@ -1,0 +1,1 @@
+{"prev": "09ca20cd99aaf3c3a881e4dad7e316ae35600b58", "sha": "76827fb05cb2ff7fd71938a7b1146ce1ba47f3cc", "changed": ["packages/koenig-lexical/src/nodes/ImageNodeComponent.jsx", "packages/koenig-lexical/src/plugins/MarkdownShortcutPlugin.jsx", "packages/koenig-lexical/src/utils/image-card-widths.js"]}

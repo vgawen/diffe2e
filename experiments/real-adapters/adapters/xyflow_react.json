@@ -1,0 +1,27 @@
+{
+  "name": "xyflow_react",
+  "repoDir": "real-projects/xyflow",
+  "runDir": "tests/playwright",
+  "srcGlob": "examples/react/src",
+  "srcGlobs": [
+    "examples/react/src",
+    "packages/react/src",
+    "packages/system/src"
+  ],
+  "fsRoots": [
+    "packages/react/src",
+    "packages/system/src"
+  ],
+  "injectUrlRoot": "examples/react",
+  "specGlob": "e2e",
+  "installCmd": "cd ../.. && COREPACK_ENABLE_DOWNLOAD_PROMPT=0 npm_config_engine_strict=false corepack pnpm install --frozen-lockfile --prefer-offline && COREPACK_ENABLE_DOWNLOAD_PROMPT=0 npm_config_engine_strict=false corepack pnpm --filter @xyflow/react run css",
+  "injectCoverage": "cdp",
+  "injectMode": "page",
+  "fixtureImport": "@playwright/test",
+  "rewriteFrom": [
+    "@playwright/test"
+  ],
+  "covRel": "cov_pertest",
+  "testOneCmd": "COV_OUT=cov_pertest FRAMEWORK=react COREPACK_ENABLE_DOWNLOAD_PROMPT=0 npm_config_engine_strict=false corepack pnpm exec playwright test -c __cov_playwright.config.ts --project=chromium --workers=1 {spec}",
+  "testAllCmd": "COV_OUT=cov_pertest FRAMEWORK=react COREPACK_ENABLE_DOWNLOAD_PROMPT=0 npm_config_engine_strict=false corepack pnpm exec playwright test -c __cov_playwright.config.ts --project=chromium --workers=2"
+}
