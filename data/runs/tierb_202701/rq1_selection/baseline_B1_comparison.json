@@ -1,0 +1,116 @@
+{
+  "controlled": {
+    "transitions": 24,
+    "variants": {
+      "L0_file": {
+        "transitions": 24,
+        "total_selected": 54,
+        "Reduction": 0.625,
+        "Safety_cov": 1,
+        "Precision_cov_nonempty": 1,
+        "Precision_cov_n": 24,
+        "SafetyEmp_obs": 1,
+        "obs_transitions": 4,
+        "fallback_transitions": 0
+      },
+      "L1_fn_only": {
+        "transitions": 24,
+        "total_selected": 12,
+        "Reduction": 0.9167,
+        "Safety_cov": 0.4375,
+        "Precision_cov_nonempty": 1,
+        "Precision_cov_n": 11,
+        "SafetyEmp_obs": 0.75,
+        "obs_transitions": 4,
+        "fallback_transitions": 0
+      },
+      "L4_full": {
+        "transitions": 24,
+        "total_selected": 16,
+        "Reduction": 0.8889,
+        "Safety_cov": 0.5833,
+        "Precision_cov_nonempty": 1,
+        "Precision_cov_n": 14,
+        "SafetyEmp_obs": 1,
+        "obs_transitions": 4,
+        "fallback_transitions": 0
+      }
+    }
+  },
+  "actual_budget": {
+    "transitions": 19,
+    "variants": {
+      "L0_file": {
+        "transitions": 19,
+        "total_selected": 593,
+        "Reduction": 0.082,
+        "Safety_cov": 1,
+        "Precision_cov_nonempty": 1,
+        "Precision_cov_n": 18,
+        "SafetyEmp_obs": 1,
+        "obs_transitions": 2,
+        "fallback_transitions": 0
+      },
+      "L1_fn_only": {
+        "transitions": 19,
+        "total_selected": 203,
+        "Reduction": 0.6858,
+        "Safety_cov": 0.3669,
+        "Precision_cov_nonempty": 1,
+        "Precision_cov_n": 12,
+        "SafetyEmp_obs": 1,
+        "obs_transitions": 2,
+        "fallback_transitions": 0
+      },
+      "L4_full": {
+        "transitions": 19,
+        "total_selected": 246,
+        "Reduction": 0.6192,
+        "Safety_cov": 0.4628,
+        "Precision_cov_nonempty": 1,
+        "Precision_cov_n": 13,
+        "SafetyEmp_obs": 1,
+        "obs_transitions": 2,
+        "fallback_transitions": 6
+      }
+    }
+  },
+  "koenig_lexical": {
+    "transitions": 10,
+    "variants": {
+      "L0_file": {
+        "transitions": 10,
+        "total_selected": 2205,
+        "Reduction": 0.7043,
+        "Safety_cov": 1,
+        "Precision_cov_nonempty": 1,
+        "Precision_cov_n": 10,
+        "SafetyEmp_obs": null,
+        "obs_transitions": 0,
+        "fallback_transitions": 0
+      },
+      "L1_fn_only": {
+        "transitions": 10,
+        "total_selected": 2205,
+        "Reduction": 0.7043,
+        "Safety_cov": 1,
+        "Precision_cov_nonempty": 1,
+        "Precision_cov_n": 10,
+        "SafetyEmp_obs": null,
+        "obs_transitions": 0,
+        "fallback_transitions": 0
+      },
+      "L4_full": {
+        "transitions": 10,
+        "total_selected": 2205,
+        "Reduction": 0.7043,
+        "Safety_cov": 1,
+        "Precision_cov_nonempty": 1,
+        "Precision_cov_n": 10,
+        "SafetyEmp_obs": null,
+        "obs_transitions": 0,
+        "fallback_transitions": 0
+      }
+    }
+  }
+}

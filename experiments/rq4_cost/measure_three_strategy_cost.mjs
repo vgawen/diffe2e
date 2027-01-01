@@ -65,9 +65,10 @@ const DEFAULT_ADAPTER = path.join(here, '..', 'real-adapters', 'adapters', 'actu
 const BASELINE_REAL = path.join(here, '..', '..', 'data', 'runs', 'baseline', 'rq1_selection', 'real');
 const BASELINE_RQ4 = path.join(here, '..', '..', 'data', 'runs', 'baseline', 'rq4_cost', 'real');
 const OUT_DIR = path.join(here, '..', '..', 'data', 'runs', RUN_ID, 'rq4_cost', 'real');
-const PLAN_FILE = path.join(OUT_DIR, 'actual_desktop_three_strategy_plan.json');
-const OUT_FILE = path.join(OUT_DIR, 'actual_desktop_three_strategy.json');
 const COV_DIR = path.join(OUT_DIR, 'three_strategy_cov');
+let PLAN_FILE = '';
+let OUT_FILE = '';
+let RQ1_REAL_DIR = BASELINE_REAL;
 
 // ---------- args ----------
 const argv = process.argv.slice(2);
@@ -89,8 +90,15 @@ const measureFull = !!arg('measure-full');
 const planOnly = !!arg('plan-only');
 const measureOnly = !!arg('measure-only');
 const forcePlan = !!arg('force-plan');
+const maxTransitions = parseInt(arg('transitions', '0'), 10) || 0;
 const doInstall = !argv.includes('--no-install'); // default on: different commits need matching deps
 const adapter = loadAdapter(adapterPath);
+PLAN_FILE = path.join(OUT_DIR, `${adapter.name}_three_strategy_plan.json`);
+OUT_FILE = path.join(OUT_DIR, `${adapter.name}_three_strategy.json`);
+{
+  const runReal = path.join(here, '..', '..', 'data', 'runs', RUN_ID, 'rq1_selection', 'real');
+  if (fs.existsSync(path.join(runReal, `${adapter.name}_rq1.jsonl`))) RQ1_REAL_DIR = runReal;
+}
 
 const SRC_EXT = /\.(ts|tsx|js|jsx|mjs|cjs|svelte)$/;
 const norm = (p) => String(p || '').replace(/^\/+/, '');
@@ -264,10 +272,11 @@ function stripTestIds(sel) { return [...sel].map((x) => String(x).replace(/^test
 function buildPlan() {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.mkdirSync(COV_DIR, { recursive: true });
-  const rq1Rows = fs.readFileSync(path.join(BASELINE_REAL, 'actual_desktop_rq1.jsonl'), 'utf8')
+  let rq1Rows = fs.readFileSync(path.join(RQ1_REAL_DIR, `${adapter.name}_rq1.jsonl`), 'utf8')
     .trim().split('\n').map((l) => JSON.parse(l));
+  if (maxTransitions > 0) rq1Rows = rq1Rows.slice(0, maxTransitions);
   const graphExpected = new Map(
-    fs.readFileSync(path.join(BASELINE_REAL, 'actual_desktop_rq1_graph.jsonl'), 'utf8')
+    fs.readFileSync(path.join(RQ1_REAL_DIR, `${adapter.name}_rq1_graph.jsonl`), 'utf8')
       .trim().split('\n').map((l) => JSON.parse(l)).map((r) => [r.tag, r.graph]),
   );
   let plans = [];
@@ -521,12 +530,15 @@ function measureSelectFile(planRows) {
 
 // ---------- Phase 3: T_run measurements ----------
 function loadBaselineFullS() {
-  try {
-    const d = JSON.parse(fs.readFileSync(path.join(BASELINE_RQ4, 'actual_desktop_rq4.json'), 'utf8'));
-    const ms = d?.T_full_ms?.median;
-    if (typeof ms === 'number' && ms > 0) return ms / 1000;
-  } catch { /* */ }
-  return 110.845;
+  for (const p of [path.join(OUT_DIR, `${adapter.name}_rq4.json`), path.join(BASELINE_RQ4, `${adapter.name}_rq4.json`)]) {
+    try {
+      const d = JSON.parse(fs.readFileSync(p, 'utf8'));
+      const ms = d?.T_full_ms?.median;
+      if (typeof ms === 'number' && ms > 0) return ms / 1000;
+    } catch { /* try next */ }
+  }
+  if (adapter.name === 'actual_desktop') return 110.845;
+  throw new Error(`缺少 ${adapter.name} 的全量耗时 profile（${adapter.name}_rq4.json），请先用 run_rq4_cost.mjs 测量全量耗时`);
 }
 
 function runSelectedTimed(selectedTitles, expectCount) {
@@ -557,7 +569,7 @@ function measureAll(planRows) {
       ensureCommit(p.sha);
       checkoutSha(adapter.repoAbs, p.sha);
       maybeInstall();
-      injectCdpCoverage(adapter);
+      if (!arg('no-inject')) injectCdpCoverage(adapter);
 
       // T_full
       let T_full_s = T_FULL_PROFILE_S;
@@ -594,9 +606,12 @@ function measureAll(planRows) {
 
       // DiffE2E graph
       let graphRunS, graphRunSrc;
+      const sameFG = p.graph.length === p.file.length && p.graph.every((x, i) => x === p.file[i]);
       if (p.graph.length === 0) { graphRunS = 0; graphRunSrc = 'empty'; }
       else if (p.graph.length === p.full.length) { graphRunS = T_full_s; graphRunSrc = `reuse_full(${fullSource})`; }
-      else {
+      else if (sameFG && (fileRunSrc.startsWith('measured_subset') || fileRunSrc === 'empty' || fileRunSrc.startsWith('reuse_full'))) {
+        graphRunS = fileRunS; graphRunSrc = `reuse_file_timing(identical_selection; ${fileRunSrc})`;
+      } else {
         const t = runSelectedTimed(p.graph, p.graph.length);
         graphRunS = t.ms / 1000; graphRunSrc = `measured_subset(ok=${t.ok}${t.ok ? '' : '; ' + t.err.slice(0, 80)})`;
       }
@@ -698,7 +713,7 @@ function summarizeStrategy(rows, k) {
   const out = {
     project: adapter.name,
     experiment: 'three_strategy_e2e_cost',
-    batch: 'early_34tests',
+    batch: adapter.name === 'actual_desktop' ? 'early_34tests' : adapter.name,
     generated_at: new Date().toISOString(),
     workers: WORKERS,
     repeats,
@@ -706,14 +721,14 @@ function summarizeStrategy(rows, k) {
     measure_full: measureFull,
     t_full_profile_s: T_FULL_PROFILE_S,
     definitions: {
-      T_full: '全量 34 条并行墙钟耗时；默认复用 baseline actual_desktop_rq4.json 的 110.845s profile（workers=2）',
+      T_full: `全量 ${plan[0]?.full?.length ?? ''} 条并行墙钟耗时；默认复用 ${adapter.name}_rq4.json 的实测 profile（workers=${WORKERS}）`,
       T_select: '选测耗时：graph=稳态增量建图+归因+选择（进程内，主值不含 resolve）；file=读 V_old 覆盖快照+按变更文件过滤；full=0',
       T_run: '在 V_new checkout 上用相同 Playwright 命令模板与 workers 执行选中子集的墙钟耗时（含 webServer 启动）；空选集=0；全选复用 T_full',
       C_total: 'T_select + T_run',
       TimeReduction: '1 - T_run/T_full',
       NetSaving: '1 - C_total/T_full',
       machine_min: 'C_total * workers / 60',
-      mean: '9 个过渡的宏平均（逐过渡先算指标再平均）',
+      mean: `${rows.length} 个过渡的宏平均（逐过渡先算指标再平均）`,
     },
     checks: {
       plan_file_selected_matches_baseline: true,

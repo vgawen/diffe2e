@@ -1,0 +1,52 @@
+{
+  "project": "koenig_lexical",
+  "workers": 4,
+  "repeats": 3,
+  "selected_count": 0,
+  "full_count": null,
+  "Reduction": null,
+  "T_select_ms": {
+    "median": 0,
+    "iqr": [
+      0,
+      0
+    ],
+    "runs": [
+      0,
+      0,
+      0
+    ],
+    "measured": false
+  },
+  "T_full_ms": {
+    "median": 37801,
+    "iqr": [
+      37646.5,
+      38508.5
+    ],
+    "runs": [
+      37801,
+      37492,
+      39216
+    ]
+  },
+  "T_run_sel_ms": {
+    "median": 0,
+    "iqr": [
+      0,
+      0
+    ],
+    "runs": [
+      0,
+      0,
+      0
+    ]
+  },
+  "ours_total_ms": {
+    "median": 0
+  },
+  "TimeReduction": 1,
+  "NetSaving": 1,
+  "SelectionTax": 0,
+  "break_even": true
+}

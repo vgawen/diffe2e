@@ -1,0 +1,703 @@
+{
+  "generated_at": "2027-01-01T02:06:13.755Z",
+  "projects": {
+    "controlled": {
+      "transitions": 24,
+      "fallback_transitions": 5,
+      "mean_Reduction": 0.7917,
+      "mean_Safety": 0.2083,
+      "mean_Precision": 1,
+      "total_selected": 30,
+      "total_full": 144,
+      "rows": [
+        {
+          "tag": "c01",
+          "changed_files": [
+            "app/public/src/home.js"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 6,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 1
+        },
+        {
+          "tag": "c02",
+          "changed_files": [
+            "app/public/src/search.js"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 6,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 1
+        },
+        {
+          "tag": "c03",
+          "changed_files": [
+            "app/public/src/coupon.js",
+            "app/public/src/main.js"
+          ],
+          "fallback": true,
+          "fallback_reason": "barrel/entry",
+          "selected": 6,
+          "full": 6,
+          "Reduction": 0,
+          "Safety": 1,
+          "Precision": 1,
+          "affected_count": 6
+        },
+        {
+          "tag": "c04",
+          "changed_files": [
+            "app/public/src/util.js"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 6,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 2
+        },
+        {
+          "tag": "c05",
+          "changed_files": [
+            "app/public/src/profile.js"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 6,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 1
+        },
+        {
+          "tag": "c06",
+          "changed_files": [
+            "app/public/src/login.js"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 6,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 1
+        },
+        {
+          "tag": "c07",
+          "changed_files": [
+            "app/public/src/orders.js"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 6,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 1
+        },
+        {
+          "tag": "c08",
+          "changed_files": [
+            "app/public/src/cart.js"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 6,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 1
+        },
+        {
+          "tag": "c09",
+          "changed_files": [
+            "app/public/src/search.js"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 6,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 1
+        },
+        {
+          "tag": "c10",
+          "changed_files": [
+            "app/public/src/home.js"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 6,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 1
+        },
+        {
+          "tag": "c11",
+          "changed_files": [
+            "app/public/src/cart.js",
+            "app/public/src/login.js"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 6,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 2
+        },
+        {
+          "tag": "c12",
+          "changed_files": [
+            "app/public/src/main.js"
+          ],
+          "fallback": true,
+          "fallback_reason": "barrel/entry",
+          "selected": 6,
+          "full": 6,
+          "Reduction": 0,
+          "Safety": 1,
+          "Precision": 1,
+          "affected_count": 6
+        },
+        {
+          "tag": "c13",
+          "changed_files": [
+            "app/public/src/main.js",
+            "app/public/src/wishlist.js"
+          ],
+          "fallback": true,
+          "fallback_reason": "barrel/entry",
+          "selected": 6,
+          "full": 6,
+          "Reduction": 0,
+          "Safety": 1,
+          "Precision": 1,
+          "affected_count": 6
+        },
+        {
+          "tag": "c14",
+          "changed_files": [
+            "app/public/src/orders.js"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 6,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 1
+        },
+        {
+          "tag": "c15",
+          "changed_files": [
+            "app/public/src/login.js"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 6,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 1
+        },
+        {
+          "tag": "c16",
+          "changed_files": [
+            "app/public/src/profile.js"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 6,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 1
+        },
+        {
+          "tag": "c17",
+          "changed_files": [
+            "app/public/src/util.js"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 6,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 2
+        },
+        {
+          "tag": "c18",
+          "changed_files": [
+            "app/public/src/profile.js"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 6,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 1
+        },
+        {
+          "tag": "c19",
+          "changed_files": [
+            "app/public/src/faq.js",
+            "app/public/src/main.js"
+          ],
+          "fallback": true,
+          "fallback_reason": "barrel/entry",
+          "selected": 6,
+          "full": 6,
+          "Reduction": 0,
+          "Safety": 1,
+          "Precision": 1,
+          "affected_count": 6
+        },
+        {
+          "tag": "c20",
+          "changed_files": [
+            "app/public/src/search.js"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 6,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 1
+        },
+        {
+          "tag": "c21",
+          "changed_files": [
+            "app/public/src/orders.js"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 6,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 1
+        },
+        {
+          "tag": "c22",
+          "changed_files": [
+            "app/public/src/home.js",
+            "app/public/src/profile.js"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 6,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 2
+        },
+        {
+          "tag": "c23",
+          "changed_files": [
+            "app/public/src/main.js"
+          ],
+          "fallback": true,
+          "fallback_reason": "barrel/entry",
+          "selected": 6,
+          "full": 6,
+          "Reduction": 0,
+          "Safety": 1,
+          "Precision": 1,
+          "affected_count": 6
+        },
+        {
+          "tag": "c24",
+          "changed_files": [
+            "app/public/src/util.js"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 6,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 2
+        }
+      ]
+    },
+    "actual_desktop": {
+      "transitions": 19,
+      "fallback_transitions": 3,
+      "mean_Reduction": 0.8421,
+      "mean_Safety": 0.2105,
+      "mean_Precision": 1,
+      "total_selected": 102,
+      "total_full": 646,
+      "rows": [
+        {
+          "tag": "b41776d→abb1e4f",
+          "changed_files": [
+            "packages/desktop-client/src/components/reports/chart-theme.ts"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 34,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 34
+        },
+        {
+          "tag": "abb1e4f→8f2302e",
+          "changed_files": [
+            "packages/desktop-client/src/components/autocomplete/CategoryAutocomplete.tsx",
+            "packages/desktop-client/src/components/autocomplete/filterCategorySuggestions.test.ts",
+            "packages/desktop-client/src/components/autocomplete/filterCategorySuggestions.ts"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 34,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 34
+        },
+        {
+          "tag": "8f2302e→1279e7c",
+          "changed_files": [
+            "packages/desktop-client/src/data/customThemeCatalog.json"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 34,
+          "Reduction": 1,
+          "Safety": 1,
+          "Precision": 1,
+          "affected_count": 0
+        },
+        {
+          "tag": "1279e7c→81ea158",
+          "changed_files": [
+            "packages/desktop-client/src/components/budget/goals/editor/HistoricalAutomationReadOnly.tsx"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 34,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 34
+        },
+        {
+          "tag": "81ea158→674c6f1",
+          "changed_files": [
+            "packages/desktop-client/src/components/formula/codeMirror-excelLanguage.tsx",
+            "packages/desktop-client/src/components/formula/queryModeFunctions.ts",
+            "packages/desktop-client/src/components/formula/transactionModeFunctions.ts",
+            "packages/desktop-client/src/components/reports/FormulaResult.tsx",
+            "packages/desktop-client/src/components/reports/Overview.tsx",
+            "packages/desktop-client/src/components/reports/reports/Formula.tsx",
+            "packages/desktop-client/src/components/reports/reports/FormulaCard.tsx",
+            "packages/desktop-client/src/components/settings/Format.tsx",
+            "packages/desktop-client/src/components/settings/index.tsx",
+            "packages/desktop-client/src/hooks/useFormulaExecution.ts",
+            "packages/desktop-client/src/hooks/useTransactionFormulaExecution.ts",
+            "packages/desktop-client/src/util/bootstrapHyperFormula.ts"
+          ],
+          "fallback": true,
+          "fallback_reason": "barrel/entry",
+          "selected": 34,
+          "full": 34,
+          "Reduction": 0,
+          "Safety": 1,
+          "Precision": 1,
+          "affected_count": 34
+        },
+        {
+          "tag": "674c6f1→fbdad57",
+          "changed_files": [
+            "packages/desktop-client/src/components/modals/SelectLinkedAccountsModal.tsx",
+            "packages/desktop-client/src/components/reports/Change.test.tsx",
+            "packages/desktop-client/src/components/rules/RuleEditor.tsx",
+            "packages/desktop-client/src/hooks/useInputRefValue.ts"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 34,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 34
+        },
+        {
+          "tag": "fbdad57→a492453",
+          "changed_files": [
+            "packages/desktop-client/src/components/transactions/TransactionList.tsx",
+            "packages/desktop-client/src/components/transactions/TransactionsTable.test.tsx",
+            "packages/desktop-client/src/components/transactions/TransactionsTable.tsx"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 34,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 34
+        },
+        {
+          "tag": "a492453→9cd5ed4",
+          "changed_files": [
+            "packages/desktop-client/src/accounts/syncStatus.test.ts",
+            "packages/desktop-client/src/accounts/syncStatus.ts",
+            "packages/desktop-client/src/components/accounts/AccountSyncCheck.tsx"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 34,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 34
+        },
+        {
+          "tag": "9cd5ed4→19cea1a",
+          "changed_files": [
+            "packages/desktop-client/src/components/schedules/SchedulesTable.tsx"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 34,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 34
+        },
+        {
+          "tag": "19cea1a→f781cb1",
+          "changed_files": [
+            "packages/desktop-client/src/components/mobile/transactions/TransactionEdit.tsx",
+            "packages/desktop-client/src/components/transactions/TransactionList.tsx",
+            "packages/desktop-client/src/components/transactions/TransactionsTable.tsx"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 34,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 34
+        },
+        {
+          "tag": "f781cb1→9f84339",
+          "changed_files": [
+            "packages/desktop-client/src/browser-preload.js",
+            "packages/desktop-client/src/build-shims.js",
+            "packages/desktop-client/src/components/App.tsx",
+            "packages/desktop-client/src/components/DevelopmentTopBar.tsx",
+            "packages/desktop-client/src/components/FinancesApp.tsx",
+            "packages/desktop-client/src/hooks/useThemeCatalog.ts",
+            "packages/desktop-client/src/util/versions.ts"
+          ],
+          "fallback": true,
+          "fallback_reason": "barrel/entry",
+          "selected": 34,
+          "full": 34,
+          "Reduction": 0,
+          "Safety": 1,
+          "Precision": 1,
+          "affected_count": 34
+        },
+        {
+          "tag": "9f84339→0ccdc8d",
+          "changed_files": [
+            "packages/desktop-client/src/components/budget/goals/ActiveEditor.tsx",
+            "packages/desktop-client/src/components/budget/goals/CategoryAutomationButton.tsx",
+            "packages/desktop-client/src/components/budget/goals/editor/BySaveAutomation.tsx",
+            "packages/desktop-client/src/components/budget/goals/editor/FixedAutomation.tsx",
+            "packages/desktop-client/src/components/budget/goals/editor/LimitAutomation.tsx",
+            "packages/desktop-client/src/components/modals/BudgetAutomationsModal/AutomationEditorPane.tsx",
+            "packages/desktop-client/src/components/modals/BudgetAutomationsModal/BudgetAutomationsModal.test.ts",
+            "packages/desktop-client/src/components/modals/BudgetAutomationsModal/migrateTemplatesToAutomations.ts"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 34,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 34
+        },
+        {
+          "tag": "0ccdc8d→930d1d9",
+          "changed_files": [
+            "packages/desktop-client/src/components/accounts/Account.tsx"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 34,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 34
+        },
+        {
+          "tag": "930d1d9→240d72d",
+          "changed_files": [
+            "packages/desktop-client/src/components/LoggedInUser.tsx",
+            "packages/desktop-client/src/components/Titlebar.tsx"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 34,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 34
+        },
+        {
+          "tag": "240d72d→db1940b",
+          "changed_files": [
+            "packages/desktop-client/src/components/reports/disabledList.ts"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 34,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 15
+        },
+        {
+          "tag": "db1940b→b7ea550",
+          "changed_files": [
+            "packages/desktop-client/src/components/common/CalculatorButtons.test.tsx",
+            "packages/desktop-client/src/components/common/CalculatorButtons.tsx",
+            "packages/desktop-client/src/components/common/Modal.tsx",
+            "packages/desktop-client/src/components/mobile/transactions/AmountInput.tsx",
+            "packages/desktop-client/src/components/mobile/transactions/CalculatorAmountInput.tsx",
+            "packages/desktop-client/src/components/mobile/transactions/CalculatorKeyboard.tsx",
+            "packages/desktop-client/src/components/mobile/transactions/FocusableAmountInput.tsx",
+            "packages/desktop-client/src/components/mobile/transactions/SplitAmountInput.tsx",
+            "packages/desktop-client/src/components/mobile/transactions/TransactionEdit.tsx",
+            "packages/desktop-client/src/components/modals/EnvelopeBudgetMenuModal.tsx",
+            "packages/desktop-client/src/components/modals/TrackingBudgetMenuModal.tsx",
+            "packages/desktop-client/src/components/settings/Experimental.tsx",
+            "packages/desktop-client/src/hooks/useFeatureFlag.ts"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 34,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 34
+        },
+        {
+          "tag": "b7ea550→3a894b1",
+          "changed_files": [
+            "packages/desktop-client/src/accounts/accountsSlice.ts",
+            "packages/desktop-client/src/components/App.tsx",
+            "packages/desktop-client/src/components/FixedSizeList.tsx",
+            "packages/desktop-client/src/components/accounts/Account.tsx",
+            "packages/desktop-client/src/components/budget/goals/automationExamples.ts",
+            "packages/desktop-client/src/components/modals/BudgetAutomationsModal/useBudgetAutomationsEditor.ts",
+            "packages/desktop-client/src/components/payees/ManagePayees.tsx",
+            "packages/desktop-client/src/components/reports/FormulaResult.tsx",
+            "packages/desktop-client/src/components/reports/SummaryNumber.tsx",
+            "packages/desktop-client/src/components/reports/reports/CalendarCard.tsx",
+            "packages/desktop-client/src/components/reports/reports/Sankey.tsx",
+            "packages/desktop-client/src/components/reports/reports/SankeyCard.tsx",
+            "packages/desktop-client/src/components/reports/spreadsheets/net-worth-spreadsheet.ts",
+            "packages/desktop-client/src/components/reports/spreadsheets/spending-spreadsheet.ts",
+            "packages/desktop-client/src/components/transactions/TransactionsTable.tsx",
+            "packages/desktop-client/src/components/util/LoadComponent.tsx",
+            "packages/desktop-client/src/hooks/useScrollListener.tsx",
+            "packages/desktop-client/src/hooks/useTransactionsSearch.ts",
+            "packages/desktop-client/src/payees/queries.ts",
+            "packages/desktop-client/src/setupTests.ts"
+          ],
+          "fallback": true,
+          "fallback_reason": "barrel/entry",
+          "selected": 34,
+          "full": 34,
+          "Reduction": 0,
+          "Safety": 1,
+          "Precision": 1,
+          "affected_count": 34
+        },
+        {
+          "tag": "3a894b1→208283a",
+          "changed_files": [
+            "packages/desktop-client/src/components/payees/ManagePayeesWithData.tsx",
+            "packages/desktop-client/src/components/rules/ScheduleValue.tsx",
+            "packages/desktop-client/src/components/schedules/schedule-edit-utils.ts"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 34,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 34
+        },
+        {
+          "tag": "208283a→b6ac7d5",
+          "changed_files": [
+            "packages/desktop-client/src/components/mobile/transactions/TransactionEdit.tsx"
+          ],
+          "fallback": false,
+          "fallback_reason": "",
+          "selected": 0,
+          "full": 34,
+          "Reduction": 1,
+          "Safety": 0,
+          "Precision": 1,
+          "affected_count": 34
+        }
+      ]
+    }
+  }
+}
