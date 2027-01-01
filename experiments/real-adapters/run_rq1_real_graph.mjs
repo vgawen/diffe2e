@@ -17,6 +17,7 @@ import { loadAdapter, gitIn, checkoutSha, installLive, injectCdpCoverage, runSui
 import { Graph } from '../../core/src/graph/graph.mjs';
 import { addTestEdges } from '../../core/src/graph/testEdges.mjs';
 import { selectAffected, routeDiff, buildReaders, isSafelyNarrowable } from '../../core/src/graph/select.mjs';
+import { isSpecFile, detectChangedTestSpecs, matchTestsToSpecs, refreshTestEvidence } from '../../core/src/graph/selTest.mjs';
 import { bootstrapCI, wilcoxonP, cliffsDelta, mean as statMean } from '../../core/src/stats.mjs';
 import assert from 'node:assert';
 import { changedEntitiesFromCode } from '../../core/src/astEntities.mjs';
@@ -280,10 +281,24 @@ async function main() {
       const covNew = loadCovFunc(rNew.covAbs);
       const outNew = loadOutcomes(path.join(adapter.runAbs, 'rw-report.json'));
 
-      // graph on V_old source + V_old evidence
+      // Sel_Test (§3.1 step 4): E2E specs directly changed in this commit or whose
+      // local test helpers (1–2 import levels) changed. Their coverage edges are
+      // refreshed from the V_new per-test coverage (the instrumented Sel_Test
+      // run); other tests keep their V_old evidence.
+      const changedRepoFiles = gitIn(adapter.repoAbs, `diff --name-only ${t.prev} ${t.sha}`).split('\n').map((x) => x.trim()).filter(Boolean);
+      const treeFiles = gitIn(adapter.repoAbs, `ls-tree -r --name-only ${t.sha}`).split('\n').map((x) => x.trim()).filter(Boolean);
+      const treeSet = new Set(treeFiles);
+      const specFilesNew = treeFiles.filter(isSpecFile);
+      const readFileNew = (f) => { try { return gitIn(adapter.repoAbs, `show ${t.sha}:${f}`); } catch { return ''; } };
+      const selSpecs = detectChangedTestSpecs(changedRepoFiles, { specFiles: specFilesNew, readFile: readFileNew, exists: (f) => treeSet.has(f) });
+      const selTests = matchTestsToSpecs(Object.keys(covNew), selSpecs);
+      const evidenceOld = Object.entries(covOld).map(([test, v]) => ({ test, files: v.files, funcs: v.funcs }));
+      const evidenceNew = Object.entries(covNew).map(([test, v]) => ({ test, files: v.files, funcs: v.funcs }));
+      const evidence = refreshTestEvidence(evidenceOld, evidenceNew, selTests);
+
+      // graph on V_old source + (refreshed) evidence
       checkoutSha(adapter.repoAbs, t.prev);
       const files = repoFilesAtRun();
-      const evidence = Object.entries(covOld).map(([test, v]) => ({ test, files: v.files, funcs: v.funcs }));
       const graph = addTestEdges(Graph.build(files).toJSON(), evidence);
       // routes at V_new (for ADD/REMOVE/MODIFY), then return to V_old for graph building
       checkoutSha(adapter.repoAbs, t.sha);
@@ -301,7 +316,9 @@ async function main() {
         routeChanges, allTests: allTests.map((x) => `test::${x}`),
         fallbackFiles: ch.fallbackFiles,
       });
+      for (const id of selTests) selGraph.add(`test::${id}`); // Sel_Test: mandatory gate tests
       const selFile = allTests.filter((id) => (covOld[id]?.files || []).some((f) => ch.files.includes(f)));
+      for (const id of selTests) if (!selFile.includes(id)) selFile.push(id);
 
       const S = allTests.length;
       const m = (sel) => {
@@ -344,7 +361,7 @@ async function main() {
         for (const v of LAYER_VARIANTS) {
           if (v.rawFileBaseline) continue;
           const res = selectWithLayers(graph, params, v.opts);
-          const selIds = [...res.sel].map((x) => String(x).replace(/^test::/, ''));
+          const selIds = [...new Set([...res.sel].map((x) => String(x).replace(/^test::/, '')).concat(selTests))];
           if (v.key === 'L4_full') {
             assert.deepStrictEqual(selIds.slice().sort(), official.slice().sort(),
               `L4_full mismatch at ${t.prev}->${t.sha}`);
@@ -354,7 +371,7 @@ async function main() {
         layerRows.push({ tag, full: S, changed_files: ch.files.length, a_obs: aObs.length, variants: layers });
       }
       out.push({ tag, full: S, changed_files: ch.files.length, cov_only: m(selFile), graph: m(selGraph),
-        a_obs: aObs.length,
+        sel_test_specs: selSpecs.length, sel_test: selTests.length, a_obs: aObs.length,
         safety_emp_graph: aObs.length ? +(hitG / aObs.length).toFixed(4) : null,
         safety_emp_cov: aObs.length ? +(hitF / aObs.length).toFixed(4) : null });
       console.log(`${tag} full=${S} files=${ch.files.length} | cov R=${m(selFile).Reduction} S=${m(selFile).Safety} | graph R=${m(selGraph).Reduction} S=${m(selGraph).Safety}`);

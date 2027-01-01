@@ -13,6 +13,7 @@ import { changedEntitiesFromCode } from '../../core/src/astEntities.mjs';
 import { isCommentOnlyChange, isTestPath, resolveEntityNode } from '../../core/src/graph/attribution.mjs';
 import { parseUnifiedDiff } from '../../core/src/diff.mjs';
 import { selectAffected, routeDiff } from '../../core/src/graph/select.mjs';
+import { isSpecFile, detectChangedTestSpecs, matchTestsToSpecs, refreshTestEvidence } from '../../core/src/graph/selTest.mjs';
 import { subj } from '../lib/paths.mjs';
 import { assertWritableRun } from '../lib/run.mjs';
 
@@ -37,8 +38,8 @@ function filesAt(tag) {
     .map((f) => ({ path: f.replace('app/public/', ''), code: git(`show ${tag}:${f}`) }));
 }
 
-function loadEvidence(tag) {
-  const dir = path.join(WORK, 'cov', 'func_cov', 'vold', tag);
+function loadEvidenceAt(rel) {
+  const dir = path.join(WORK, rel);
   const ev = [];
   if (!fs.existsSync(dir)) return ev;
   for (const f of fs.readdirSync(dir)) {
@@ -50,6 +51,26 @@ function loadEvidence(tag) {
     ev.push({ test: o.test, files, funcs });
   }
   return ev;
+}
+
+function loadEvidence(tag) { return loadEvidenceAt(`cov/func_cov/vold/${tag}`); }
+
+// Sel_Test (§3.1 step 4): directly changed spec files + specs whose local test
+// helpers (1–2 import levels) changed; their coverage edges are refreshed from
+// V_new evidence (cov/func_cov/vnew/<tag>) when available.
+function selTestFor(oldT, newT, evidenceOld) {
+  const diffFiles = git(`diff --name-only ${oldT} ${newT}`).split('\n').map((s) => s.trim()).filter(Boolean);
+  if (!diffFiles.length) return { specs: [], tests: [], newEvidence: [] };
+  const tree = git(`ls-tree -r --name-only ${newT}`).split('\n').map((s) => s.trim()).filter(Boolean);
+  const fileSet = new Set(tree);
+  const specFiles = tree.filter(isSpecFile);
+  const readFile = (f) => git(`show ${newT}:${f}`);
+  const specs = detectChangedTestSpecs(diffFiles, { specFiles, readFile, exists: (f) => fileSet.has(f) });
+  if (!specs.length) return { specs: [], tests: [], newEvidence: [] };
+  const newEvidence = loadEvidenceAt(`cov/func_cov/vnew/${newT}`);
+  const newIds = [...new Set([...evidenceOld.map((e) => e.test), ...newEvidence.map((e) => e.test)])];
+  const tests = matchTestsToSpecs(newIds, specs);
+  return { specs, tests, newEvidence };
 }
 
 function changedEntities(oldT, newT, graph) {
@@ -98,7 +119,10 @@ function changedConfigFiles(oldT, newT) {
 const rows = [];
 for (let i = 1; i < manifest.length; i++) {
   const o = manifest[i - 1].tag, n = manifest[i].tag;
-  const graph = buildTestCodeGraph(filesAt(o), loadEvidence(n));
+  const evidenceOld = loadEvidence(n);
+  const selTest = selTestFor(o, n, evidenceOld);
+  const evidence = refreshTestEvidence(evidenceOld, selTest.newEvidence, selTest.tests);
+  const graph = buildTestCodeGraph(filesAt(o), evidence);
   const staticNew = buildTestCodeGraph(filesAt(n), []);
   const changed = changedEntities(o, n, graph);
   const config = changedConfigFiles(o, n);
@@ -110,6 +134,7 @@ for (let i = 1; i < manifest.length; i++) {
     allTests,
     fallbackFiles: changed.fallbackFiles,
   });
+  for (const t of selTest.tests) sel.add(`test::${t}`); // Sel_Test: mandatory gate tests
   const fr = frozen[n];
   const reduction = 1 - sel.size / fr.full;
   const missed = fr.affected_obs.filter((t) => !sel.has(`test::${t}`));
@@ -127,7 +152,7 @@ for (let i = 1; i < manifest.length; i++) {
     aobs: aobs.length, precision_emp: aobs.length ? +(empHit / sel.size).toFixed(4) : null,
     cov_sel: covSelSet.size, cov_precision_emp: aobs.length && covSelSet.size ? +(covEmpHit / covSelSet.size).toFixed(4) : null,
     safety_emp: aobs.length ? +(empHit / aobs.length).toFixed(4) : null,
-    missed: missed.length, selected: selIds.sort() });
+    missed: missed.length, sel_test: selTest.tests.length, selected: selIds.sort() });
   console.log(`${n} sel=${sel.size}/${fr.full} red=${reduction.toFixed(3)} cov=${fr.cov.Reduction.toFixed(3)} safe=${safety.toFixed(2)} prec=${precision.toFixed(2)} missed=${missed.length}${config.length ? ' [CONFIG->all]' : ''}${changed.fallbackFiles.size ? ` [FALLBACK:${[...changed.fallbackFiles].join(',')}]` : ''}`);
 }
 
