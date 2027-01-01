@@ -6,15 +6,15 @@
       "key": "L0_file",
       "label": "文件级覆盖基线（粗粒度对照）",
       "transitions": 10,
-      "total_selected": 2205,
+      "total_selected": 2710,
       "total_full": null,
-      "Reduction": 0.7043,
+      "Reduction": 0.6366,
       "Reduction_CI95": [
-        0.4802,
-        0.9043
+        0.4266,
+        0.8255
       ],
-      "Safety_cov": 1,
-      "Precision_cov_nonempty": 1,
+      "Safety_cov": 0.9791,
+      "Precision_cov_nonempty": 0.9942,
       "Precision_cov_n": 10,
       "SafetyEmp_obs": null,
       "obs_transitions": 0,
@@ -33,14 +33,14 @@
         0.4802,
         0.9043
       ],
-      "Safety_cov": 1,
+      "Safety_cov": 0.5256,
       "Precision_cov_nonempty": 1,
       "Precision_cov_n": 10,
       "SafetyEmp_obs": null,
       "obs_transitions": 0,
       "fallback_transitions": 0,
-      "wilcoxon_p_vs_file": 1,
-      "cliffs_delta_vs_file": 0
+      "wilcoxon_p_vs_file": 0.0092,
+      "cliffs_delta_vs_file": 0.35
     },
     {
       "key": "L1_fn_fb",
@@ -53,14 +53,14 @@
         0.4802,
         0.9043
       ],
-      "Safety_cov": 1,
+      "Safety_cov": 0.5256,
       "Precision_cov_nonempty": 1,
       "Precision_cov_n": 10,
       "SafetyEmp_obs": null,
       "obs_transitions": 0,
       "fallback_transitions": 0,
-      "wilcoxon_p_vs_file": 1,
-      "cliffs_delta_vs_file": 0
+      "wilcoxon_p_vs_file": 0.0092,
+      "cliffs_delta_vs_file": 0.35
     },
     {
       "key": "L2_fn_var_fb",
@@ -73,14 +73,14 @@
         0.4802,
         0.9043
       ],
-      "Safety_cov": 1,
+      "Safety_cov": 0.5256,
       "Precision_cov_nonempty": 1,
       "Precision_cov_n": 10,
       "SafetyEmp_obs": null,
       "obs_transitions": 0,
       "fallback_transitions": 0,
-      "wilcoxon_p_vs_file": 1,
-      "cliffs_delta_vs_file": 0
+      "wilcoxon_p_vs_file": 0.0092,
+      "cliffs_delta_vs_file": 0.35
     },
     {
       "key": "L4_full",
@@ -93,14 +93,14 @@
         0.4802,
         0.9043
       ],
-      "Safety_cov": 1,
+      "Safety_cov": 0.5256,
       "Precision_cov_nonempty": 1,
       "Precision_cov_n": 10,
       "SafetyEmp_obs": null,
       "obs_transitions": 0,
       "fallback_transitions": 0,
-      "wilcoxon_p_vs_file": 1,
-      "cliffs_delta_vs_file": 0
+      "wilcoxon_p_vs_file": 0.0092,
+      "cliffs_delta_vs_file": 0.35
     }
   ]
 }

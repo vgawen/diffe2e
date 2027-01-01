@@ -81,6 +81,7 @@ const rows = [];
       full: r.full_suite,
       file_selected: l0?.selected ?? null, file_reduction: l0?.reduction ?? null,
       fn_only_selected: l1?.selected ?? null, fn_only_reduction: l1?.reduction ?? null,
+      file_tests: l0?.selected ?? null, fn_tests: l1?.selected ?? null,
       graph_selected: l4?.selected ?? null, graph_reduction: l4?.reduction ?? null,
       graph_safety_cov: l4?.safety_cov ?? null,
       affected: r.affected_count,
@@ -123,12 +124,27 @@ for (const spec of realSpecs) {
       file_reduction: l0?.Reduction ?? g?.cov_only?.Reduction ?? null,
       fn_only_selected: l1?.selected ?? null,
       fn_only_reduction: l1?.Reduction ?? null,
+      file_tests: l0?.selected ?? null,
+      fn_tests: l1?.selected ?? null,
       graph_selected: l4?.selected ?? g?.graph?.selected ?? null,
       graph_reduction: l4?.Reduction ?? g?.graph?.Reduction ?? null,
       graph_safety_cov: l4?.Safety_cov ?? g?.graph?.Safety ?? null,
       affected: (r.affected || []).length,
       fallback: l4?.fallbackTriggered ?? false,
     });
+  }
+}
+
+// ---- T_file / T_fn and mechanism group (only for projects with layer rows) ----
+for (const r of rows) {
+  if (typeof r.file_tests === 'number' && typeof r.fn_tests === 'number') {
+    r.t_file = r.file_tests;
+    r.t_fn = r.fn_tests;
+    r.t_gap = r.t_file - r.t_fn;
+    r.t_ratio = r.t_file ? +(r.t_fn / r.t_file).toFixed(4) : null;
+    r.mechanism_group = r.t_gap > 0 ? 'spread_positive' : (r.t_gap === 0 ? 'overlap_equal' : 'fn_gt_file');
+  } else {
+    r.t_file = null; r.t_fn = null; r.t_gap = null; r.t_ratio = null; r.mechanism_group = 'unavailable';
   }
 }
 
@@ -155,6 +171,10 @@ const agg = (list) => {
       return v.length ? +(v.reduce((a, b) => a + b, 0) / v.length).toFixed(4) : null;
     })(),
     avg_safety_cov: avg('graph_safety_cov'),
+    avg_t_file: avg('t_file'),
+    avg_t_fn: avg('t_fn'),
+    avg_t_gap: avg('t_gap'),
+    avg_t_ratio: avg('t_ratio'),
     fallback_transitions: list.filter((x) => x.fallback).length,
   };
 };
@@ -167,7 +187,12 @@ for (const p of projects) {
     const list = pr.filter((r) => r.stratum === s);
     if (list.length) strata[s] = agg(list);
   }
-  byProject[p] = { n: pr.length, strata, transitions: pr };
+  const byMechanism = {};
+  for (const g of ['spread_positive', 'overlap_equal', 'fn_gt_file']) {
+    const list = pr.filter((r) => r.mechanism_group === g);
+    if (list.length) byMechanism[g] = agg(list);
+  }
+  byProject[p] = { n: pr.length, strata, by_mechanism_group: byMechanism, transitions: pr };
   if (p === 'controlled') {
     const byType = {};
     for (const t of [...new Set(pr.map((r) => r.controlled_type).filter(Boolean))]) {
@@ -195,6 +220,12 @@ for (const p of projects) {
   lines.push(`## ${p}`, '', '| stratum | n | avg full | file reduction | graph reduction | gain (graph-file) | Safety_cov | fallback |', '|---|---:|---:|---:|---:|---:|---:|---:|');
   for (const [s, a] of Object.entries(byProject[p].strata)) {
     lines.push(`| ${s} | ${a.n} | ${a.avg_full} | ${a.avg_file_reduction} | ${a.avg_graph_reduction} | ${a.avg_gain_graph_vs_file} | ${a.avg_safety_cov} | ${a.fallback_transitions} |`);
+  }
+  if (Object.keys(byProject[p].by_mechanism_group).length) {
+    lines.push('', '| T_file/T_fn group | n | avg T_file | avg T_fn | file reduction | graph reduction | gain | Safety_cov |', '|---|---:|---:|---:|---:|---:|---:|---:|');
+    for (const [g, a] of Object.entries(byProject[p].by_mechanism_group)) {
+      lines.push(`| ${g} | ${a.n} | ${a.avg_t_file} | ${a.avg_t_fn} | ${a.avg_file_reduction} | ${a.avg_graph_reduction} | ${a.avg_gain_graph_vs_file} | ${a.avg_safety_cov} |`);
+    }
   }
   if (p === 'controlled') {
     lines.push('', '| controlled type | n | avg full | file reduction | graph reduction | gain |', '|---|---:|---:|---:|---:|---:|');

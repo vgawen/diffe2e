@@ -3,9 +3,9 @@
   "n": 10,
   "summary": {
     "coverage_only": {
-      "Reduction": 0.7043,
-      "Safety": 1,
-      "Precision": 1
+      "Reduction": 0.6366,
+      "Safety": 0.9791,
+      "Precision": 0.9942
     },
     "uidiff_only": {
       "Reduction": 1,
@@ -14,7 +14,7 @@
     },
     "dual": {
       "Reduction": 0.7043,
-      "Safety": 1,
+      "Safety": 0.5256,
       "Precision": 1
     }
   }

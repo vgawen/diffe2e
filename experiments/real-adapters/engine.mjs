@@ -113,7 +113,31 @@ export function injectCdpCoverage(adapter) {
     }
     fixtureSrc = covWrapSharedFixtureSource(leaf, appImport, wl);
   } else if (newpage) {
-    fixtureSrc = covWrapFixtureSource(leaf, appImport);
+    let wl = null;
+    if (process.env.DIFFE2E_CLEANFILE === '1') {
+      wl = {};
+      const walkWl = (dir) => {
+        for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+          const f = path.join(dir, e.name);
+          if (e.isDirectory()) { if (e.name !== 'node_modules') walkWl(f); continue; }
+          if (!/\.(jsx?|tsx?|mjs|cjs)$/.test(e.name)) continue;
+          try {
+            const names = functionNamesFromSource(fs.readFileSync(f, 'utf8'), e.name);
+            if (names.length) {
+              const rel = path.relative(adapter.repoAbs, f).split(path.sep).join('/');
+              const g = (Array.isArray(adapter.srcGlobs) && adapter.srcGlobs.length ? adapter.srcGlobs : [adapter.srcGlob])
+                .find((x) => rel === x || rel.startsWith(x.replace(/\/+$/, '') + '/'));
+              if (g) wl[leaf + '/' + rel.slice(g.replace(/\/+$/, '').length + 1)] = names;
+            }
+          } catch { /* keep going */ }
+        }
+      };
+      for (const g of (Array.isArray(adapter.srcGlobs) && adapter.srcGlobs.length ? adapter.srcGlobs : [adapter.srcGlob])) {
+        const abs = path.join(adapter.repoAbs, g);
+        if (fs.existsSync(abs)) walkWl(abs);
+      }
+    }
+    fixtureSrc = covWrapFixtureSource(leaf, appImport, wl);
   } else {
     fixtureSrc = adapter.injectUrlRoot && adapter.fsRoots && adapter.fsRoots.length
       ? covFixtureSourceMulti({

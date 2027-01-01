@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T03:24:42.431Z",
+  "generated_at": "2027-01-01T06:56:51.674Z",
   "definition": {
     "strata": {
       "leaf_single_function": "changed file defines <=1 named function (max over changed files)",
@@ -20,6 +20,40 @@
           "avg_graph_reduction": 0.8889,
           "avg_gain_graph_vs_file": 0.2639,
           "avg_safety_cov": 0.5833,
+          "avg_t_file": 2.25,
+          "avg_t_fn": 0.5,
+          "avg_t_gap": 1.75,
+          "avg_t_ratio": 0.4375,
+          "fallback_transitions": 0
+        }
+      },
+      "by_mechanism_group": {
+        "spread_positive": {
+          "n": 14,
+          "total_full": 84,
+          "avg_full": 6,
+          "avg_file_reduction": 0.4881,
+          "avg_graph_reduction": 0.9405,
+          "avg_gain_graph_vs_file": 0.4524,
+          "avg_safety_cov": 0.2857,
+          "avg_t_file": 3.0714,
+          "avg_t_fn": 0.0714,
+          "avg_t_gap": 3,
+          "avg_t_ratio": 0.0357,
+          "fallback_transitions": 0
+        },
+        "overlap_equal": {
+          "n": 10,
+          "total_full": 60,
+          "avg_full": 6,
+          "avg_file_reduction": 0.8166,
+          "avg_graph_reduction": 0.8166,
+          "avg_gain_graph_vs_file": 0,
+          "avg_safety_cov": 1,
+          "avg_t_file": 1.1,
+          "avg_t_fn": 1.1,
+          "avg_t_gap": 0,
+          "avg_t_ratio": 1,
           "fallback_transitions": 0
         }
       },
@@ -49,11 +83,18 @@
           "file_reduction": 0.8333,
           "fn_only_selected": 1,
           "fn_only_reduction": 0.8333,
+          "file_tests": 1,
+          "fn_tests": 1,
           "graph_selected": 1,
           "graph_reduction": 0.8333,
           "graph_safety_cov": 1,
           "affected": 1,
-          "fallback": false
+          "fallback": false,
+          "t_file": 1,
+          "t_fn": 1,
+          "t_gap": 0,
+          "t_ratio": 1,
+          "mechanism_group": "overlap_equal"
         },
         {
           "project": "controlled",
@@ -80,11 +121,18 @@
           "file_reduction": 0.8333,
           "fn_only_selected": 0,
           "fn_only_reduction": 1,
+          "file_tests": 1,
+          "fn_tests": 0,
           "graph_selected": 1,
           "graph_reduction": 0.8333,
           "graph_safety_cov": 1,
           "affected": 1,
-          "fallback": false
+          "fallback": false,
+          "t_file": 1,
+          "t_fn": 0,
+          "t_gap": 1,
+          "t_ratio": 0,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "controlled",
@@ -118,11 +166,18 @@
           "file_reduction": 0,
           "fn_only_selected": 0,
           "fn_only_reduction": 1,
+          "file_tests": 6,
+          "fn_tests": 0,
           "graph_selected": 0,
           "graph_reduction": 1,
           "graph_safety_cov": 0,
           "affected": 6,
-          "fallback": false
+          "fallback": false,
+          "t_file": 6,
+          "t_fn": 0,
+          "t_gap": 6,
+          "t_ratio": 0,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "controlled",
@@ -149,11 +204,18 @@
           "file_reduction": 0.6667,
           "fn_only_selected": 0,
           "fn_only_reduction": 1,
+          "file_tests": 2,
+          "fn_tests": 0,
           "graph_selected": 0,
           "graph_reduction": 1,
           "graph_safety_cov": 0,
           "affected": 2,
-          "fallback": false
+          "fallback": false,
+          "t_file": 2,
+          "t_fn": 0,
+          "t_gap": 2,
+          "t_ratio": 0,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "controlled",
@@ -180,11 +242,18 @@
           "file_reduction": 0.8333,
           "fn_only_selected": 1,
           "fn_only_reduction": 0.8333,
+          "file_tests": 1,
+          "fn_tests": 1,
           "graph_selected": 1,
           "graph_reduction": 0.8333,
           "graph_safety_cov": 1,
           "affected": 1,
-          "fallback": false
+          "fallback": false,
+          "t_file": 1,
+          "t_fn": 1,
+          "t_gap": 0,
+          "t_ratio": 1,
+          "mechanism_group": "overlap_equal"
         },
         {
           "project": "controlled",
@@ -211,11 +280,18 @@
           "file_reduction": 0.8333,
           "fn_only_selected": 1,
           "fn_only_reduction": 0.8333,
+          "file_tests": 1,
+          "fn_tests": 1,
           "graph_selected": 1,
           "graph_reduction": 0.8333,
           "graph_safety_cov": 1,
           "affected": 1,
-          "fallback": false
+          "fallback": false,
+          "t_file": 1,
+          "t_fn": 1,
+          "t_gap": 0,
+          "t_ratio": 1,
+          "mechanism_group": "overlap_equal"
         },
         {
           "project": "controlled",
@@ -242,11 +318,18 @@
           "file_reduction": 0.8333,
           "fn_only_selected": 0,
           "fn_only_reduction": 1,
+          "file_tests": 1,
+          "fn_tests": 0,
           "graph_selected": 1,
           "graph_reduction": 0.8333,
           "graph_safety_cov": 1,
           "affected": 1,
-          "fallback": false
+          "fallback": false,
+          "t_file": 1,
+          "t_fn": 0,
+          "t_gap": 1,
+          "t_ratio": 0,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "controlled",
@@ -273,11 +356,18 @@
           "file_reduction": 0.8333,
           "fn_only_selected": 1,
           "fn_only_reduction": 0.8333,
+          "file_tests": 1,
+          "fn_tests": 1,
           "graph_selected": 1,
           "graph_reduction": 0.8333,
           "graph_safety_cov": 1,
           "affected": 1,
-          "fallback": false
+          "fallback": false,
+          "t_file": 1,
+          "t_fn": 1,
+          "t_gap": 0,
+          "t_ratio": 1,
+          "mechanism_group": "overlap_equal"
         },
         {
           "project": "controlled",
@@ -304,11 +394,18 @@
           "file_reduction": 0.8333,
           "fn_only_selected": 1,
           "fn_only_reduction": 0.8333,
+          "file_tests": 1,
+          "fn_tests": 1,
           "graph_selected": 1,
           "graph_reduction": 0.8333,
           "graph_safety_cov": 1,
           "affected": 1,
-          "fallback": false
+          "fallback": false,
+          "t_file": 1,
+          "t_fn": 1,
+          "t_gap": 0,
+          "t_ratio": 1,
+          "mechanism_group": "overlap_equal"
         },
         {
           "project": "controlled",
@@ -335,11 +432,18 @@
           "file_reduction": 0.8333,
           "fn_only_selected": 0,
           "fn_only_reduction": 1,
+          "file_tests": 1,
+          "fn_tests": 0,
           "graph_selected": 0,
           "graph_reduction": 1,
           "graph_safety_cov": 0,
           "affected": 1,
-          "fallback": false
+          "fallback": false,
+          "t_file": 1,
+          "t_fn": 0,
+          "t_gap": 1,
+          "t_ratio": 0,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "controlled",
@@ -373,11 +477,18 @@
           "file_reduction": 0.6667,
           "fn_only_selected": 1,
           "fn_only_reduction": 0.8333,
+          "file_tests": 2,
+          "fn_tests": 1,
           "graph_selected": 2,
           "graph_reduction": 0.6667,
           "graph_safety_cov": 1,
           "affected": 2,
-          "fallback": false
+          "fallback": false,
+          "t_file": 2,
+          "t_fn": 1,
+          "t_gap": 1,
+          "t_ratio": 0.5,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "controlled",
@@ -404,11 +515,18 @@
           "file_reduction": 0,
           "fn_only_selected": 0,
           "fn_only_reduction": 1,
+          "file_tests": 6,
+          "fn_tests": 0,
           "graph_selected": 0,
           "graph_reduction": 1,
           "graph_safety_cov": 0,
           "affected": 6,
-          "fallback": false
+          "fallback": false,
+          "t_file": 6,
+          "t_fn": 0,
+          "t_gap": 6,
+          "t_ratio": 0,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "controlled",
@@ -442,11 +560,18 @@
           "file_reduction": 0,
           "fn_only_selected": 0,
           "fn_only_reduction": 1,
+          "file_tests": 6,
+          "fn_tests": 0,
           "graph_selected": 0,
           "graph_reduction": 1,
           "graph_safety_cov": 0,
           "affected": 6,
-          "fallback": false
+          "fallback": false,
+          "t_file": 6,
+          "t_fn": 0,
+          "t_gap": 6,
+          "t_ratio": 0,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "controlled",
@@ -473,11 +598,18 @@
           "file_reduction": 0.8333,
           "fn_only_selected": 0,
           "fn_only_reduction": 1,
+          "file_tests": 1,
+          "fn_tests": 0,
           "graph_selected": 0,
           "graph_reduction": 1,
           "graph_safety_cov": 0,
           "affected": 1,
-          "fallback": false
+          "fallback": false,
+          "t_file": 1,
+          "t_fn": 0,
+          "t_gap": 1,
+          "t_ratio": 0,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "controlled",
@@ -504,11 +636,18 @@
           "file_reduction": 0.8333,
           "fn_only_selected": 1,
           "fn_only_reduction": 0.8333,
+          "file_tests": 1,
+          "fn_tests": 1,
           "graph_selected": 1,
           "graph_reduction": 0.8333,
           "graph_safety_cov": 1,
           "affected": 1,
-          "fallback": false
+          "fallback": false,
+          "t_file": 1,
+          "t_fn": 1,
+          "t_gap": 0,
+          "t_ratio": 1,
+          "mechanism_group": "overlap_equal"
         },
         {
           "project": "controlled",
@@ -535,11 +674,18 @@
           "file_reduction": 0.8333,
           "fn_only_selected": 1,
           "fn_only_reduction": 0.8333,
+          "file_tests": 1,
+          "fn_tests": 1,
           "graph_selected": 1,
           "graph_reduction": 0.8333,
           "graph_safety_cov": 1,
           "affected": 1,
-          "fallback": false
+          "fallback": false,
+          "t_file": 1,
+          "t_fn": 1,
+          "t_gap": 0,
+          "t_ratio": 1,
+          "mechanism_group": "overlap_equal"
         },
         {
           "project": "controlled",
@@ -566,11 +712,18 @@
           "file_reduction": 0.6667,
           "fn_only_selected": 0,
           "fn_only_reduction": 1,
+          "file_tests": 2,
+          "fn_tests": 0,
           "graph_selected": 0,
           "graph_reduction": 1,
           "graph_safety_cov": 0,
           "affected": 2,
-          "fallback": false
+          "fallback": false,
+          "t_file": 2,
+          "t_fn": 0,
+          "t_gap": 2,
+          "t_ratio": 0,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "controlled",
@@ -597,11 +750,18 @@
           "file_reduction": 0.8333,
           "fn_only_selected": 1,
           "fn_only_reduction": 0.8333,
+          "file_tests": 1,
+          "fn_tests": 1,
           "graph_selected": 1,
           "graph_reduction": 0.8333,
           "graph_safety_cov": 1,
           "affected": 1,
-          "fallback": false
+          "fallback": false,
+          "t_file": 1,
+          "t_fn": 1,
+          "t_gap": 0,
+          "t_ratio": 1,
+          "mechanism_group": "overlap_equal"
         },
         {
           "project": "controlled",
@@ -635,11 +795,18 @@
           "file_reduction": 0,
           "fn_only_selected": 0,
           "fn_only_reduction": 1,
+          "file_tests": 6,
+          "fn_tests": 0,
           "graph_selected": 0,
           "graph_reduction": 1,
           "graph_safety_cov": 0,
           "affected": 6,
-          "fallback": false
+          "fallback": false,
+          "t_file": 6,
+          "t_fn": 0,
+          "t_gap": 6,
+          "t_ratio": 0,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "controlled",
@@ -666,11 +833,18 @@
           "file_reduction": 0.8333,
           "fn_only_selected": 1,
           "fn_only_reduction": 0.8333,
+          "file_tests": 1,
+          "fn_tests": 1,
           "graph_selected": 1,
           "graph_reduction": 0.8333,
           "graph_safety_cov": 1,
           "affected": 1,
-          "fallback": false
+          "fallback": false,
+          "t_file": 1,
+          "t_fn": 1,
+          "t_gap": 0,
+          "t_ratio": 1,
+          "mechanism_group": "overlap_equal"
         },
         {
           "project": "controlled",
@@ -697,11 +871,18 @@
           "file_reduction": 0.8333,
           "fn_only_selected": 0,
           "fn_only_reduction": 1,
+          "file_tests": 1,
+          "fn_tests": 0,
           "graph_selected": 1,
           "graph_reduction": 0.8333,
           "graph_safety_cov": 1,
           "affected": 1,
-          "fallback": false
+          "fallback": false,
+          "t_file": 1,
+          "t_fn": 0,
+          "t_gap": 1,
+          "t_ratio": 0,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "controlled",
@@ -735,11 +916,18 @@
           "file_reduction": 0.6667,
           "fn_only_selected": 2,
           "fn_only_reduction": 0.6667,
+          "file_tests": 2,
+          "fn_tests": 2,
           "graph_selected": 2,
           "graph_reduction": 0.6667,
           "graph_safety_cov": 1,
           "affected": 2,
-          "fallback": false
+          "fallback": false,
+          "t_file": 2,
+          "t_fn": 2,
+          "t_gap": 0,
+          "t_ratio": 1,
+          "mechanism_group": "overlap_equal"
         },
         {
           "project": "controlled",
@@ -766,11 +954,18 @@
           "file_reduction": 0,
           "fn_only_selected": 0,
           "fn_only_reduction": 1,
+          "file_tests": 6,
+          "fn_tests": 0,
           "graph_selected": 0,
           "graph_reduction": 1,
           "graph_safety_cov": 0,
           "affected": 6,
-          "fallback": false
+          "fallback": false,
+          "t_file": 6,
+          "t_fn": 0,
+          "t_gap": 6,
+          "t_ratio": 0,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "controlled",
@@ -797,11 +992,18 @@
           "file_reduction": 0.6667,
           "fn_only_selected": 0,
           "fn_only_reduction": 1,
+          "file_tests": 2,
+          "fn_tests": 0,
           "graph_selected": 0,
           "graph_reduction": 1,
           "graph_safety_cov": 0,
           "affected": 2,
-          "fallback": false
+          "fallback": false,
+          "t_file": 2,
+          "t_fn": 0,
+          "t_gap": 2,
+          "t_ratio": 0,
+          "mechanism_group": "spread_positive"
         }
       ],
       "by_controlled_type": {
@@ -813,6 +1015,10 @@
           "avg_graph_reduction": 0.8333,
           "avg_gain_graph_vs_file": 0,
           "avg_safety_cov": 1,
+          "avg_t_file": 1,
+          "avg_t_fn": 1,
+          "avg_t_gap": 0,
+          "avg_t_ratio": 1,
           "fallback_transitions": 0
         },
         "logic": {
@@ -823,6 +1029,10 @@
           "avg_graph_reduction": 0.9,
           "avg_gain_graph_vs_file": 0.1,
           "avg_safety_cov": 0.6,
+          "avg_t_file": 1.2,
+          "avg_t_fn": 0.2,
+          "avg_t_gap": 1,
+          "avg_t_ratio": 0.2,
           "fallback_transitions": 0
         },
         "new_feature_gap": {
@@ -833,6 +1043,10 @@
           "avg_graph_reduction": 1,
           "avg_gain_graph_vs_file": 1,
           "avg_safety_cov": 0,
+          "avg_t_file": 6,
+          "avg_t_fn": 0,
+          "avg_t_gap": 6,
+          "avg_t_ratio": 0,
           "fallback_transitions": 0
         },
         "multi_file": {
@@ -843,6 +1057,10 @@
           "avg_graph_reduction": 0.7778,
           "avg_gain_graph_vs_file": 0.1111,
           "avg_safety_cov": 0.6667,
+          "avg_t_file": 2,
+          "avg_t_fn": 1,
+          "avg_t_gap": 1,
+          "avg_t_ratio": 0.5,
           "fallback_transitions": 0
         },
         "locator_break": {
@@ -853,6 +1071,10 @@
           "avg_graph_reduction": 0.8333,
           "avg_gain_graph_vs_file": 0,
           "avg_safety_cov": 1,
+          "avg_t_file": 1,
+          "avg_t_fn": 1,
+          "avg_t_gap": 0,
+          "avg_t_ratio": 1,
           "fallback_transitions": 0
         },
         "refactor_noise": {
@@ -863,6 +1085,10 @@
           "avg_graph_reduction": 1,
           "avg_gain_graph_vs_file": 0.25,
           "avg_safety_cov": 0,
+          "avg_t_file": 1.5,
+          "avg_t_fn": 0,
+          "avg_t_gap": 1.5,
+          "avg_t_ratio": 0,
           "fallback_transitions": 0
         },
         "route": {
@@ -873,6 +1099,10 @@
           "avg_graph_reduction": 1,
           "avg_gain_graph_vs_file": 1,
           "avg_safety_cov": 0,
+          "avg_t_file": 6,
+          "avg_t_fn": 0,
+          "avg_t_gap": 6,
+          "avg_t_ratio": 0,
           "fallback_transitions": 0
         },
         "assertion_break": {
@@ -883,6 +1113,10 @@
           "avg_graph_reduction": 0.8333,
           "avg_gain_graph_vs_file": 0,
           "avg_safety_cov": 1,
+          "avg_t_file": 1,
+          "avg_t_fn": 0.5,
+          "avg_t_gap": 0.5,
+          "avg_t_ratio": 0.5,
           "fallback_transitions": 0
         }
       }
@@ -898,6 +1132,10 @@
           "avg_graph_reduction": 1,
           "avg_gain_graph_vs_file": 0.5,
           "avg_safety_cov": 0.5,
+          "avg_t_file": 17,
+          "avg_t_fn": 0,
+          "avg_t_gap": 17,
+          "avg_t_ratio": 0,
           "fallback_transitions": 1
         },
         "small_multi_function": {
@@ -908,6 +1146,10 @@
           "avg_graph_reduction": 0.2941,
           "avg_gain_graph_vs_file": 0.2941,
           "avg_safety_cov": 0.7059,
+          "avg_t_file": 34,
+          "avg_t_fn": 24,
+          "avg_t_gap": 10,
+          "avg_t_ratio": 0.7059,
           "fallback_transitions": 0
         },
         "multi_function_shared": {
@@ -918,7 +1160,41 @@
           "avg_graph_reduction": 0.5919,
           "avg_gain_graph_vs_file": 0.557,
           "avg_safety_cov": 0.443,
+          "avg_t_file": 32.8125,
+          "avg_t_fn": 11.1875,
+          "avg_t_gap": 21.625,
+          "avg_t_ratio": 0.329,
           "fallback_transitions": 5
+        }
+      },
+      "by_mechanism_group": {
+        "spread_positive": {
+          "n": 14,
+          "total_full": 476,
+          "avg_full": 34,
+          "avg_file_reduction": 0.0399,
+          "avg_graph_reduction": 0.7689,
+          "avg_gain_graph_vs_file": 0.729,
+          "avg_safety_cov": 0.271,
+          "avg_t_file": 32.6429,
+          "avg_t_fn": 4.7857,
+          "avg_t_gap": 27.8571,
+          "avg_t_ratio": 0.1407,
+          "fallback_transitions": 3
+        },
+        "overlap_equal": {
+          "n": 5,
+          "total_full": 170,
+          "avg_full": 34,
+          "avg_file_reduction": 0.2,
+          "avg_graph_reduction": 0.2,
+          "avg_gain_graph_vs_file": 0,
+          "avg_safety_cov": 1,
+          "avg_t_file": 27.2,
+          "avg_t_fn": 27.2,
+          "avg_t_gap": 0,
+          "avg_t_ratio": 1,
+          "fallback_transitions": 3
         }
       },
       "transitions": [
@@ -946,11 +1222,18 @@
           "file_reduction": 0,
           "fn_only_selected": 24,
           "fn_only_reduction": 0.2941,
+          "file_tests": 34,
+          "fn_tests": 24,
           "graph_selected": 24,
           "graph_reduction": 0.2941,
           "graph_safety_cov": 0.7059,
           "affected": 34,
-          "fallback": false
+          "fallback": false,
+          "t_file": 34,
+          "t_fn": 24,
+          "t_gap": 10,
+          "t_ratio": 0.7059,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "actual_desktop",
@@ -990,11 +1273,18 @@
           "file_reduction": 0,
           "fn_only_selected": 4,
           "fn_only_reduction": 0.8824,
+          "file_tests": 34,
+          "fn_tests": 4,
           "graph_selected": 4,
           "graph_reduction": 0.8824,
           "graph_safety_cov": 0.1176,
           "affected": 34,
-          "fallback": false
+          "fallback": false,
+          "t_file": 34,
+          "t_fn": 4,
+          "t_gap": 30,
+          "t_ratio": 0.1176,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "actual_desktop",
@@ -1020,11 +1310,18 @@
           "file_reduction": 1,
           "fn_only_selected": 0,
           "fn_only_reduction": 1,
+          "file_tests": 0,
+          "fn_tests": 0,
           "graph_selected": 0,
           "graph_reduction": 1,
           "graph_safety_cov": 1,
           "affected": 0,
-          "fallback": true
+          "fallback": true,
+          "t_file": 0,
+          "t_fn": 0,
+          "t_gap": 0,
+          "t_ratio": null,
+          "mechanism_group": "overlap_equal"
         },
         {
           "project": "actual_desktop",
@@ -1050,11 +1347,18 @@
           "file_reduction": 0,
           "fn_only_selected": 0,
           "fn_only_reduction": 1,
+          "file_tests": 34,
+          "fn_tests": 0,
           "graph_selected": 0,
           "graph_reduction": 1,
           "graph_safety_cov": 0,
           "affected": 34,
-          "fallback": false
+          "fallback": false,
+          "t_file": 34,
+          "t_fn": 0,
+          "t_gap": 34,
+          "t_ratio": 0,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "actual_desktop",
@@ -1157,11 +1461,18 @@
           "file_reduction": 0,
           "fn_only_selected": 4,
           "fn_only_reduction": 0.8824,
+          "file_tests": 34,
+          "fn_tests": 4,
           "graph_selected": 4,
           "graph_reduction": 0.8824,
           "graph_safety_cov": 0.1176,
           "affected": 34,
-          "fallback": true
+          "fallback": true,
+          "t_file": 34,
+          "t_fn": 4,
+          "t_gap": 30,
+          "t_ratio": 0.1176,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "actual_desktop",
@@ -1208,11 +1519,18 @@
           "file_reduction": 0,
           "fn_only_selected": 0,
           "fn_only_reduction": 1,
+          "file_tests": 34,
+          "fn_tests": 0,
           "graph_selected": 0,
           "graph_reduction": 1,
           "graph_safety_cov": 0,
           "affected": 34,
-          "fallback": false
+          "fallback": false,
+          "t_file": 34,
+          "t_fn": 0,
+          "t_gap": 34,
+          "t_ratio": 0,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "actual_desktop",
@@ -1252,11 +1570,18 @@
           "file_reduction": 0,
           "fn_only_selected": 9,
           "fn_only_reduction": 0.7353,
+          "file_tests": 34,
+          "fn_tests": 9,
           "graph_selected": 9,
           "graph_reduction": 0.7353,
           "graph_safety_cov": 0.2647,
           "affected": 34,
-          "fallback": false
+          "fallback": false,
+          "t_file": 34,
+          "t_fn": 9,
+          "t_gap": 25,
+          "t_ratio": 0.2647,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "actual_desktop",
@@ -1296,11 +1621,18 @@
           "file_reduction": 0,
           "fn_only_selected": 34,
           "fn_only_reduction": 0,
+          "file_tests": 34,
+          "fn_tests": 34,
           "graph_selected": 34,
           "graph_reduction": 0,
           "graph_safety_cov": 1,
           "affected": 34,
-          "fallback": false
+          "fallback": false,
+          "t_file": 34,
+          "t_fn": 34,
+          "t_gap": 0,
+          "t_ratio": 1,
+          "mechanism_group": "overlap_equal"
         },
         {
           "project": "actual_desktop",
@@ -1326,11 +1658,18 @@
           "file_reduction": 0,
           "fn_only_selected": 4,
           "fn_only_reduction": 0.8824,
+          "file_tests": 34,
+          "fn_tests": 4,
           "graph_selected": 4,
           "graph_reduction": 0.8824,
           "graph_safety_cov": 0.1176,
           "affected": 34,
-          "fallback": false
+          "fallback": false,
+          "t_file": 34,
+          "t_fn": 4,
+          "t_gap": 30,
+          "t_ratio": 0.1176,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "actual_desktop",
@@ -1370,11 +1709,18 @@
           "file_reduction": 0,
           "fn_only_selected": 9,
           "fn_only_reduction": 0.7353,
+          "file_tests": 34,
+          "fn_tests": 9,
           "graph_selected": 9,
           "graph_reduction": 0.7353,
           "graph_safety_cov": 0.2647,
           "affected": 34,
-          "fallback": false
+          "fallback": false,
+          "t_file": 34,
+          "t_fn": 9,
+          "t_gap": 25,
+          "t_ratio": 0.2647,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "actual_desktop",
@@ -1442,11 +1788,18 @@
           "file_reduction": 0,
           "fn_only_selected": 34,
           "fn_only_reduction": 0,
+          "file_tests": 34,
+          "fn_tests": 34,
           "graph_selected": 34,
           "graph_reduction": 0,
           "graph_safety_cov": 1,
           "affected": 34,
-          "fallback": true
+          "fallback": true,
+          "t_file": 34,
+          "t_fn": 34,
+          "t_gap": 0,
+          "t_ratio": 1,
+          "mechanism_group": "overlap_equal"
         },
         {
           "project": "actual_desktop",
@@ -1521,11 +1874,18 @@
           "file_reduction": 0,
           "fn_only_selected": 0,
           "fn_only_reduction": 1,
+          "file_tests": 34,
+          "fn_tests": 0,
           "graph_selected": 0,
           "graph_reduction": 1,
           "graph_safety_cov": 0,
           "affected": 34,
-          "fallback": false
+          "fallback": false,
+          "t_file": 34,
+          "t_fn": 0,
+          "t_gap": 34,
+          "t_ratio": 0,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "actual_desktop",
@@ -1551,11 +1911,18 @@
           "file_reduction": 0,
           "fn_only_selected": 0,
           "fn_only_reduction": 1,
+          "file_tests": 34,
+          "fn_tests": 0,
           "graph_selected": 0,
           "graph_reduction": 1,
           "graph_safety_cov": 0,
           "affected": 34,
-          "fallback": false
+          "fallback": false,
+          "t_file": 34,
+          "t_fn": 0,
+          "t_gap": 34,
+          "t_ratio": 0,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "actual_desktop",
@@ -1588,11 +1955,18 @@
           "file_reduction": 0,
           "fn_only_selected": 34,
           "fn_only_reduction": 0,
+          "file_tests": 34,
+          "fn_tests": 34,
           "graph_selected": 34,
           "graph_reduction": 0,
           "graph_safety_cov": 1,
           "affected": 34,
-          "fallback": false
+          "fallback": false,
+          "t_file": 34,
+          "t_fn": 34,
+          "t_gap": 0,
+          "t_ratio": 1,
+          "mechanism_group": "overlap_equal"
         },
         {
           "project": "actual_desktop",
@@ -1618,11 +1992,18 @@
           "file_reduction": 0.5588,
           "fn_only_selected": 0,
           "fn_only_reduction": 1,
+          "file_tests": 15,
+          "fn_tests": 0,
           "graph_selected": 15,
           "graph_reduction": 0.5588,
           "graph_safety_cov": 1,
           "affected": 15,
-          "fallback": true
+          "fallback": true,
+          "t_file": 15,
+          "t_fn": 0,
+          "t_gap": 15,
+          "t_ratio": 0,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "actual_desktop",
@@ -1732,11 +2113,18 @@
           "file_reduction": 0,
           "fn_only_selected": 6,
           "fn_only_reduction": 0.8235,
+          "file_tests": 34,
+          "fn_tests": 6,
           "graph_selected": 34,
           "graph_reduction": 0,
           "graph_safety_cov": 1,
           "affected": 34,
-          "fallback": true
+          "fallback": true,
+          "t_file": 34,
+          "t_fn": 6,
+          "t_gap": 28,
+          "t_ratio": 0.1765,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "actual_desktop",
@@ -1895,11 +2283,18 @@
           "file_reduction": 0,
           "fn_only_selected": 34,
           "fn_only_reduction": 0,
+          "file_tests": 34,
+          "fn_tests": 34,
           "graph_selected": 34,
           "graph_reduction": 0,
           "graph_safety_cov": 1,
           "affected": 34,
-          "fallback": true
+          "fallback": true,
+          "t_file": 34,
+          "t_fn": 34,
+          "t_gap": 0,
+          "t_ratio": 1,
+          "mechanism_group": "overlap_equal"
         },
         {
           "project": "actual_desktop",
@@ -1939,11 +2334,18 @@
           "file_reduction": 0,
           "fn_only_selected": 7,
           "fn_only_reduction": 0.7941,
+          "file_tests": 34,
+          "fn_tests": 7,
           "graph_selected": 7,
           "graph_reduction": 0.7941,
           "graph_safety_cov": 0.2059,
           "affected": 34,
-          "fallback": false
+          "fallback": false,
+          "t_file": 34,
+          "t_fn": 7,
+          "t_gap": 27,
+          "t_ratio": 0.2059,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "actual_desktop",
@@ -1969,11 +2371,18 @@
           "file_reduction": 0,
           "fn_only_selected": 0,
           "fn_only_reduction": 1,
+          "file_tests": 34,
+          "fn_tests": 0,
           "graph_selected": 0,
           "graph_reduction": 1,
           "graph_safety_cov": 0,
           "affected": 34,
-          "fallback": false
+          "fallback": false,
+          "t_file": 34,
+          "t_fn": 0,
+          "t_gap": 34,
+          "t_ratio": 0,
+          "mechanism_group": "spread_positive"
         }
       ]
     },
@@ -1984,30 +2393,72 @@
           "n": 1,
           "total_full": 747,
           "avg_full": 747,
-          "avg_file_reduction": 0.9411,
+          "avg_file_reduction": 0.8688,
           "avg_graph_reduction": 0.9411,
-          "avg_gain_graph_vs_file": 0,
-          "avg_safety_cov": 1,
+          "avg_gain_graph_vs_file": 0.0723,
+          "avg_safety_cov": 0.4444,
+          "avg_t_file": 98,
+          "avg_t_fn": 44,
+          "avg_t_gap": 54,
+          "avg_t_ratio": 0.449,
           "fallback_transitions": 0
         },
         "small_multi_function": {
           "n": 1,
           "total_full": 746,
           "avg_full": 746,
-          "avg_file_reduction": 0.9397,
+          "avg_file_reduction": 0.8566,
           "avg_graph_reduction": 0.9397,
-          "avg_gain_graph_vs_file": 0,
-          "avg_safety_cov": 1,
+          "avg_gain_graph_vs_file": 0.0831,
+          "avg_safety_cov": 0.4206,
+          "avg_t_file": 107,
+          "avg_t_fn": 45,
+          "avg_t_gap": 62,
+          "avg_t_ratio": 0.4206,
           "fallback_transitions": 0
         },
         "multi_function_shared": {
           "n": 8,
           "total_full": 5965,
           "avg_full": 745.625,
-          "avg_file_reduction": 0.6453,
+          "avg_file_reduction": 0.58,
           "avg_graph_reduction": 0.6453,
+          "avg_gain_graph_vs_file": 0.0652,
+          "avg_safety_cov": 0.5489,
+          "avg_t_file": 313.125,
+          "avg_t_fn": 264.5,
+          "avg_t_gap": 48.625,
+          "avg_t_ratio": 0.5572,
+          "fallback_transitions": 0
+        }
+      },
+      "by_mechanism_group": {
+        "spread_positive": {
+          "n": 9,
+          "total_full": 6712,
+          "avg_full": 745.7778,
+          "avg_file_reduction": 0.7073,
+          "avg_graph_reduction": 0.7825,
+          "avg_gain_graph_vs_file": 0.0752,
+          "avg_safety_cov": 0.4729,
+          "avg_t_file": 218.2222,
+          "avg_t_fn": 162.1111,
+          "avg_t_gap": 56.1111,
+          "avg_t_ratio": 0.4808,
+          "fallback_transitions": 0
+        },
+        "overlap_equal": {
+          "n": 1,
+          "total_full": 746,
+          "avg_full": 746,
+          "avg_file_reduction": 0,
+          "avg_graph_reduction": 0,
           "avg_gain_graph_vs_file": 0,
           "avg_safety_cov": 1,
+          "avg_t_file": 746,
+          "avg_t_fn": 746,
+          "avg_t_gap": 0,
+          "avg_t_ratio": 1,
           "fallback_transitions": 0
         }
       },
@@ -2039,15 +2490,22 @@
           "sum_functions": 2,
           "stratum": "leaf_single_function",
           "full": 747,
-          "file_selected": 44,
-          "file_reduction": 0.9411,
+          "file_selected": 98,
+          "file_reduction": 0.8688,
           "fn_only_selected": 44,
           "fn_only_reduction": 0.9411,
+          "file_tests": 98,
+          "fn_tests": 44,
           "graph_selected": 44,
           "graph_reduction": 0.9411,
-          "graph_safety_cov": 1,
+          "graph_safety_cov": 0.4444,
           "affected": 44,
-          "fallback": false
+          "fallback": false,
+          "t_file": 98,
+          "t_fn": 44,
+          "t_gap": 54,
+          "t_ratio": 0.449,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "koenig_lexical",
@@ -2069,15 +2527,22 @@
           "sum_functions": 31,
           "stratum": "multi_function_shared",
           "full": 746,
-          "file_selected": 5,
-          "file_reduction": 0.9933,
+          "file_selected": 67,
+          "file_reduction": 0.9102,
           "fn_only_selected": 5,
           "fn_only_reduction": 0.9933,
+          "file_tests": 67,
+          "fn_tests": 5,
           "graph_selected": 5,
           "graph_reduction": 0.9933,
-          "graph_safety_cov": 1,
+          "graph_safety_cov": 0.0725,
           "affected": 5,
-          "fallback": false
+          "fallback": false,
+          "t_file": 67,
+          "t_fn": 5,
+          "t_gap": 62,
+          "t_ratio": 0.0746,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "koenig_lexical",
@@ -2099,15 +2564,22 @@
           "sum_functions": 30,
           "stratum": "multi_function_shared",
           "full": 746,
-          "file_selected": 5,
-          "file_reduction": 0.9933,
+          "file_selected": 67,
+          "file_reduction": 0.9102,
           "fn_only_selected": 5,
           "fn_only_reduction": 0.9933,
+          "file_tests": 67,
+          "fn_tests": 5,
           "graph_selected": 5,
           "graph_reduction": 0.9933,
-          "graph_safety_cov": 1,
+          "graph_safety_cov": 0.0746,
           "affected": 5,
-          "fallback": false
+          "fallback": false,
+          "t_file": 67,
+          "t_fn": 5,
+          "t_gap": 62,
+          "t_ratio": 0.0746,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "koenig_lexical",
@@ -2129,15 +2601,22 @@
           "sum_functions": 10,
           "stratum": "multi_function_shared",
           "full": 745,
-          "file_selected": 382,
-          "file_reduction": 0.4872,
+          "file_selected": 435,
+          "file_reduction": 0.4161,
           "fn_only_selected": 382,
           "fn_only_reduction": 0.4872,
+          "file_tests": 435,
+          "fn_tests": 382,
           "graph_selected": 382,
           "graph_reduction": 0.4872,
-          "graph_safety_cov": 1,
+          "graph_safety_cov": 0.8802,
           "affected": 382,
-          "fallback": false
+          "fallback": false,
+          "t_file": 435,
+          "t_fn": 382,
+          "t_gap": 53,
+          "t_ratio": 0.8782,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "koenig_lexical",
@@ -2159,15 +2638,22 @@
           "sum_functions": 9,
           "stratum": "multi_function_shared",
           "full": 746,
-          "file_selected": 515,
-          "file_reduction": 0.3097,
+          "file_selected": 559,
+          "file_reduction": 0.2507,
           "fn_only_selected": 515,
           "fn_only_reduction": 0.3097,
+          "file_tests": 559,
+          "fn_tests": 515,
           "graph_selected": 515,
           "graph_reduction": 0.3097,
-          "graph_safety_cov": 1,
+          "graph_safety_cov": 0.9196,
           "affected": 515,
-          "fallback": false
+          "fallback": false,
+          "t_file": 559,
+          "t_fn": 515,
+          "t_gap": 44,
+          "t_ratio": 0.9213,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "koenig_lexical",
@@ -2189,15 +2675,22 @@
           "sum_functions": 3,
           "stratum": "small_multi_function",
           "full": 746,
-          "file_selected": 45,
-          "file_reduction": 0.9397,
+          "file_selected": 107,
+          "file_reduction": 0.8566,
           "fn_only_selected": 45,
           "fn_only_reduction": 0.9397,
+          "file_tests": 107,
+          "fn_tests": 45,
           "graph_selected": 45,
           "graph_reduction": 0.9397,
-          "graph_safety_cov": 1,
+          "graph_safety_cov": 0.4206,
           "affected": 45,
-          "fallback": false
+          "fallback": false,
+          "t_file": 107,
+          "t_fn": 45,
+          "t_gap": 62,
+          "t_ratio": 0.4206,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "koenig_lexical",
@@ -2230,11 +2723,18 @@
           "file_reduction": 0,
           "fn_only_selected": 746,
           "fn_only_reduction": 0,
+          "file_tests": 746,
+          "fn_tests": 746,
           "graph_selected": 746,
           "graph_reduction": 0,
           "graph_safety_cov": 1,
           "affected": 746,
-          "fallback": false
+          "fallback": false,
+          "t_file": 746,
+          "t_fn": 746,
+          "t_gap": 0,
+          "t_ratio": 1,
+          "mechanism_group": "overlap_equal"
         },
         {
           "project": "koenig_lexical",
@@ -2256,15 +2756,22 @@
           "sum_functions": 6,
           "stratum": "multi_function_shared",
           "full": 745,
-          "file_selected": 69,
-          "file_reduction": 0.9074,
+          "file_selected": 127,
+          "file_reduction": 0.8295,
           "fn_only_selected": 69,
           "fn_only_reduction": 0.9074,
+          "file_tests": 127,
+          "fn_tests": 69,
           "graph_selected": 69,
           "graph_reduction": 0.9074,
-          "graph_safety_cov": 1,
+          "graph_safety_cov": 0.4825,
           "affected": 69,
-          "fallback": false
+          "fallback": false,
+          "t_file": 127,
+          "t_fn": 69,
+          "t_gap": 58,
+          "t_ratio": 0.5433,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "koenig_lexical",
@@ -2293,15 +2800,22 @@
           "sum_functions": 16,
           "stratum": "multi_function_shared",
           "full": 745,
-          "file_selected": 389,
-          "file_reduction": 0.4779,
+          "file_selected": 436,
+          "file_reduction": 0.4148,
           "fn_only_selected": 389,
           "fn_only_reduction": 0.4779,
+          "file_tests": 436,
+          "fn_tests": 389,
           "graph_selected": 389,
           "graph_reduction": 0.4779,
-          "graph_safety_cov": 1,
+          "graph_safety_cov": 0.8881,
           "affected": 389,
-          "fallback": false
+          "fallback": false,
+          "t_file": 436,
+          "t_fn": 389,
+          "t_gap": 47,
+          "t_ratio": 0.8922,
+          "mechanism_group": "spread_positive"
         },
         {
           "project": "koenig_lexical",
@@ -2323,15 +2837,22 @@
           "sum_functions": 31,
           "stratum": "multi_function_shared",
           "full": 746,
-          "file_selected": 5,
-          "file_reduction": 0.9933,
+          "file_selected": 68,
+          "file_reduction": 0.9088,
           "fn_only_selected": 5,
           "fn_only_reduction": 0.9933,
+          "file_tests": 68,
+          "fn_tests": 5,
           "graph_selected": 5,
           "graph_reduction": 0.9933,
-          "graph_safety_cov": 1,
+          "graph_safety_cov": 0.0735,
           "affected": 5,
-          "fallback": false
+          "fallback": false,
+          "t_file": 68,
+          "t_fn": 5,
+          "t_gap": 63,
+          "t_ratio": 0.0735,
+          "mechanism_group": "spread_positive"
         }
       ]
     },
@@ -2346,6 +2867,10 @@
           "avg_graph_reduction": 0,
           "avg_gain_graph_vs_file": 0,
           "avg_safety_cov": 1,
+          "avg_t_file": null,
+          "avg_t_fn": null,
+          "avg_t_gap": null,
+          "avg_t_ratio": null,
           "fallback_transitions": 0
         },
         "small_multi_function": {
@@ -2356,6 +2881,10 @@
           "avg_graph_reduction": 0,
           "avg_gain_graph_vs_file": 0,
           "avg_safety_cov": 1,
+          "avg_t_file": null,
+          "avg_t_fn": null,
+          "avg_t_gap": null,
+          "avg_t_ratio": null,
           "fallback_transitions": 0
         },
         "multi_function_shared": {
@@ -2366,9 +2895,14 @@
           "avg_graph_reduction": 0,
           "avg_gain_graph_vs_file": 0,
           "avg_safety_cov": 1,
+          "avg_t_file": null,
+          "avg_t_fn": null,
+          "avg_t_gap": null,
+          "avg_t_ratio": null,
           "fallback_transitions": 0
         }
       },
+      "by_mechanism_group": {},
       "transitions": [
         {
           "project": "mermaid_live",
@@ -2401,11 +2935,18 @@
           "file_reduction": 0,
           "fn_only_selected": null,
           "fn_only_reduction": null,
+          "file_tests": null,
+          "fn_tests": null,
           "graph_selected": 23,
           "graph_reduction": 0,
           "graph_safety_cov": 1,
           "affected": 23,
-          "fallback": false
+          "fallback": false,
+          "t_file": null,
+          "t_fn": null,
+          "t_gap": null,
+          "t_ratio": null,
+          "mechanism_group": "unavailable"
         },
         {
           "project": "mermaid_live",
@@ -2438,11 +2979,18 @@
           "file_reduction": 0,
           "fn_only_selected": null,
           "fn_only_reduction": null,
+          "file_tests": null,
+          "fn_tests": null,
           "graph_selected": 23,
           "graph_reduction": 0,
           "graph_safety_cov": 1,
           "affected": 23,
-          "fallback": false
+          "fallback": false,
+          "t_file": null,
+          "t_fn": null,
+          "t_gap": null,
+          "t_ratio": null,
+          "mechanism_group": "unavailable"
         },
         {
           "project": "mermaid_live",
@@ -2468,11 +3016,18 @@
           "file_reduction": 0,
           "fn_only_selected": null,
           "fn_only_reduction": null,
+          "file_tests": null,
+          "fn_tests": null,
           "graph_selected": 23,
           "graph_reduction": 0,
           "graph_safety_cov": 1,
           "affected": 23,
-          "fallback": false
+          "fallback": false,
+          "t_file": null,
+          "t_fn": null,
+          "t_gap": null,
+          "t_ratio": null,
+          "mechanism_group": "unavailable"
         },
         {
           "project": "mermaid_live",
@@ -2540,11 +3095,18 @@
           "file_reduction": 0,
           "fn_only_selected": null,
           "fn_only_reduction": null,
+          "file_tests": null,
+          "fn_tests": null,
           "graph_selected": 23,
           "graph_reduction": 0,
           "graph_safety_cov": 1,
           "affected": 23,
-          "fallback": false
+          "fallback": false,
+          "t_file": null,
+          "t_fn": null,
+          "t_gap": null,
+          "t_ratio": null,
+          "mechanism_group": "unavailable"
         },
         {
           "project": "mermaid_live",
@@ -2598,11 +3160,18 @@
           "file_reduction": 0,
           "fn_only_selected": null,
           "fn_only_reduction": null,
+          "file_tests": null,
+          "fn_tests": null,
           "graph_selected": 23,
           "graph_reduction": 0,
           "graph_safety_cov": 1,
           "affected": 23,
-          "fallback": false
+          "fallback": false,
+          "t_file": null,
+          "t_fn": null,
+          "t_gap": null,
+          "t_ratio": null,
+          "mechanism_group": "unavailable"
         }
       ]
     },
@@ -2617,9 +3186,14 @@
           "avg_graph_reduction": 0.5,
           "avg_gain_graph_vs_file": 0.25,
           "avg_safety_cov": 0.75,
+          "avg_t_file": null,
+          "avg_t_fn": null,
+          "avg_t_gap": null,
+          "avg_t_ratio": null,
           "fallback_transitions": 0
         }
       },
+      "by_mechanism_group": {},
       "transitions": [
         {
           "project": "tldraw_examples",
@@ -2764,11 +3338,18 @@
           "file_reduction": 0,
           "fn_only_selected": null,
           "fn_only_reduction": null,
+          "file_tests": null,
+          "fn_tests": null,
           "graph_selected": 11,
           "graph_reduction": 0,
           "graph_safety_cov": 1,
           "affected": 11,
-          "fallback": false
+          "fallback": false,
+          "t_file": null,
+          "t_fn": null,
+          "t_gap": null,
+          "t_ratio": null,
+          "mechanism_group": "unavailable"
         },
         {
           "project": "tldraw_examples",
@@ -2794,11 +3375,18 @@
           "file_reduction": 1,
           "fn_only_selected": null,
           "fn_only_reduction": null,
+          "file_tests": null,
+          "fn_tests": null,
           "graph_selected": 0,
           "graph_reduction": 1,
           "graph_safety_cov": 1,
           "affected": 0,
-          "fallback": false
+          "fallback": false,
+          "t_file": null,
+          "t_fn": null,
+          "t_gap": null,
+          "t_ratio": null,
+          "mechanism_group": "unavailable"
         },
         {
           "project": "tldraw_examples",
@@ -2838,11 +3426,18 @@
           "file_reduction": 0,
           "fn_only_selected": null,
           "fn_only_reduction": null,
+          "file_tests": null,
+          "fn_tests": null,
           "graph_selected": 11,
           "graph_reduction": 0,
           "graph_safety_cov": 1,
           "affected": 11,
-          "fallback": false
+          "fallback": false,
+          "t_file": null,
+          "t_fn": null,
+          "t_gap": null,
+          "t_ratio": null,
+          "mechanism_group": "unavailable"
         },
         {
           "project": "tldraw_examples",
@@ -2875,11 +3470,18 @@
           "file_reduction": 1,
           "fn_only_selected": null,
           "fn_only_reduction": null,
+          "file_tests": null,
+          "fn_tests": null,
           "graph_selected": 0,
           "graph_reduction": 1,
           "graph_safety_cov": 1,
           "affected": 0,
-          "fallback": false
+          "fallback": false,
+          "t_file": null,
+          "t_fn": null,
+          "t_gap": null,
+          "t_ratio": null,
+          "mechanism_group": "unavailable"
         },
         {
           "project": "tldraw_examples",
@@ -2912,11 +3514,18 @@
           "file_reduction": 0,
           "fn_only_selected": null,
           "fn_only_reduction": null,
+          "file_tests": null,
+          "fn_tests": null,
           "graph_selected": 11,
           "graph_reduction": 0,
           "graph_safety_cov": 1,
           "affected": 11,
-          "fallback": false
+          "fallback": false,
+          "t_file": null,
+          "t_fn": null,
+          "t_gap": null,
+          "t_ratio": null,
+          "mechanism_group": "unavailable"
         },
         {
           "project": "tldraw_examples",
@@ -2949,11 +3558,18 @@
           "file_reduction": 0,
           "fn_only_selected": null,
           "fn_only_reduction": null,
+          "file_tests": null,
+          "fn_tests": null,
           "graph_selected": 0,
           "graph_reduction": 1,
           "graph_safety_cov": 0,
           "affected": 11,
-          "fallback": false
+          "fallback": false,
+          "t_file": null,
+          "t_fn": null,
+          "t_gap": null,
+          "t_ratio": null,
+          "mechanism_group": "unavailable"
         },
         {
           "project": "tldraw_examples",
@@ -3000,11 +3616,18 @@
           "file_reduction": 0,
           "fn_only_selected": null,
           "fn_only_reduction": null,
+          "file_tests": null,
+          "fn_tests": null,
           "graph_selected": 11,
           "graph_reduction": 0,
           "graph_safety_cov": 1,
           "affected": 11,
-          "fallback": false
+          "fallback": false,
+          "t_file": null,
+          "t_fn": null,
+          "t_gap": null,
+          "t_ratio": null,
+          "mechanism_group": "unavailable"
         },
         {
           "project": "tldraw_examples",
@@ -3051,11 +3674,18 @@
           "file_reduction": 0,
           "fn_only_selected": null,
           "fn_only_reduction": null,
+          "file_tests": null,
+          "fn_tests": null,
           "graph_selected": 0,
           "graph_reduction": 1,
           "graph_safety_cov": 0,
           "affected": 11,
-          "fallback": false
+          "fallback": false,
+          "t_file": null,
+          "t_fn": null,
+          "t_gap": null,
+          "t_ratio": null,
+          "mechanism_group": "unavailable"
         },
         {
           "project": "tldraw_examples",
@@ -3088,11 +3718,18 @@
           "file_reduction": 1,
           "fn_only_selected": null,
           "fn_only_reduction": null,
+          "file_tests": null,
+          "fn_tests": null,
           "graph_selected": 0,
           "graph_reduction": 1,
           "graph_safety_cov": 1,
           "affected": 0,
-          "fallback": false
+          "fallback": false,
+          "t_file": null,
+          "t_fn": null,
+          "t_gap": null,
+          "t_ratio": null,
+          "mechanism_group": "unavailable"
         },
         {
           "project": "tldraw_examples",
@@ -3139,11 +3776,18 @@
           "file_reduction": 0,
           "fn_only_selected": null,
           "fn_only_reduction": null,
+          "file_tests": null,
+          "fn_tests": null,
           "graph_selected": 11,
           "graph_reduction": 0,
           "graph_safety_cov": 1,
           "affected": 11,
-          "fallback": false
+          "fallback": false,
+          "t_file": null,
+          "t_fn": null,
+          "t_gap": null,
+          "t_ratio": null,
+          "mechanism_group": "unavailable"
         },
         {
           "project": "tldraw_examples",
@@ -3190,11 +3834,18 @@
           "file_reduction": 0,
           "fn_only_selected": null,
           "fn_only_reduction": null,
+          "file_tests": null,
+          "fn_tests": null,
           "graph_selected": 0,
           "graph_reduction": 1,
           "graph_safety_cov": 0,
           "affected": 11,
-          "fallback": false
+          "fallback": false,
+          "t_file": null,
+          "t_fn": null,
+          "t_gap": null,
+          "t_ratio": null,
+          "mechanism_group": "unavailable"
         },
         {
           "project": "tldraw_examples",
@@ -3780,11 +4431,18 @@
           "file_reduction": 0,
           "fn_only_selected": null,
           "fn_only_reduction": null,
+          "file_tests": null,
+          "fn_tests": null,
           "graph_selected": 11,
           "graph_reduction": 0,
           "graph_safety_cov": 1,
           "affected": 11,
-          "fallback": false
+          "fallback": false,
+          "t_file": null,
+          "t_fn": null,
+          "t_gap": null,
+          "t_ratio": null,
+          "mechanism_group": "unavailable"
         }
       ]
     }

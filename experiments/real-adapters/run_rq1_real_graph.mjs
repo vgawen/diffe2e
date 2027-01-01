@@ -33,6 +33,7 @@ const outDir = path.join(here, '..', '..', 'data', 'runs', RUN_ID, 'rq1_selectio
 const norm = (p) => String(p || '').replace(/^\/+/, '');
 
 const LAYERS = process.argv.includes('--layers');
+const SKIP_INSTALL = process.env.DIFFE2E_SKIP_INSTALL === '1';
 const positional = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const adapterFile = positional[0];
 const maxN = parseInt(positional[1] || '9', 10);
@@ -257,7 +258,7 @@ async function main() {
       ensureCommit(t.prev);
       ensureCommit(t.sha);
       checkoutSha(adapter.repoAbs, t.prev);
-      if (!installLive(adapter)) { out.push({ tag, skipped: 'install_vold' }); console.log(`${tag} SKIP install_vold`); continue; }
+      if (!SKIP_INSTALL && !installLive(adapter)) { out.push({ tag, skipped: 'install_vold' }); console.log(`${tag} SKIP install_vold`); continue; }
       ensureBrowser();
       injectCdpCoverage(adapter);
       // Playwright JSON reporter is needed for the outcome oracle (A_obs). The
@@ -271,7 +272,7 @@ async function main() {
 
       // V_new: file-level coverage for the affected oracle + pass/fail
       checkoutSha(adapter.repoAbs, t.sha);
-      if (!installLive(adapter)) { out.push({ tag, skipped: 'install_vnew' }); console.log(`${tag} SKIP install_vnew`); continue; }
+      if (!SKIP_INSTALL && !installLive(adapter)) { out.push({ tag, skipped: 'install_vnew' }); console.log(`${tag} SKIP install_vnew`); continue; }
       ensureBrowser();
       injectCdpCoverage(adapter);
       const rNew = runSuiteLive(adapter, '', reportOpts);

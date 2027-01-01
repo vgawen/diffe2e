@@ -79,37 +79,64 @@
     "transitions": 10,
     "variants": {
       "L0_file": {
+        "key": "L0_file",
+        "label": "文件级覆盖基线（粗粒度对照）",
         "transitions": 10,
-        "total_selected": 2205,
-        "Reduction": 0.7043,
-        "Safety_cov": 1,
-        "Precision_cov_nonempty": 1,
+        "total_selected": 2710,
+        "total_full": null,
+        "Reduction": 0.6366,
+        "Reduction_CI95": [
+          0.4266,
+          0.8255
+        ],
+        "Safety_cov": 0.9791,
+        "Precision_cov_nonempty": 0.9942,
         "Precision_cov_n": 10,
         "SafetyEmp_obs": null,
         "obs_transitions": 0,
-        "fallback_transitions": 0
+        "fallback_transitions": 0,
+        "wilcoxon_p_vs_file": null,
+        "cliffs_delta_vs_file": null
       },
       "L1_fn_only": {
+        "key": "L1_fn_only",
+        "label": "仅第 1 层（函数执行边，关闭回退）",
         "transitions": 10,
         "total_selected": 2205,
+        "total_full": null,
         "Reduction": 0.7043,
-        "Safety_cov": 1,
+        "Reduction_CI95": [
+          0.4802,
+          0.9043
+        ],
+        "Safety_cov": 0.5256,
         "Precision_cov_nonempty": 1,
         "Precision_cov_n": 10,
         "SafetyEmp_obs": null,
         "obs_transitions": 0,
-        "fallback_transitions": 0
+        "fallback_transitions": 0,
+        "wilcoxon_p_vs_file": 0.0092,
+        "cliffs_delta_vs_file": 0.35
       },
       "L4_full": {
+        "key": "L4_full",
+        "label": "完整四层归因（函数+变量+路由+回退）",
         "transitions": 10,
         "total_selected": 2205,
+        "total_full": null,
         "Reduction": 0.7043,
-        "Safety_cov": 1,
+        "Reduction_CI95": [
+          0.4802,
+          0.9043
+        ],
+        "Safety_cov": 0.5256,
         "Precision_cov_nonempty": 1,
         "Precision_cov_n": 10,
         "SafetyEmp_obs": null,
         "obs_transitions": 0,
-        "fallback_transitions": 0
+        "fallback_transitions": 0,
+        "wilcoxon_p_vs_file": 0.0092,
+        "cliffs_delta_vs_file": 0.35
       }
     }
   }
