@@ -1,0 +1,257 @@
+{
+  "project": "koenig_lexical",
+  "ref": "fa3bc09266db825568a2297dddb2ca81e1116fea",
+  "baseline": {
+    "stable_tests": 756,
+    "unstable_tests": [
+      "cards/bookmark-card-with-search.test.js > Bookmark card (with searchLinks) > Search > handles URL-like inputs (#test)",
+      "cards/bookmark-card-with-search.test.js > Bookmark card (with searchLinks) > Search > handles URL-like inputs (http)",
+      "cards/bookmark-card-with-search.test.js > Bookmark card (with searchLinks) > Search > handles URL-like inputs (mailto:)",
+      "cards/email-card.test.js > Email card > is removed when left empty",
+      "cards/image-card.test.js > Image card > can insert a gif with the keyboard",
+      "cards/image-card.test.js > Image card > can insert tenor image",
+      "cards/image-card.test.js > Image card > can insert tenor image with key Tab",
+      "floating-toolbar.test.js > Floating format toolbar > buttons > can create link (with search)",
+      "linking.test.js > Linking > with @-link > removes at-linking when backspacing",
+      "plugins/EmojiPickerPlugin.test.js > Emoji Picker Plugin > can put emojis back to back without spaces",
+      "plugins/EmojiPickerPlugin.test.js > Emoji Picker Plugin > emojis retain text formatting on menu insert",
+      "plugins/HtmlOutputPlugin.test.js > Html Output Plugin > can parse editor state to html",
+      "text-transforms/markdown.test.js > Markdown > converts markdown img to html"
+    ]
+  },
+  "mutants_total": 12,
+  "mutants_with_effect": 9,
+  "affected_obs_total": 63,
+  "safety_emp_mut": 1,
+  "missed_total": 0,
+  "rows": [
+    {
+      "file": "packages/koenig-lexical/src/components/ui/FormatToolbar.jsx",
+      "function": "FormatToolbar",
+      "operator": "condition_invert",
+      "description": "if 条件反转: !editor.hasNodes([HeadingNode]) -> !(!editor.hasNodes([HeadingNode]))",
+      "mutated_token": "!editor.hasNodes([HeadingNode])",
+      "selcov_count": 104,
+      "affected_obs_count": 10,
+      "affected_obs": [
+        "editors/basic-editor.test.js > Koening Editor with basic nodes > Floating format toolbar > does not has heading buttons",
+        "editors/email-editor.test.js > Koenig Editor with email template nodes > Floating format toolbar > has heading buttons",
+        "editors/minimal-editor.test.js > Koening Editor with minimal nodes > Floating format toolbar > does not has heading buttons",
+        "floating-toolbar.test.js > Floating format toolbar > buttons > toggles h2",
+        "floating-toolbar.test.js > Floating format toolbar > buttons > toggles h3",
+        "floating-toolbar.test.js > Floating format toolbar > buttons > toggles h4 to h2",
+        "floating-toolbar.test.js > Floating format toolbar > buttons > toggles h4 to h3",
+        "floating-toolbar.test.js > Floating format toolbar > with cards > toggles all text when text+hr cards are selected",
+        "floating-toolbar.test.js > Floating format toolbar > with cards > toggles all text when text+image cards are selected",
+        "floating-toolbar.test.js > Floating format toolbar > with cards > toggles all text when text+audio cards are selected"
+      ],
+      "SafetyEmp": 1,
+      "misses": [],
+      "duration_s": 240
+    },
+    {
+      "file": "packages/koenig-lexical/src/components/ui/FormatToolbar.jsx",
+      "function": "FormatToolbar",
+      "operator": "condition_invert",
+      "description": "if 条件反转: hiddenFormats.includes('bold') -> !(hiddenFormats.includes('bold'))",
+      "mutated_token": "hiddenFormats.includes('bold')",
+      "selcov_count": 104,
+      "affected_obs_count": 2,
+      "affected_obs": [
+        "cards/header-card.test.js > Header card V1 > can select the text by dragging and bold it",
+        "floating-toolbar.test.js > Floating format toolbar > buttons > toggles bold"
+      ],
+      "SafetyEmp": 1,
+      "misses": [],
+      "duration_s": 60
+    },
+    {
+      "file": "packages/koenig-lexical/src/components/ui/FormatToolbar.jsx",
+      "function": "FormatToolbar",
+      "operator": "condition_invert",
+      "description": "if 条件反转: blockType !== 'paragraph' -> !(blockType !== 'paragraph')",
+      "mutated_token": "blockType !== 'paragraph'",
+      "selcov_count": 104,
+      "affected_obs_count": 4,
+      "affected_obs": [
+        "floating-toolbar.test.js > Floating format toolbar > buttons > toggles h2",
+        "floating-toolbar.test.js > Floating format toolbar > buttons > toggles h3",
+        "floating-toolbar.test.js > Floating format toolbar > buttons > toggles h4 to h2",
+        "floating-toolbar.test.js > Floating format toolbar > buttons > toggles h4 to h3"
+      ],
+      "SafetyEmp": 1,
+      "misses": [],
+      "duration_s": 40
+    },
+    {
+      "file": "packages/koenig-lexical/src/components/ui/cards/AudioCard.jsx",
+      "function": "PopulatedAudioCard",
+      "operator": "return_value",
+      "description": "返回值替换: return formattedDuration -> return 'MUT'",
+      "mutated_token": "'MUT'",
+      "selcov_count": 82,
+      "affected_obs_count": 4,
+      "affected_obs": [
+        "cards/audio-card.test.js > Audio card > can upload dropped audio",
+        "cards/audio-card.test.js > Audio card > can upload dropped thumbnail",
+        "cards/audio-card.test.js > Audio card > can show errors if was dropped a file with wrong extension to thumbnail",
+        "cards/audio-card.test.js > Audio card > should not be available for editing in preview mode"
+      ],
+      "SafetyEmp": 1,
+      "misses": [],
+      "duration_s": 46
+    },
+    {
+      "file": "packages/koenig-lexical/src/components/ui/cards/AudioCard.jsx",
+      "function": "PopulatedAudioCard",
+      "operator": "condition_invert",
+      "description": "三目条件反转: seconds < 10 -> !(seconds < 10)",
+      "mutated_token": "seconds < 10",
+      "selcov_count": 82,
+      "affected_obs_count": 4,
+      "affected_obs": [
+        "cards/audio-card.test.js > Audio card > can upload dropped audio",
+        "cards/audio-card.test.js > Audio card > can upload dropped thumbnail",
+        "cards/audio-card.test.js > Audio card > can show errors if was dropped a file with wrong extension to thumbnail",
+        "cards/audio-card.test.js > Audio card > should not be available for editing in preview mode"
+      ],
+      "SafetyEmp": 1,
+      "misses": [],
+      "duration_s": 46
+    },
+    {
+      "file": "packages/koenig-lexical/src/utils/visibility.js",
+      "function": "isToggleChecked",
+      "operator": "condition_invert",
+      "description": "箭头谓词反转: t.key === key -> !(t.key === key)",
+      "mutated_token": "t.key === key",
+      "selcov_count": 125,
+      "affected_obs_count": 2,
+      "affected_obs": [
+        "cards/call-to-action-card.test.js > Call To Action Card > can change visibility settings",
+        "content-visibility.test.js > Content Visibility > HTML card > can toggle visibility settings "
+      ],
+      "SafetyEmp": 1,
+      "misses": [],
+      "duration_s": 42
+    },
+    {
+      "file": "packages/koenig-lexical/src/utils/visibility.js",
+      "function": "getVisibilityOptions",
+      "operator": "string_append",
+      "description": "字符串常量 \"Public visitors\" -> \"Public visitors MUT\"",
+      "mutated_token": "Public visitors",
+      "selcov_count": 125,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1,
+      "misses": [],
+      "duration_s": 40
+    },
+    {
+      "file": "packages/koenig-lexical/src/utils/visibility.js",
+      "function": "serializeOptionsToVisibility",
+      "operator": "condition_invert",
+      "description": "箭头谓词反转: group.key === 'web' -> !(group.key === 'web')",
+      "mutated_token": "group.key === 'web'",
+      "selcov_count": 125,
+      "affected_obs_count": 7,
+      "affected_obs": [
+        "cards/call-to-action-card.test.js > Call To Action Card > can toggle settings from visibility icon",
+        "cards/call-to-action-card.test.js > Call To Action Card > can toggle visibility settings from visibility icon",
+        "content-visibility.test.js > Content Visibility > HTML card > can toggle visibility settings ",
+        "content-visibility.test.js > Content Visibility > HTML card > visibility icon is shown when visibility changes from shown-to-all",
+        "content-visibility.test.js > Content Visibility > HTML card > visibility indicator can toggle visibility settings panel",
+        "content-visibility.test.js > Content Visibility > HTML card > clicking visibility indicator does not trigger edit mode",
+        "content-visibility.test.js > Content Visibility > Edge cases > Visibility Settings Card state are reset when switching between different card types"
+      ],
+      "SafetyEmp": 1,
+      "misses": [],
+      "duration_s": 131
+    },
+    {
+      "file": "packages/koenig-lexical/src/components/ui/ColorPicker.jsx",
+      "function": "ColorIndicator",
+      "operator": "string_append",
+      "description": "aria-label \"Pick color\" -> \"Pick color MUT\"",
+      "mutated_token": "Pick color",
+      "selcov_count": 107,
+      "affected_obs_count": 1,
+      "affected_obs": [
+        "cards/signup-card.test.js > Signup card > can switch between background image and color"
+      ],
+      "SafetyEmp": 1,
+      "misses": [],
+      "duration_s": 53
+    },
+    {
+      "file": "packages/koenig-lexical/src/components/ui/ColorPicker.jsx",
+      "function": "ColorIndicator",
+      "operator": "condition_invert",
+      "description": "if 条件反转: value === 'accent' -> !(value === 'accent')",
+      "mutated_token": "value === 'accent'",
+      "selcov_count": 107,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1,
+      "misses": [],
+      "duration_s": 39
+    },
+    {
+      "file": "packages/koenig-lexical/src/components/ui/ColorPicker.jsx",
+      "function": "ColorSwatch",
+      "operator": "condition_invert",
+      "description": "三目条件反转: accent -> !(accent)",
+      "mutated_token": "accent",
+      "selcov_count": 107,
+      "affected_obs_count": 0,
+      "affected_obs": [],
+      "SafetyEmp": 1,
+      "misses": [],
+      "duration_s": 39
+    },
+    {
+      "file": "packages/koenig-lexical/src/components/ui/SettingsPanel.jsx",
+      "function": "ToggleSetting",
+      "operator": "return_value",
+      "description": "返回值替换: return (\n        <label className=\"flex w-full cursor-pointer items-center justify-between\">\n            <div>\n                <div className=\"text-sm font-medium tracking-normal text-grey-900 dark:text-grey-300\">{label}</div>\n                {description &&\n                    <p className=\"mt-1 w-11/12 text-xs font-normal leading-snug text-grey-700 dark:text-grey-600\">{description}</p>\n                }\n            </div>\n            <div className=\"flex shrink-0 pl-2\">\n                <Toggle dataTestId={dataTestId} isChecked={isChecked} onChange={onChange} />\n            </div>\n        </label>\n    ) -> return 'MUT'",
+      "mutated_token": "'MUT'",
+      "selcov_count": 233,
+      "affected_obs_count": 29,
+      "affected_obs": [
+        "cards/call-to-action-card.test.js > Call To Action Card > can toggle button on card and expands settings",
+        "cards/call-to-action-card.test.js > Call To Action Card > can toggle sponsor label",
+        "cards/call-to-action-card.test.js > Call To Action Card > can change visibility settings",
+        "cards/call-to-action-card.test.js > Call To Action Card > can toggle settings from visibility icon",
+        "cards/call-to-action-card.test.js > Call To Action Card > can toggle visibility settings from visibility icon",
+        "cards/call-to-action-card.test.js > Call To Action Card > can import serialized visibility settings",
+        "cards/callout-card.test.js > Callout Card > has settings panel",
+        "cards/callout-card.test.js > Callout Card > can toggle emoji",
+        "cards/email-cta-card.test.js > Email card > renders the email CTA card node with a settings panel from slash command",
+        "cards/email-cta-card.test.js > Email card > settings panel > allows to hide/show dividers",
+        "cards/email-cta-card.test.js > Email card > settings panel > allows click on toggle label to toggle checkbox",
+        "cards/email-cta-card.test.js > Email card > settings panel > allows to show/hide a button",
+        "cards/header-card.test.js > Header card V1 > can add and remove button",
+        "cards/header-card.test.js > Header card V2 > can add and remove button",
+        "cards/header-card.test.js > Header card V2 > can change the button background color and text color",
+        "cards/header-card.test.js > Header card V2 > can swap split layout sides on image",
+        "cards/product-card.test.js > Product card > can show/hide rating starts if rating enabled/disabled",
+        "cards/product-card.test.js > Product card > can show/hide button if button settings was enabled/disabled",
+        "cards/product-card.test.js > Product card > can fill title and description",
+        "cards/product-card.test.js > Product card > can handle new shift-enter in title and description",
+        "cards/signup-card.test.js > Signup card > can swap split layout sides on image",
+        "cards/transistor-card.test.js > Transistor Card > can access visibility settings",
+        "content-visibility.test.js > Content Visibility > HTML card > visibility settings defaults to show on email and web and all members",
+        "content-visibility.test.js > Content Visibility > HTML card > can toggle visibility settings ",
+        "content-visibility.test.js > Content Visibility > HTML card > toggling settings in visibility panel does not trigger edit mode",
+        "content-visibility.test.js > Content Visibility > HTML card > visibility icon is shown when visibility changes from shown-to-all",
+        "content-visibility.test.js > Content Visibility > HTML card > visibility indicator can toggle visibility settings panel",
+        "content-visibility.test.js > Content Visibility > HTML card > clicking visibility indicator does not trigger edit mode",
+        "content-visibility.test.js > Content Visibility > Edge cases > Visibility Settings Card state are reset when switching between different card types"
+      ],
+      "SafetyEmp": 1,
+      "misses": [],
+      "duration_s": 262
+    }
+  ]
+}
