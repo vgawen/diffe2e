@@ -114,9 +114,12 @@ function loadOutcomes(reportPath) {
   const walk = (suite, prefix) => {
     const chain = suite.title ? [...prefix, suite.title] : prefix;
     for (const spec of suite.specs || []) {
-      const file = path.basename(spec.file || suite.file || '');
+      const file = spec.file || suite.file || '';
       const parts = chain[0] === file ? chain.slice(1) : chain;
-      out[[file, ...parts, spec.title].join(' > ')] = spec.ok ? 'pass' : 'fail';
+      const tests = spec.tests || [];
+      const sts = tests.flatMap((t) => (t.results || []).map((r) => r.status));
+      const skipped = sts.length > 0 && sts.every((x) => x === 'skipped');
+      out[[file, ...parts, spec.title].join(' > ')] = skipped ? 'skipped' : (spec.ok ? 'pass' : 'fail');
     }
     for (const s of suite.suites || []) walk(s, chain);
   };
@@ -266,7 +269,7 @@ async function main() {
       // Playwright JSON reporter is needed for the outcome oracle (A_obs). The
       // actual-budget config only declares html/list reporters, so ask for json
       // explicitly and write it to rw-report.json when this adapter is replayed.
-      const reportOpts = adapter.name === 'actual_desktop' ? { reporter: 'json', jsonOutput: 'rw-report.json' } : {};
+      const reportOpts = (adapter.name === 'actual_desktop' || adapter.name === 'koenig_lexical') ? { reporter: 'json', jsonOutput: 'rw-report.json' } : {};
       const rOld = runSuiteLive(adapter, '', reportOpts);
       const covOld = loadCovFunc(rOld.covAbs);
       const outOld = loadOutcomes(path.join(adapter.runAbs, 'rw-report.json'));
@@ -327,7 +330,7 @@ async function main() {
         return { selected: s.size, Reduction: S ? +(1 - s.size / S).toFixed(4) : 0, Safety: affected.length ? +(hit / affected.length).toFixed(4) : 1, Precision: s.size ? +(hit / s.size).toFixed(4) : 1 };
       };
       // non-circular outcome oracle: tests whose verdict changed between V_old and V_new
-      const aObs = Object.keys(outOld).filter((t) => outNew[t] && outOld[t] !== outNew[t]);
+      const aObs = Object.keys(outOld).filter((t) => outNew[t] && outOld[t] !== 'skipped' && outNew[t] !== 'skipped' && outOld[t] !== outNew[t]);
       const selGraphIds = new Set([...selGraph].map((x) => String(x).replace(/^test::/, '')));
       const selFileIds = new Set(selFile);
       const hitG = aObs.filter((t) => selGraphIds.has(t)).length;

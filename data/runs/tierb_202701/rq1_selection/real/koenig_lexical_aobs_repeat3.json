@@ -1,0 +1,170 @@
+{
+  "project": "koenig_lexical",
+  "generated_at": "2027-01-02T17:41:31",
+  "method": "V_old/V_new 两端各 3 次全量运行（Playwright JSON reporter，workers=4）；逐测试取 3 次一致结果判稳定 outcome（pass/fail），3 次不一致记为不稳定测试并剔除；稳定 A_obs 定义为同一测试 ID 在两端均稳定且状态不同（status flip）",
+  "commits": 18,
+  "runs_per_commit": 3,
+  "unstable_tests": [
+    {
+      "test": "cards/image-card.test.js > Image card > can insert tenor image",
+      "commits_unstable": 18
+    },
+    {
+      "test": "linking.test.js > Linking > with @-link > removes at-linking when backspacing",
+      "commits_unstable": 14
+    },
+    {
+      "test": "cards/image-card.test.js > Image card > can insert tenor image with key Tab",
+      "commits_unstable": 13
+    },
+    {
+      "test": "plugins/EmojiPickerPlugin.test.js > Emoji Picker Plugin > emojis retain text formatting on menu insert",
+      "commits_unstable": 11
+    },
+    {
+      "test": "floating-toolbar.test.js > Floating format toolbar > buttons > can create link (with search)",
+      "commits_unstable": 7
+    },
+    {
+      "test": "cards/bookmark-card-with-search.test.js > Bookmark card (with searchLinks) > Search > handles URL-like inputs (mailto:)",
+      "commits_unstable": 7
+    },
+    {
+      "test": "plugins/EmojiPickerPlugin.test.js > Emoji Picker Plugin > can put emojis back to back without spaces",
+      "commits_unstable": 6
+    },
+    {
+      "test": "cards/image-card.test.js > Image card > can insert a gif with the keyboard",
+      "commits_unstable": 5
+    },
+    {
+      "test": "cards/bookmark-card-with-search.test.js > Bookmark card (with searchLinks) > Search > handles URL-like inputs (http)",
+      "commits_unstable": 5
+    },
+    {
+      "test": "plugins/HtmlOutputPlugin.test.js > Html Output Plugin > can parse editor state to html",
+      "commits_unstable": 5
+    },
+    {
+      "test": "text-transforms/markdown.test.js > Markdown > converts markdown img to html",
+      "commits_unstable": 2
+    },
+    {
+      "test": "cards/bookmark-card-with-search.test.js > Bookmark card (with searchLinks) > Search > handles URL-like inputs (#test)",
+      "commits_unstable": 2
+    },
+    {
+      "test": "cards/email-card.test.js > Email card > is removed when left empty",
+      "commits_unstable": 1
+    }
+  ],
+  "transitions": [
+    {
+      "tag": "fa3bc09→23e229e",
+      "prev": "fa3bc09266db825568a2297dddb2ca81e1116fea",
+      "sha": "23e229ef9d85ce8741b0827021f416f22e533439",
+      "stable_common": 779,
+      "stable_aobs_count": 0,
+      "stable_aobs": [],
+      "stable_fail_both": 1,
+      "unstable_union": 8
+    },
+    {
+      "tag": "34eb376→fc80aee",
+      "prev": "34eb376aacd4d3684e56a9b736570e6e4094bf1a",
+      "sha": "fc80aee545619077d6258c40d66ccafef7d30c26",
+      "stable_common": 777,
+      "stable_aobs_count": 0,
+      "stable_aobs": [],
+      "stable_fail_both": 5,
+      "unstable_union": 9
+    },
+    {
+      "tag": "1f675cc→34eb376",
+      "prev": "1f675cc8a84f09b48a8e018fd98d304787458422",
+      "sha": "34eb376aacd4d3684e56a9b736570e6e4094bf1a",
+      "stable_common": 776,
+      "stable_aobs_count": 0,
+      "stable_aobs": [],
+      "stable_fail_both": 5,
+      "unstable_union": 10
+    },
+    {
+      "tag": "9e6dd96→44ca3d6",
+      "prev": "9e6dd9649818aa866101261c8286528bdf323218",
+      "sha": "44ca3d6013faaf1b01118f5ebf4bb6f6097ed1e7",
+      "stable_common": 779,
+      "stable_aobs_count": 0,
+      "stable_aobs": [],
+      "stable_fail_both": 2,
+      "unstable_union": 6
+    },
+    {
+      "tag": "3138f1e→1707645",
+      "prev": "3138f1eedb33d9eb160be7460a9a96e66b231f81",
+      "sha": "17076459ffef58ca7d5bf821b2438edfb9862d61",
+      "stable_common": 782,
+      "stable_aobs_count": 0,
+      "stable_aobs": [],
+      "stable_fail_both": 2,
+      "unstable_union": 4
+    },
+    {
+      "tag": "e035760→3d04404",
+      "prev": "e035760313f3f325e091b0c0b17c94af76b7c9a7",
+      "sha": "3d044046fb2acde943654d7bf80704552dc25dd0",
+      "stable_common": 779,
+      "stable_aobs_count": 0,
+      "stable_aobs": [],
+      "stable_fail_both": 1,
+      "unstable_union": 7
+    },
+    {
+      "tag": "1b5561a→5a45b9f",
+      "prev": "1b5561a9eeab55f4c538baec6f8e4bbb44ed323f",
+      "sha": "5a45b9fa1b21b21fffb94cfeed5bb6b1f62ac717",
+      "stable_common": 780,
+      "stable_aobs_count": 0,
+      "stable_aobs": [],
+      "stable_fail_both": 2,
+      "unstable_union": 6
+    },
+    {
+      "tag": "44ca3d6→4cb3d06",
+      "prev": "44ca3d6013faaf1b01118f5ebf4bb6f6097ed1e7",
+      "sha": "4cb3d06a781676846af3a5bee609ff3b832ab0f9",
+      "stable_common": 779,
+      "stable_aobs_count": 0,
+      "stable_aobs": [],
+      "stable_fail_both": 2,
+      "unstable_union": 6
+    },
+    {
+      "tag": "10aa7c5→8e801a8",
+      "prev": "10aa7c5145be99bf2872297fd299e5817faa442d",
+      "sha": "8e801a8af867b621c9f6a00b43bd84ea0422d4d5",
+      "stable_common": 776,
+      "stable_aobs_count": 0,
+      "stable_aobs": [],
+      "stable_fail_both": 2,
+      "unstable_union": 8
+    },
+    {
+      "tag": "1592c22→66307db",
+      "prev": "1592c22980c9a64786d7249fb9b2d5cc4407eeaf",
+      "sha": "66307db40023ca7091ff8bb6766931c82e417f5b",
+      "stable_common": 776,
+      "stable_aobs_count": 0,
+      "stable_aobs": [],
+      "stable_fail_both": 6,
+      "unstable_union": 9
+    }
+  ],
+  "summary": {
+    "transitions": 10,
+    "stable_aobs_total_pairs": 0,
+    "nonempty_aobs_transitions": 0,
+    "unstable_tests_total": 13,
+    "stable_common_total": 7783
+  }
+}
